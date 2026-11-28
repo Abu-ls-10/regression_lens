@@ -1,0 +1,101 @@
+{
+  "judge_version": "v2.0",
+  "judge_model": "gpt-oss-120b",
+  "reasoning_effort": "high",
+  "n_predictions": 4400,
+  "n_judged": 4400,
+  "report": {
+    "overall_accuracy": 0.3315909090909091,
+    "diff_overall_recall": 0.2458974358974359,
+    "no_diff_specificity": 1.0,
+    "n_total": 4400,
+    "n_has_diff": 3900,
+    "n_no_diff": 500,
+    "n_tp": 959,
+    "n_tn": 500,
+    "by_tier": {
+      "easy": {
+        "recall": 0.3953846153846154,
+        "n_pairs": 1300,
+        "n_tp": 514
+      },
+      "hard": {
+        "recall": 0.09384615384615384,
+        "n_pairs": 1300,
+        "n_tp": 122
+      },
+      "medium": {
+        "recall": 0.24846153846153846,
+        "n_pairs": 1300,
+        "n_tp": 323
+      }
+    },
+    "by_operator": {
+      "text": {
+        "recall": 0.5266666666666666,
+        "n_pairs": 300,
+        "n_tp": 158
+      },
+      "line_height": {
+        "recall": 0.11333333333333333,
+        "n_pairs": 300,
+        "n_tp": 34
+      },
+      "opacity": {
+        "recall": 0.3433333333333333,
+        "n_pairs": 300,
+        "n_tp": 103
+      },
+      "letter_spacing": {
+        "recall": 0.4033333333333333,
+        "n_pairs": 300,
+        "n_tp": 121
+      },
+      "font_size": {
+        "recall": 0.13666666666666666,
+        "n_pairs": 300,
+        "n_tp": 41
+      },
+      "color": {
+        "recall": 0.2733333333333333,
+        "n_pairs": 300,
+        "n_tp": 82
+      },
+      "border": {
+        "recall": 0.2633333333333333,
+        "n_pairs": 300,
+        "n_tp": 79
+      },
+      "spacing": {
+        "recall": 0.09666666666666666,
+        "n_pairs": 300,
+        "n_tp": 29
+      },
+      "justify": {
+        "recall": 0.45666666666666667,
+        "n_pairs": 300,
+        "n_tp": 137
+      },
+      "font_weight": {
+        "recall": 0.13666666666666666,
+        "n_pairs": 300,
+        "n_tp": 41
+      },
+      "position": {
+        "recall": 0.12666666666666668,
+        "n_pairs": 300,
+        "n_tp": 38
+      },
+      "gradient": {
+        "recall": 0.18,
+        "n_pairs": 300,
+        "n_tp": 54
+      },
+      "rounded": {
+        "recall": 0.14,
+        "n_pairs": 300,
+        "n_tp": 42
+      }
+    }
+  }
+}
