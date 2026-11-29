@@ -1,0 +1,52 @@
+{
+  "run": "outputs/team_split/siglip_cal_ft4_10_epochs_s0",
+  "selection": "best_auroc",
+  "checkpoint": "outputs/team_split/siglip_cal_ft4_10_epochs_s0/best_auroc/model.pt",
+  "predictor_sha256": "e0e8c97dedc25c750eacd907ab1a04dd12c15018f57fb4d82400710d3bc78825",
+  "checkpoint_sha256": "6e4cbff818e76b6b9e86ba7c3455aeee50eabff0d0d9fba9b73441ccff636486",
+  "backbone": "google/siglip-base-patch16-512",
+  "backbone_revision": "753a949581523b60257d93e18391e8c27f72eb22",
+  "training_commit": "c2e9b7bbab138fe7ca4a61edd5952bc4bf6306f1",
+  "encoder": {
+    "tile": 512,
+    "patch": 16,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "train_last_n": 4,
+  "self_calibrate": true,
+  "map_threshold": 0.5,
+  "operators": [
+    "background_color",
+    "border_radius",
+    "border_width",
+    "font_size",
+    "font_weight",
+    "letter_spacing",
+    "line_height",
+    "margin",
+    "opacity",
+    "padding",
+    "position",
+    "text_color",
+    "width"
+  ],
+  "dataset_manifest_sha256": "de40c330d3633ae647b9eb2d49b40496b1313e6c972c018fc278422fc90451ac",
+  "sample": null,
+  "n": 4400,
+  "predictions_sha256": "01f8d2eed022d2b0b18bb970de7dbacd8dca2f61c59d17e6d73ed77370a9a046",
+  "git": {
+    "commit": "414385a6995b7daaba23884735daba298bff28c9",
+    "dirty": true
+  },
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti"
+}
