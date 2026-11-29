@@ -1,0 +1,55 @@
+{
+  "predictions": "/content/drive/MyDrive/CSC490_data/predictions/sam2_B_team_val.jsonl",
+  "format_version": "1",
+  "threshold_selection": "max F1 on the scored predictions",
+  "threshold": 0.5250644683837891,
+  "n": 1033,
+  "n_by_label": {
+    "benign": 138,
+    "no_change": 69,
+    "regression": 826
+  },
+  "detection": {
+    "precision": 0.9736842105263158,
+    "recall": 0.9854721549636803,
+    "f1": 0.9795427196149218,
+    "accuracy": 0.9670861568247822
+  },
+  "false_positive_rate": {
+    "benign": 0.15942028985507245,
+    "no_change": 0.0
+  },
+  "auroc": {
+    "regression_vs_benign": 0.9924641190300734,
+    "regression_vs_all_negatives": 0.9948766536828438
+  },
+  "benign_fpr_at_95_recall": {
+    "threshold": 0.7771307229995728,
+    "recall": 0.950363196125908,
+    "fpr": 0.021739130434782608
+  },
+  "localization": {
+    "n_box": 826,
+    "mean_iou": 0.062489019135113205,
+    "n_point": 826,
+    "pointing_accuracy": 0.0774818401937046
+  },
+  "recall_by": {
+    "family": {
+      "appearance": 1.0,
+      "colour": 0.9854014598540146,
+      "layout": 0.9850187265917603,
+      "shape": 0.9787234042553191,
+      "typography": 0.9845559845559846
+    },
+    "magnitude": {
+      "large": 0.9897610921501706,
+      "medium": 0.989247311827957,
+      "small": 0.9763779527559056
+    },
+    "reflow": {
+      "False": 0.9845360824742269,
+      "True": 1.0
+    }
+  }
+}
