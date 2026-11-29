@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "selection_dataset": "design2code_val",
+  "runs": [
+    {
+      "id": "exploratory-uiclip-ft4-s1",
+      "family": "CLIP/UIClip/SigLIP: UIClip, last 4 encoder blocks fine-tuned, self-calibrated (exploratory, not the team entry)",
+      "checkpoint_sha256": "5b4b89aaad67273052c83a130e179734fecd62803c920afce2e02911071b5e9c",
+      "checkpoint_fingerprint_source": "model owner; weights not read by this dataset tool",
+      "seed_policy": "Single checkpoint: training seed 1, best validation AUROC epoch (4 of 10), run uiclip_cal_ft4_10_epochs_s1 at commit c2e9b7b; inference is deterministic",
+      "preprocessing": "RGB; both screenshots resized by the same factor to 1344 px wide (bicubic), padded white to whole 224 px tile rows, cut into aligned 224 px tiles; mean [0.48145466, 0.4578275, 0.40821073], std [0.26862954, 0.26130258, 0.27577711]; bf16 autocast; backbone biglab/uiclip_jitteredwebsites-2-224-paraphrased_webpairs_humanpairs at revision 505d4731b09263c07437a9022d23c800274da56b; scripts/uiclip_diffspot_predict.py",
+      "box_rule": "Change map = per-patch change probability (one cell = 30.5 px); cells entirely outside the screenshot ignored; box around the largest 4-connected region of cells >= 0.5, clipped to the screenshot; if no cell reaches it, the single highest cell; point = centre of the highest cell. Every pair gets a box.",
+      "supports_type": true,
+      "threshold": 0.43965718150138855,
+      "validation_metrics_sha256": "4b6c78643655533ed371999b05520891385b4f8a507cf6ff6bcd9bc91aa3ba8e",
+      "base_prompt_version": "base-v1"
+    }
+  ],
+  "kimi": {
+    "model": "kimi-k2.5",
+    "prompt_version": "rl-verify-v1",
+    "prompt_sha256": "19625ea5f604086ca48719279fc07f90adee0857781f3d6e2eb1a9fa434abd59",
+    "temperature": 0,
+    "max_tokens": 16384,
+    "max_regions": 1,
+    "crop_padding_px": 32,
+    "overview_width_px": 1280,
+    "coordinate_refinement": false,
+    "no_diff_response": "No differences identified.",
+    "api": "OpenRouter moonshotai/kimi-k2.5, provider amazon-bedrock, no fallbacks",
+    "thinking": "disabled",
+    "image_labels": [
+      "Image A overview (expected):",
+      "Image B overview (actual):",
+      "Image A crop (expected), proposed region:",
+      "Image B crop (actual), proposed region:"
+    ],
+    "no_box_rule": "Pairs without a detector box are answered reject with the no-difference text; Kimi is not called"
+  },
+  "dataset_manifest_sha256": "de40c330d3633ae647b9eb2d49b40496b1313e6c972c018fc278422fc90451ac",
+  "preliminary": false,
+  "official_provenance_sha256": "545a124ef197e163c9bc5c27d1c2b368723f70e4369f0e48488ae97335102203",
+  "design2code_split_sha256": "f98ba5e9a49865e5741440e216af119aaddd3f68eb1630e2dbca4046ed889b32",
+  "scorer_sha256": "d2e0f9a27fda91e97f12aa6477364d70b1a1190014e87c08933db1b030dc95f6",
+  "source_specification_sha256": "d520aecad1b3dab0b74ba63d147ca88a54c4f35f579850d07c51320c9320fc4a",
+  "policy": "No DiffSpot training, threshold/prompt/checkpoint tuning or per-model VLM tuning",
+  "round": "single-model"
+}
