@@ -11,7 +11,7 @@ is a planned integration stage. No overall winner or deployment claim is made.
 | Track | Entry point | Results |
 |---|---|---|
 | DINOv2/v3 | `scripts/dino_heads.py`, `run_dino_fullpage.py` | [Verified A/B/C and box-IoU report](docs/results/dino/trained-validation-results.md) |
-| UIClip/CLIP/SigLIP | `scripts/train_uiclip.py`, `run_all_experiments.sh` | [Team-split results](docs/results/uiclip_team_split/README.md) |
+| UIClip/CLIP/SigLIP | `scripts/train_uiclip.py`, `run_all_experiments.sh`; DiffSpot: `scripts/uiclip_diffspot_predict.py` | [Team-split results](docs/results/uiclip_team_split/README.md); [DiffSpot Test 1/2](docs/results/siglip_diffspot/README.md) |
 | ConvNeXt/SAM2 encoder | [Team notebook](notebooks/convnext_sam2/CSC490_ConvNeXt_SAM2_team.ipynb) | Notebook-reported; shared rescoring pending |
 | FC-Siam-diff | [Training/export workflow](notebooks/fc_siam_diff/README.md) | [Shared-scorer results and charts](docs/results/fc_siam_diff/README.md) |
 
