@@ -59,6 +59,14 @@ No DiffSpot model metrics are claimed; synthetic tests and preparation smoke
 checks do not establish performance. Real runs require owner-supplied checkpoints,
 validation thresholds, predictions, Kimi responses and official judge labels.
 
+## CLIP-family DiffSpot results (2026-11-29)
+
+The SigLIP-512 fine-tuned entry (seed 0, threshold 0.2962 from Design2Code) completed Test 1 and Test 2 on all 4,400 pairs, with the same dataset manifest, scorer and Kimi prompt hashes as the ConvNeXt/SAM2 run.
+- **Test 1:** detection recall 0.965 and no-diff specificity 1.000. Pointing is 0.895, but only 5.5% of boxes reach IoU ≥ 0.5.
+- **Test 2 (Kimi K2.5, judged by gpt-oss-120b):** official overall accuracy 0.386 and diff recall 0.307 (easy/medium/hard 0.47/0.32/0.13). Cost $10.07.
+
+Six UIClip/CLIP runs had exploratory Test 1 only. The team compares families side by side rather than selecting one winner. See [SigLIP-512 on DiffSpot](results/siglip_diffspot/README.md).
+
 ## Team integration (2026-11-26)
 
 Main's CLIP/UIClip/SigLIP pipeline and shared scorer are integrated with DINO.

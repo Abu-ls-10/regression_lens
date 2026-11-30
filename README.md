@@ -11,8 +11,8 @@ has been evaluated with DINOv2 + Kimi on DiffSpot. No overall winner or deployme
 | Track | Entry point | Results |
 |---|---|---|
 | DINOv2/v3 | `scripts/dino_heads.py`, `run_dino_fullpage.py` | [A/B/C and box-IoU](docs/results/dino/trained-validation-results.md); [DiffSpot Test 1/2](docs/results/dino_diffspot/README.md) |
-| UIClip/CLIP/SigLIP | `scripts/train_uiclip.py`, `run_all_experiments.sh` | [Team-split results](docs/results/uiclip_team_split/README.md) |
-| ConvNeXt/SAM2 encoder | [Team notebook](notebooks/convnext_sam2/CSC490_ConvNeXt_SAM2_team.ipynb) | Notebook-reported; shared rescoring pending |
+| UIClip/CLIP/SigLIP | `scripts/train_uiclip.py`, `run_all_experiments.sh`; DiffSpot: `scripts/uiclip_diffspot_predict.py` | [Team-split results](docs/results/uiclip_team_split/README.md); [DiffSpot Test 1/2](docs/results/siglip_diffspot/README.md) |
+| ConvNeXt/SAM2 encoder | [Team notebook](notebooks/convnext_sam2/CSC490_ConvNeXt_SAM2_team.ipynb) | [SAM2 B DiffSpot Test 1/2](docs/results/convnext_sam2/README.md); D2C shared rescoring pending |
 | FC-Siam-diff | [Training/export workflow](notebooks/fc_siam_diff/README.md) | [Shared-scorer results and charts](docs/results/fc_siam_diff/README.md) |
 
 See [model directory](docs/model-index.md), [integration audit](docs/integration-audit.md)
@@ -32,8 +32,8 @@ explains its experiments and logs.
   then evaluates all 4,400 pairs. It supersedes the earlier half-split policy.
 - [DiffSpot workflow](docs/diffspot-benchmark.md): pinned dataset preparation,
   frozen run configuration, detector scoring and exact official Test 2 scoring
-  from externally supplied judge labels. No Kimi/judge API calls or model inference
-  are implemented in this data/scoring delivery; no benchmark results are claimed.
+  from official judge labels. Shared API runners and model adapters now support
+  completed DINO, SigLIP and SAM2 evaluations; see the results linked above.
 - Kimi verifies/describes detector proposals without changing their coordinates.
   Missing base description scores remain unavailable; binary detector metrics
   are never relabelled as official mutation-identification accuracy.

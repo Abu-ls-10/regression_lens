@@ -1,0 +1,304 @@
+{
+  "test": 1,
+  "run": "selected-convnext-or-sam2",
+  "preliminary": false,
+  "official_status": "unavailable: no free-form mutation-identification output/judgments supplied",
+  "official_metrics": {
+    "overall_accuracy": null,
+    "diff_overall_recall": null,
+    "no_diff_specificity": null,
+    "n_total": 4400,
+    "n_has_diff": 3900,
+    "n_no_diff": 500,
+    "n_tp": null,
+    "n_tn": null,
+    "by_tier": {
+      "easy": {
+        "recall": null,
+        "n_pairs": 1300,
+        "n_tp": null
+      },
+      "hard": {
+        "recall": null,
+        "n_pairs": 1300,
+        "n_tp": null
+      },
+      "medium": {
+        "recall": null,
+        "n_pairs": 1300,
+        "n_tp": null
+      }
+    },
+    "by_operator": {
+      "text": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "line_height": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "opacity": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "letter_spacing": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "font_size": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "color": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "border": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "spacing": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "justify": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "font_weight": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "position": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "gradient": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "rounded": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      }
+    }
+  },
+  "supplementary": {
+    "threshold": 0.5250644683837891,
+    "threshold_source": "frozen Design2Code validation",
+    "detector_only_report": {
+      "overall_accuracy": 0.8859090909090909,
+      "diff_overall_recall": 0.8712820512820513,
+      "no_diff_specificity": 1.0,
+      "n_total": 4400,
+      "n_has_diff": 3900,
+      "n_no_diff": 500,
+      "n_tp": 3398,
+      "n_tn": 500,
+      "by_tier": {
+        "easy": {
+          "recall": 0.933076923076923,
+          "n_pairs": 1300,
+          "n_tp": 1213
+        },
+        "hard": {
+          "recall": 0.7838461538461539,
+          "n_pairs": 1300,
+          "n_tp": 1019
+        },
+        "medium": {
+          "recall": 0.8969230769230769,
+          "n_pairs": 1300,
+          "n_tp": 1166
+        }
+      },
+      "by_operator": {
+        "text": {
+          "recall": 0.8666666666666667,
+          "n_pairs": 300,
+          "n_tp": 260
+        },
+        "line_height": {
+          "recall": 0.89,
+          "n_pairs": 300,
+          "n_tp": 267
+        },
+        "opacity": {
+          "recall": 0.95,
+          "n_pairs": 300,
+          "n_tp": 285
+        },
+        "letter_spacing": {
+          "recall": 0.97,
+          "n_pairs": 300,
+          "n_tp": 291
+        },
+        "font_size": {
+          "recall": 0.92,
+          "n_pairs": 300,
+          "n_tp": 276
+        },
+        "color": {
+          "recall": 0.7733333333333333,
+          "n_pairs": 300,
+          "n_tp": 232
+        },
+        "border": {
+          "recall": 0.8633333333333333,
+          "n_pairs": 300,
+          "n_tp": 259
+        },
+        "spacing": {
+          "recall": 0.9533333333333334,
+          "n_pairs": 300,
+          "n_tp": 286
+        },
+        "justify": {
+          "recall": 0.9733333333333334,
+          "n_pairs": 300,
+          "n_tp": 292
+        },
+        "font_weight": {
+          "recall": 0.8333333333333334,
+          "n_pairs": 300,
+          "n_tp": 250
+        },
+        "position": {
+          "recall": 0.8933333333333333,
+          "n_pairs": 300,
+          "n_tp": 268
+        },
+        "gradient": {
+          "recall": 0.6666666666666666,
+          "n_pairs": 300,
+          "n_tp": 200
+        },
+        "rounded": {
+          "recall": 0.7733333333333333,
+          "n_pairs": 300,
+          "n_tp": 232
+        }
+      }
+    },
+    "auroc_diff_vs_no_diff": 0.99251,
+    "detection": {
+      "precision": 1.0,
+      "recall": 0.8712820512820513,
+      "f1": 0.931214031241436,
+      "accuracy": 0.8859090909090909
+    },
+    "detection_by_tier": {
+      "easy": 0.933076923076923,
+      "medium": 0.8969230769230769,
+      "hard": 0.7838461538461539,
+      "no_diff": 1.0
+    },
+    "detection_by_operator": {
+      "font_weight": {
+        "n": 300,
+        "recall": 0.8333333333333334
+      },
+      "font_size": {
+        "n": 300,
+        "recall": 0.92
+      },
+      "letter_spacing": {
+        "n": 300,
+        "recall": 0.97
+      },
+      "line_height": {
+        "n": 300,
+        "recall": 0.89
+      },
+      "text": {
+        "n": 300,
+        "recall": 0.8666666666666667
+      },
+      "color": {
+        "n": 300,
+        "recall": 0.7733333333333333
+      },
+      "opacity": {
+        "n": 300,
+        "recall": 0.95
+      },
+      "gradient": {
+        "n": 300,
+        "recall": 0.6666666666666666
+      },
+      "position": {
+        "n": 300,
+        "recall": 0.8933333333333333
+      },
+      "spacing": {
+        "n": 300,
+        "recall": 0.9533333333333334
+      },
+      "justify": {
+        "n": 300,
+        "recall": 0.9733333333333334
+      },
+      "border": {
+        "n": 300,
+        "recall": 0.8633333333333333
+      },
+      "rounded": {
+        "n": 300,
+        "recall": 0.7733333333333333
+      }
+    },
+    "no_diff_fpr_at_95_detection_recall": {
+      "threshold": 0.37897607684135437,
+      "recall": 0.95,
+      "fpr": 0.0
+    },
+    "localization": {
+      "target": "Visible intersection of native target element, not changed-pixel bbox",
+      "n_changed": 3900,
+      "n_box": 3900,
+      "n_point": 3900,
+      "mean_iou_all_changed": 0.16005145252959654,
+      "pointing_all_changed": 0.33794871794871795,
+      "mean_iou_conditional": 0.16005145252959654,
+      "pointing_conditional": 0.33794871794871795,
+      "localized_recall_iou50": 0.008717948717948718
+    },
+    "type_classification": {
+      "status": "unavailable",
+      "mapped_support": 2616,
+      "predicted_support": 0,
+      "metrics": null
+    },
+    "taxonomy_slices": {
+      "mapped": {
+        "n": 2616,
+        "detection_recall": 0.8814984709480123
+      },
+      "unmapped": {
+        "n": 1284,
+        "detection_recall": 0.8504672897196262
+      }
+    }
+  },
+  "predictions_sha256": "814f3b5ab16216dc403757d9e387cba6ef12fead75f79cecd390c5dfbae6f301",
+  "frozen_sha256": "8e1ce5d1afb9f1293050fd51dac09a23e1b1a10e03a8724f95384ceb68fb2da6",
+  "artifact_hashes": {
+    "official_predictions": null,
+    "judged": null,
+    "judge_metadata": null
+  }
+}

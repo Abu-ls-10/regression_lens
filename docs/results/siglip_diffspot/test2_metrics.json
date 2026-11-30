@@ -1,0 +1,146 @@
+{
+  "test": 2,
+  "run": "selected-clip-family",
+  "preliminary": false,
+  "official_status": "official description scoring",
+  "official_metrics": {
+    "overall_accuracy": 0.3856818181818182,
+    "diff_overall_recall": 0.3069230769230769,
+    "no_diff_specificity": 1.0,
+    "n_total": 4400,
+    "n_has_diff": 3900,
+    "n_no_diff": 500,
+    "n_tp": 1197,
+    "n_tn": 500,
+    "by_tier": {
+      "easy": {
+        "recall": 0.47384615384615386,
+        "n_pairs": 1300,
+        "n_tp": 616
+      },
+      "hard": {
+        "recall": 0.12923076923076923,
+        "n_pairs": 1300,
+        "n_tp": 168
+      },
+      "medium": {
+        "recall": 0.3176923076923077,
+        "n_pairs": 1300,
+        "n_tp": 413
+      }
+    },
+    "by_operator": {
+      "text": {
+        "recall": 0.5633333333333334,
+        "n_pairs": 300,
+        "n_tp": 169
+      },
+      "line_height": {
+        "recall": 0.22333333333333333,
+        "n_pairs": 300,
+        "n_tp": 67
+      },
+      "opacity": {
+        "recall": 0.3566666666666667,
+        "n_pairs": 300,
+        "n_tp": 107
+      },
+      "letter_spacing": {
+        "recall": 0.44,
+        "n_pairs": 300,
+        "n_tp": 132
+      },
+      "font_size": {
+        "recall": 0.22666666666666666,
+        "n_pairs": 300,
+        "n_tp": 68
+      },
+      "color": {
+        "recall": 0.2966666666666667,
+        "n_pairs": 300,
+        "n_tp": 89
+      },
+      "border": {
+        "recall": 0.35333333333333333,
+        "n_pairs": 300,
+        "n_tp": 106
+      },
+      "spacing": {
+        "recall": 0.18666666666666668,
+        "n_pairs": 300,
+        "n_tp": 56
+      },
+      "justify": {
+        "recall": 0.49666666666666665,
+        "n_pairs": 300,
+        "n_tp": 149
+      },
+      "font_weight": {
+        "recall": 0.18,
+        "n_pairs": 300,
+        "n_tp": 54
+      },
+      "position": {
+        "recall": 0.19,
+        "n_pairs": 300,
+        "n_tp": 57
+      },
+      "gradient": {
+        "recall": 0.2633333333333333,
+        "n_pairs": 300,
+        "n_tp": 79
+      },
+      "rounded": {
+        "recall": 0.21333333333333335,
+        "n_pairs": 300,
+        "n_tp": 64
+      }
+    }
+  },
+  "supplementary": {
+    "verification_counts": {
+      "accept": 2067,
+      "reject": 2332,
+      "unsure": 1
+    },
+    "abstention_rate": 0.00022727272727272727,
+    "accepted_issue_detection": {
+      "precision": 1.0,
+      "recall": 0.53,
+      "f1": 0.6928104575163399,
+      "accuracy": 0.5834090909090909
+    },
+    "proposal_localization": {
+      "target": "Visible intersection of native target element, not changed-pixel bbox",
+      "n_changed": 3900,
+      "n_box": 3900,
+      "n_point": 3900,
+      "mean_iou_all_changed": 0.17508083443079292,
+      "pointing_all_changed": 0.8946153846153846,
+      "mean_iou_conditional": 0.17508083443079292,
+      "pointing_conditional": 0.8946153846153846,
+      "localized_recall_iou50": 0.054615384615384614
+    },
+    "final_localization": {
+      "target": "Visible intersection of native target element, not changed-pixel bbox",
+      "n_changed": 3900,
+      "n_box": 2067,
+      "n_point": 2067,
+      "mean_iou_all_changed": 0.11046211827947375,
+      "pointing_all_changed": 0.4864102564102564,
+      "mean_iou_conditional": 0.20841909109334672,
+      "pointing_conditional": 0.9177552007740687,
+      "localized_recall_iou50": 0.04282051282051282
+    },
+    "correctly_described_and_localized_recall_iou50": 0.027692307692307693,
+    "coordinate_refinement": false
+  },
+  "base_predictions_sha256": "01f8d2eed022d2b0b18bb970de7dbacd8dca2f61c59d17e6d73ed77370a9a046",
+  "predictions_sha256": "c799a7bec8d9d9b97bb6f3baf60059061f7b84863573ac259a4197a14d07f858",
+  "frozen_sha256": "93792e6087c56e69eb17a1a31a9bad16fe853a82406f2269d649419a7078ba1b",
+  "artifact_hashes": {
+    "decisions": "65f5b3fb0e4a032720a8b09c4329753eddc71f8fdff5a585eaff7f01e2bb322b",
+    "judged": "77679cf0b7b6dcdfca813abf9ea65bcffaf333326ee53c25608f7ed6e054fb5d",
+    "judge_metadata": "d3570ca792b23e569b70b6af3c2cf623f8aa4b1b878f3aca0d11e4ff4cee9dee"
+  }
+}

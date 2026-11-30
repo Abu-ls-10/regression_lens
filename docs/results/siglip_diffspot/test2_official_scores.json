@@ -1,0 +1,101 @@
+{
+  "judge_version": "v2.0",
+  "judge_model": "gpt-oss-120b",
+  "reasoning_effort": "high",
+  "n_predictions": 4400,
+  "n_judged": 4400,
+  "report": {
+    "overall_accuracy": 0.3856818181818182,
+    "diff_overall_recall": 0.3069230769230769,
+    "no_diff_specificity": 1.0,
+    "n_total": 4400,
+    "n_has_diff": 3900,
+    "n_no_diff": 500,
+    "n_tp": 1197,
+    "n_tn": 500,
+    "by_tier": {
+      "easy": {
+        "recall": 0.47384615384615386,
+        "n_pairs": 1300,
+        "n_tp": 616
+      },
+      "hard": {
+        "recall": 0.12923076923076923,
+        "n_pairs": 1300,
+        "n_tp": 168
+      },
+      "medium": {
+        "recall": 0.3176923076923077,
+        "n_pairs": 1300,
+        "n_tp": 413
+      }
+    },
+    "by_operator": {
+      "text": {
+        "recall": 0.5633333333333334,
+        "n_pairs": 300,
+        "n_tp": 169
+      },
+      "line_height": {
+        "recall": 0.22333333333333333,
+        "n_pairs": 300,
+        "n_tp": 67
+      },
+      "opacity": {
+        "recall": 0.3566666666666667,
+        "n_pairs": 300,
+        "n_tp": 107
+      },
+      "letter_spacing": {
+        "recall": 0.44,
+        "n_pairs": 300,
+        "n_tp": 132
+      },
+      "font_size": {
+        "recall": 0.22666666666666666,
+        "n_pairs": 300,
+        "n_tp": 68
+      },
+      "color": {
+        "recall": 0.2966666666666667,
+        "n_pairs": 300,
+        "n_tp": 89
+      },
+      "border": {
+        "recall": 0.35333333333333333,
+        "n_pairs": 300,
+        "n_tp": 106
+      },
+      "spacing": {
+        "recall": 0.18666666666666668,
+        "n_pairs": 300,
+        "n_tp": 56
+      },
+      "justify": {
+        "recall": 0.49666666666666665,
+        "n_pairs": 300,
+        "n_tp": 149
+      },
+      "font_weight": {
+        "recall": 0.18,
+        "n_pairs": 300,
+        "n_tp": 54
+      },
+      "position": {
+        "recall": 0.19,
+        "n_pairs": 300,
+        "n_tp": 57
+      },
+      "gradient": {
+        "recall": 0.2633333333333333,
+        "n_pairs": 300,
+        "n_tp": 79
+      },
+      "rounded": {
+        "recall": 0.21333333333333335,
+        "n_pairs": 300,
+        "n_tp": 64
+      }
+    }
+  }
+}

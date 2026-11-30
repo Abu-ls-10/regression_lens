@@ -145,6 +145,34 @@ One checkpoint and one API run provide no seed/provider uncertainty estimate.
 
 ## Regenerate
 
+### Run the adapter
+
+Install the project's `dino` and `evaluation` extras in your model environment.
+Create a local ignored model config with `checkpoint` (absolute path),
+`checkpoint_sha256` (the actual hash), and `device` (`cuda` or `cpu`). The checkpoint
+directory must retain its original `config.json` and `complete.json`. The adapter
+loads the pinned backbone and validates its saved preprocessing contract.
+
+```bash
+python3 scripts/dino_diffspot.py parity \
+  --model-config /path/to/model-config.json \
+  --evaluation /path/to/dinov2_validation/B_seed490_step2000 \
+  --data-root /path/to/d2c_v3 --n 4 --out outputs/parity.jsonl
+python3 scripts/dino_diffspot.py predict \
+  --model-config /path/to/model-config.json \
+  --dataset /path/to/diffspot-v1 --out outputs/dino-base.jsonl
+```
+
+Parity needs saved validation predictions, their parent evaluation config and
+raw maps. Use a fresh output path; partial outputs are preserved, and DINO
+inference does not resume automatically. For the shared smoke runner, the adapter
+factory is `regression_lens.models.dino_diffspot:create_predictor`. Full Test 1/2
+scoring uses `scripts/diffspot.py`; paid inference uses the existing main-branch
+Kimi/package/judge scripts and a locally configured OpenRouter key. The reporting
+command below is offline and never reads API credentials.
+
+### Verify and regenerate aggregate results
+
 From the repository root, using the transferred bundle extracted outside Git:
 
 ```bash
