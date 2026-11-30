@@ -8,7 +8,7 @@
 ## Context
 
 The completed DINO A/B/C runs export scores and points, so the shared scorer
-cannot compute box IoU. The user authorized adding boxes without retraining.
+cannot compute box IoU. The approved extension adds boxes without retraining.
 Saved full-page heatmaps already provide the necessary spatial output. The
 local report bundle excludes those maps; the lab originals are required.
 

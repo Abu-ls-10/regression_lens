@@ -6,9 +6,29 @@ PyTorch 2.8.0/torchvision 0.23.0 versions as the local notebook, with CUDA wheel
 instead of the Windows CPU environment. Driver-reported CUDA 13.0 does not require
 installing a CUDA 13 toolkit for these wheels.
 
-## Environment (remote terminal)
+## Existing lab environment
 
-**Current host recovery:** the home quota subsequently prevented even the 2 MB
+The working environment is stored outside the home-directory quota at
+`/virtual/.cache/$USER/csc490/.venv`. CUDA-enabled PyTorch 2.8.0+cu128 and the
+RTX 4080 were verified during the completed experiments. Use the existing
+environment before attempting a new installation:
+
+```bash
+export LAB_ROOT="/virtual/.cache/$USER/csc490"
+source "$LAB_ROOT/.venv/bin/activate"
+python3 -c "import sys, torch; print(sys.executable); print(torch.__version__); print(torch.cuda.is_available())"
+```
+
+Repositories, datasets, outputs and model caches also belong under `LAB_ROOT`.
+Keep backups outside the machine-local cache. The commands below record the
+original installation and quota-recovery procedure; the failed home-directory
+installation should not be repeated for normal use.
+
+## Historical installation and quota recovery (2026-11-14)
+
+### Original environment attempt
+
+**Original failure:** the home quota prevented even the 2 MB
 pip bootstrap. Do not retry the home-based environment below on this account
 until storage is resolved. Use the machine-local recovery checkpoint in the
 quota section first; its new workspace path must also be used for later transfer
@@ -80,7 +100,8 @@ that bootstrap succeeds, use the explicit interpreter for the GPU installation:
 
 This is machine-local cache storage, not guaranteed persistent project storage.
 Keep the original transfer archives on the PC and back up results outside this
-cache. Its successful bootstrap and GPU install are still awaiting user output.
+cache. Environment creation and CUDA installation subsequently succeeded, as
+verified by the completed lab experiments.
 Do not upload the dataset to the full home filesystem.
 
 ## Transfer from Windows

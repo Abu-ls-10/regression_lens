@@ -95,4 +95,4 @@ The record should include:
 - metrics and threshold-selection method; and
 - concise observations, failures, and deviations from this protocol.
 
-MLflow or Weights & Biases is not required during the bootstrap phase. The priority is complete, reviewable records rather than a particular tracking service.
+Experiment records are stored in versioned configurations, JSON metrics and run manifests. MLflow and Weights & Biases are optional; neither is required to reproduce the recorded experiments.

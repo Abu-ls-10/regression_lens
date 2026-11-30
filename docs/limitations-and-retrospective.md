@@ -185,7 +185,7 @@ official judge in the primary benchmark result.
 
 ### Recorded decision
 
-The shared Test 2 configuration uses Kimi K2.5 with thinking disabled. The user
+The shared Test 2 configuration uses Kimi K2.5 with thinking disabled. The project discussion
 identifies API cost control as a motivation; the team's earlier mapping document
 also records serving/provider considerations. Both should be reported as
 practical design constraints, without assuming that a named provider supports

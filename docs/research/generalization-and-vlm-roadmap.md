@@ -5,10 +5,10 @@
 **Current protocol:** ADR 0007 supersedes the half split and forbids training
 or tuning on DiffSpot; use full-release evaluation after Design2Code selection. Adaptation/60-20-20 split suggestions below were not adopted
 and are not launch instructions. The current team protocol takes precedence.
-The user now proposes DiffSpot adaptation on one partition and evaluation on
-another. This changes its earlier external-only role. Record a superseding ADR
-and fixed source-group manifests before adaptation; do not silently reinterpret
-the completed Design2Code results. No DiffSpot data was downloaded, partitioned,
+The historical proposal considered DiffSpot adaptation on one partition and
+evaluation on another. That proposal was not adopted; ADR 0007 retains
+DiffSpot exclusively for external evaluation. Any future adaptation would
+require a superseding ADR and fixed source-group manifests. No DiffSpot data was downloaded, partitioned,
 trained on or scored during this research pass. Existing 390/69 splits stay intact.
 
 ## Evidence and task mismatch

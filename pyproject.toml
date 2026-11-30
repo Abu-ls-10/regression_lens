@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "regression-lens"
 version = "0.1.0"
-description = "Research scaffold for nuisance-aware visual regression detection"
+description = "Paired-image visual regression detection and evaluation for web interfaces"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []

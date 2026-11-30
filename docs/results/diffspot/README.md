@@ -74,7 +74,7 @@ does not supply its supplementary acceptance/final-localization outputs.
 
 ## Dataset fingerprints and verification levels
 
-The user confirms all teammates used the same DiffSpot v1 ZIP and reports name
+The project discussion confirms a shared DiffSpot v1 ZIP across all teammates and reports name
 the same release revision. Original frozen records are preserved unchanged.
 
 | Tracks | Frozen manifest SHA256 prefix | Reconciliation |
