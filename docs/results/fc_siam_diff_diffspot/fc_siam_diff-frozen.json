@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "selection_dataset": "design2code_val",
+  "runs": [
+    {
+      "id": "selected-fc-siam",
+      "family": "FC-Siam-diff",
+      "checkpoint_sha256": "1ab65e606aa77fd32303e463a7faffd076c8293139beb3ae34e35c6c083f9c29",
+      "checkpoint_fingerprint_source": "model owner; weights not read by this dataset tool",
+      "seed_policy": "Single checkpoint: run 3 (20261111-210302), best pass 33; inference has no randomness",
+      "preprocessing": "RGB; both screenshots padded white at the bottom and right to the larger size; predicted on 192 px squares around differing pixels (INPUT_MODE diff_squares)",
+      "box_rule": "Box around all pixels with regression confidence > 0.5; point at the most confident pixel; none if nothing is flagged",
+      "supports_type": true,
+      "threshold": 0.08158037811517715,
+      "validation_metrics_sha256": "c491e2d32b344868af4f3ff09fa1b2df540c938b639c68c840918bb3fbbc3892",
+      "base_prompt_version": "base-v1"
+    }
+  ],
+  "kimi": {
+    "model": "kimi-k2.5",
+    "prompt_version": "rl-verify-v1",
+    "prompt_sha256": "19625ea5f604086ca48719279fc07f90adee0857781f3d6e2eb1a9fa434abd59",
+    "temperature": 0,
+    "max_tokens": 16384,
+    "max_regions": 1,
+    "crop_padding_px": 32,
+    "overview_width_px": 1280,
+    "coordinate_refinement": false,
+    "no_diff_response": "No differences identified.",
+    "api": "OpenRouter moonshotai/kimi-k2.5, provider amazon-bedrock, no fallbacks",
+    "thinking": "disabled",
+    "image_labels": [
+      "Image A overview (expected):",
+      "Image B overview (actual):",
+      "Image A crop (expected), proposed region:",
+      "Image B crop (actual), proposed region:"
+    ],
+    "no_box_rule": "Pairs without a detector box are answered reject with the no-difference text; Kimi is not called"
+  },
+  "dataset_manifest_sha256": "f79c69354dd1801bac3e9bab25e17f845c61b673ffdf81abd1c768942272b267",
+  "preliminary": false,
+  "official_provenance_sha256": "545a124ef197e163c9bc5c27d1c2b368723f70e4369f0e48488ae97335102203",
+  "design2code_split_sha256": "f98ba5e9a49865e5741440e216af119aaddd3f68eb1630e2dbca4046ed889b32",
+  "scorer_sha256": "d2e0f9a27fda91e97f12aa6477364d70b1a1190014e87c08933db1b030dc95f6",
+  "source_specification_sha256": "48b85aa8b4cb35f0d7f7527023d9638d6536a586076713ef4088cae5c1859510",
+  "policy": "No DiffSpot training, threshold/prompt/checkpoint tuning or per-model VLM tuning",
+  "round": "single-model"
+}
