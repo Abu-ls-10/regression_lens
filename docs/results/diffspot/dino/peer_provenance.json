@@ -1,0 +1,39 @@
+{
+  "commit": "9c94297fbf20f44b13a25705df96818adc285607",
+  "peers": {
+    "SigLIP": {
+      "source": "docs/results/siglip_diffspot/siglip_ft4_s0-frozen.json",
+      "dataset_manifest_sha256": "de40c330d3633ae647b9eb2d49b40496b1313e6c972c018fc278422fc90451ac",
+      "matches": {
+        "dataset_manifest_sha256": false,
+        "official_provenance_sha256": true,
+        "design2code_split_sha256": true,
+        "scorer_sha256": true
+      },
+      "kimi_settings_equal": true
+    },
+    "SAM2 B": {
+      "source": "docs/results/convnext_sam2/sam2_B-frozen.json",
+      "dataset_manifest_sha256": "de40c330d3633ae647b9eb2d49b40496b1313e6c972c018fc278422fc90451ac",
+      "matches": {
+        "dataset_manifest_sha256": false,
+        "official_provenance_sha256": true,
+        "design2code_split_sha256": true,
+        "scorer_sha256": true
+      },
+      "kimi_settings_equal": true
+    },
+    "FC-Siam-diff": {
+      "source": "docs/results/fc_siam_diff_diffspot/fc_siam_diff-frozen.json",
+      "dataset_manifest_sha256": "f79c69354dd1801bac3e9bab25e17f845c61b673ffdf81abd1c768942272b267",
+      "matches": {
+        "dataset_manifest_sha256": false,
+        "official_provenance_sha256": true,
+        "design2code_split_sha256": true,
+        "scorer_sha256": true
+      },
+      "kimi_settings_equal": true
+    }
+  },
+  "conclusion": "Shared ZIP confirmed; DINO/FC-Siam manifest serialization reconciled in shared provenance audit; SigLIP/SAM2 metadata discrepancy remains unexplained."
+}

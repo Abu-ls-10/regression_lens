@@ -1,5 +1,10 @@
 # Project overview
 
+For the completed study's formal positioning, contribution statements and
+paper-ready abstract, see [research framing](research-framing.md). Detailed
+experiment evidence is linked there; this overview retains the project's
+original motivation and data strategy.
+
 ## Problem
 
 Pixel-level screenshot differences are not equivalent to UI defects. Harmless rasterization, resampling, or browser variation can change pixels, while a small typography or spacing change can violate the intended design. Regression Lens studies whether paired-image vision methods can separate those cases.

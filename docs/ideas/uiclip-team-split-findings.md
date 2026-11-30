@@ -75,7 +75,7 @@ The validation set has 138 benign pairs, so one flagged benign pair is 0.7 perce
 
 7. **Detection is saturated on validation.**
    - Every fine-tuned run scores AUROC ≥ 0.9996 and flags no benign pairs at 95% recall.
-   - The validation set can't rank these models. They were compared on all of DiffSpot instead; see [SigLIP-512 on DiffSpot](../results/siglip_diffspot/README.md). There, the fine-tuned models do separate: recall 0.965 for SigLIP against 0.983–0.990 for UIClip and CLIP.
+   - The validation set can't rank these models. They were compared on all of DiffSpot instead; see [SigLIP-512 on DiffSpot](../results/diffspot/siglip/README.md). There, the fine-tuned models do separate: recall 0.965 for SigLIP against 0.983–0.990 for UIClip and CLIP.
 
 8. **Checkpoints are selected by best validation AUROC, and validation loss would not be a better rule.**
    - Mean total validation loss is lowest at epochs 5–7, yet 15 of the 22 runs selected epoch 9 or 10. That looks like selecting overfit models, but the total is mostly one head's loss:
@@ -91,12 +91,12 @@ The validation set has 138 benign pairs, so one flagged benign pair is 0.7 perce
    - **Best AUROC has two known weaknesses:**
      - Once AUROC reaches 1.000, as it does for the fine-tuned models, the choice among tied epochs is arbitrary.
      - Because the epoch is chosen on the validation pages, validation numbers are optimistic.
-   - Neither is fixed by changing the rule. Both are measured by comparing models on data that played no part in selection. DiffSpot plays that role ([ADR 0007](../adr/0007-frozen-full-diffspot-benchmark.md), which replaced ADR 0005's half split); see [SigLIP-512 on DiffSpot](../results/siglip_diffspot/README.md).
+   - Neither is fixed by changing the rule. Both are measured by comparing models on data that played no part in selection. DiffSpot plays that role ([ADR 0007](../adr/0007-frozen-full-diffspot-benchmark.md), which replaced ADR 0005's half split); see [SigLIP-512 on DiffSpot](../results/diffspot/siglip/README.md).
    - **Decision:** every model keeps its best-AUROC checkpoint. If mutation type becomes a priority, it should get its own checkpoint, selected by type macro-F1, because the type head peaks earlier than the others.
 
 ## On DiffSpot
 
-The SigLIP-512 fine-tuned run (seed 0) is the CLIP-family entry in the DiffSpot benchmark. Six fine-tuned UIClip and CLIP runs were also run through Test 1 as exploratory extras. Full results are in [SigLIP-512 on DiffSpot](../results/siglip_diffspot/README.md).
+The SigLIP-512 fine-tuned run (seed 0) is the CLIP-family entry in the DiffSpot benchmark. Six fine-tuned UIClip and CLIP runs were also run through Test 1 as exploratory extras. Full results are in [SigLIP-512 on DiffSpot](../results/diffspot/siglip/README.md).
 
 - **Detection transfers.** With Design2Code thresholds, every run catches 96.5–99.0% of the 3,900 changes and flags none of the 500 identical pairs.
 - **Localization doesn't.** Points land on the changed element 87–90% of the time, but only 5–10% of boxes overlap it with IoU ≥ 0.5.
@@ -126,11 +126,11 @@ The same non-determinism produced the 25 broken no-change pairs. Benign pairs ca
 - **The validation set is small:** 69 pages, 138 benign pairs and 69 no-change pairs. Differences of a percentage point or two are within noise.
 - **Not comparable with the old split's numbers.** The old placeholder split validated on 73 different pages, including some with broken no-change pairs. Use the old results only for the direction of a change.
 - **SigLIP fine-tuned has one seed.**
-- **Held-out evaluation is on DiffSpot, not Design2Code.** There is no internal Design2Code test split. The SigLIP entry and six exploratory UIClip/CLIP runs were evaluated on all 4,400 DiffSpot pairs; see [SigLIP-512 on DiffSpot](../results/siglip_diffspot/README.md).
+- **Held-out evaluation is on DiffSpot, not Design2Code.** There is no internal Design2Code test split. The SigLIP entry and six exploratory UIClip/CLIP runs were evaluated on all 4,400 DiffSpot pairs; see [SigLIP-512 on DiffSpot](../results/diffspot/siglip/README.md).
 
 ## Next steps
 
-- **Done:** the models were compared on the full DiffSpot release under ADR 0007, not ADR 0005's half split: [SigLIP-512 on DiffSpot](../results/siglip_diffspot/README.md). On DiffSpot, SigLIP's pointing lead mostly disappears (0.895 against 0.869–0.893), and its recall and IoU are below UIClip and CLIP.
+- **Done:** the models were compared on the full DiffSpot release under ADR 0007, not ADR 0005's half split: [SigLIP-512 on DiffSpot](../results/diffspot/siglip/README.md). On DiffSpot, SigLIP's pointing lead mostly disappears (0.895 against 0.869–0.893), and its recall and IoU are below UIClip and CLIP.
 - Review the benign pairs manually, starting with those in the table above.
 - Run CLIP ViT-B/16 to separate patch size from pretraining in SigLIP's pointing lead.
 - Improve box extraction; IoU is stuck at about 0.22 for every model.
@@ -138,7 +138,7 @@ The same non-determinism produced the 25 broken no-change pairs. Benign pairs ca
 
 ## Figures
 
-Generated by `python scripts/plot_uiclip_findings.py --only team_split` into [`docs/figures/uiclip/team_split/`](../figures/uiclip/team_split/). The older `first_batch/` and `all_experiments/` folders are the placeholder-split figures and are unchanged.
+Generated by `python scripts/plot_uiclip_findings.py --only team_split` into [`docs/figures/uiclip/team_split/`](../figures/uiclip/team_split). The older `first_batch/` and `all_experiments/` folders are the placeholder-split figures and are unchanged.
 
 ![All eight experiments and the settings each changes](../figures/uiclip/team_split/1_experiments.png)
 

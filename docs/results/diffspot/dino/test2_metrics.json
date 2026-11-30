@@ -1,0 +1,146 @@
+{
+  "test": 2,
+  "run": "selected-dino",
+  "preliminary": false,
+  "official_status": "official description scoring",
+  "official_metrics": {
+    "overall_accuracy": 0.38886363636363636,
+    "diff_overall_recall": 0.31051282051282053,
+    "no_diff_specificity": 1.0,
+    "n_total": 4400,
+    "n_has_diff": 3900,
+    "n_no_diff": 500,
+    "n_tp": 1211,
+    "n_tn": 500,
+    "by_tier": {
+      "easy": {
+        "recall": 0.48384615384615387,
+        "n_pairs": 1300,
+        "n_tp": 629
+      },
+      "hard": {
+        "recall": 0.13538461538461538,
+        "n_pairs": 1300,
+        "n_tp": 176
+      },
+      "medium": {
+        "recall": 0.3123076923076923,
+        "n_pairs": 1300,
+        "n_tp": 406
+      }
+    },
+    "by_operator": {
+      "text": {
+        "recall": 0.5466666666666666,
+        "n_pairs": 300,
+        "n_tp": 164
+      },
+      "line_height": {
+        "recall": 0.23666666666666666,
+        "n_pairs": 300,
+        "n_tp": 71
+      },
+      "opacity": {
+        "recall": 0.37,
+        "n_pairs": 300,
+        "n_tp": 111
+      },
+      "letter_spacing": {
+        "recall": 0.41333333333333333,
+        "n_pairs": 300,
+        "n_tp": 124
+      },
+      "font_size": {
+        "recall": 0.18666666666666668,
+        "n_pairs": 300,
+        "n_tp": 56
+      },
+      "color": {
+        "recall": 0.29,
+        "n_pairs": 300,
+        "n_tp": 87
+      },
+      "border": {
+        "recall": 0.35,
+        "n_pairs": 300,
+        "n_tp": 105
+      },
+      "spacing": {
+        "recall": 0.21666666666666667,
+        "n_pairs": 300,
+        "n_tp": 65
+      },
+      "justify": {
+        "recall": 0.4766666666666667,
+        "n_pairs": 300,
+        "n_tp": 143
+      },
+      "font_weight": {
+        "recall": 0.19,
+        "n_pairs": 300,
+        "n_tp": 57
+      },
+      "position": {
+        "recall": 0.2,
+        "n_pairs": 300,
+        "n_tp": 60
+      },
+      "gradient": {
+        "recall": 0.3,
+        "n_pairs": 300,
+        "n_tp": 90
+      },
+      "rounded": {
+        "recall": 0.26,
+        "n_pairs": 300,
+        "n_tp": 78
+      }
+    }
+  },
+  "supplementary": {
+    "verification_counts": {
+      "accept": 2104,
+      "reject": 2292,
+      "unsure": 4
+    },
+    "abstention_rate": 0.0009090909090909091,
+    "accepted_issue_detection": {
+      "precision": 1.0,
+      "recall": 0.5394871794871795,
+      "f1": 0.7008660892738174,
+      "accuracy": 0.5918181818181818
+    },
+    "proposal_localization": {
+      "target": "Visible intersection of native target element, not changed-pixel bbox",
+      "n_changed": 3900,
+      "n_box": 3900,
+      "n_point": 3900,
+      "mean_iou_all_changed": 0.2183906610095198,
+      "pointing_all_changed": 0.9535897435897436,
+      "mean_iou_conditional": 0.2183906610095198,
+      "pointing_conditional": 0.9535897435897436,
+      "localized_recall_iou50": 0.10948717948717948
+    },
+    "final_localization": {
+      "target": "Visible intersection of native target element, not changed-pixel bbox",
+      "n_changed": 3900,
+      "n_box": 2104,
+      "n_point": 2104,
+      "mean_iou_all_changed": 0.13977148551484966,
+      "pointing_all_changed": 0.5143589743589744,
+      "mean_iou_conditional": 0.2590821261919742,
+      "pointing_conditional": 0.9534220532319392,
+      "localized_recall_iou50": 0.09
+    },
+    "correctly_described_and_localized_recall_iou50": 0.04846153846153846,
+    "coordinate_refinement": false
+  },
+  "base_predictions_sha256": "67a1efb9f99c59a9145b18ce1bbc8a00d5a1f7670a032c58249b4860549d51f7",
+  "predictions_sha256": "491e35df220ea16124429b69e56e3c2cb28b0944be635e2f14b47f13fd3c37da",
+  "frozen_sha256": "cbabb91b872743aaa9551bb694b5b1b19a3911ac27fa02b31bf1d7e90f042346",
+  "artifact_hashes": {
+    "decisions": "5471cfaf448792ad188ac467084a84f931e5abdb9ed17cd077437214ef6436cf",
+    "judged": "af6f382993812e26d91ab6a495d22c71b95553f7a49525fe720ca14024505634",
+    "judge_metadata": "8bceb304324ba2b8c20f91dc651e7cbd75ade9f62fcb53a8661b512f73b076c7"
+  }
+}

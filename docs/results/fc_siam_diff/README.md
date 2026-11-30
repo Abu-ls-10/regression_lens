@@ -44,4 +44,4 @@ The saved metrics were reproduced; no retraining or threshold-rule change
 was involved. Historical source paths inside the saved JSON are retained as
 provenance even though the evidence now lives under `docs/results/`.
 
-DiffSpot benchmark results (Test 1 and Test 2): [fc_siam_diff_diffspot](../fc_siam_diff_diffspot/README.md).
+DiffSpot benchmark results (Test 1 and Test 2): [fc_siam_diff_diffspot](../diffspot/fc_siam_diff/README.md).

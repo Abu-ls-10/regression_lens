@@ -1,0 +1,13 @@
+metric,value
+DINO detection recall,0.8933333333333333
+DINO detection F1,0.9436619718309859
+DINO AUROC,0.9999933333333333
+Kimi acceptance recall,0.5394871794871795
+Official description recall,0.31051282051282053
+Official overall accuracy,0.38886363636363636
+Correct text among accepted changes,0.5755703422053232
+Proposal mean IoU,0.2183906610095198
+Proposal pointing,0.9535897435897436
+Final mean IoU all changed,0.13977148551484966
+Final mean IoU returned boxes,0.2590821261919742
+Correct text and localization IoU50,0.04846153846153846

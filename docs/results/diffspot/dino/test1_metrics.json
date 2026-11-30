@@ -1,0 +1,304 @@
+{
+  "test": 1,
+  "run": "selected-dino",
+  "preliminary": false,
+  "official_status": "unavailable: no free-form mutation-identification output/judgments supplied",
+  "official_metrics": {
+    "overall_accuracy": null,
+    "diff_overall_recall": null,
+    "no_diff_specificity": null,
+    "n_total": 4400,
+    "n_has_diff": 3900,
+    "n_no_diff": 500,
+    "n_tp": null,
+    "n_tn": null,
+    "by_tier": {
+      "easy": {
+        "recall": null,
+        "n_pairs": 1300,
+        "n_tp": null
+      },
+      "hard": {
+        "recall": null,
+        "n_pairs": 1300,
+        "n_tp": null
+      },
+      "medium": {
+        "recall": null,
+        "n_pairs": 1300,
+        "n_tp": null
+      }
+    },
+    "by_operator": {
+      "text": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "line_height": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "opacity": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "letter_spacing": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "font_size": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "color": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "border": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "spacing": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "justify": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "font_weight": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "position": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "gradient": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      },
+      "rounded": {
+        "recall": null,
+        "n_pairs": 300,
+        "n_tp": null
+      }
+    }
+  },
+  "supplementary": {
+    "threshold": 0.7153723835945129,
+    "threshold_source": "frozen Design2Code validation",
+    "detector_only_report": {
+      "overall_accuracy": 0.9054545454545454,
+      "diff_overall_recall": 0.8933333333333333,
+      "no_diff_specificity": 1.0,
+      "n_total": 4400,
+      "n_has_diff": 3900,
+      "n_no_diff": 500,
+      "n_tp": 3484,
+      "n_tn": 500,
+      "by_tier": {
+        "easy": {
+          "recall": 0.9115384615384615,
+          "n_pairs": 1300,
+          "n_tp": 1185
+        },
+        "hard": {
+          "recall": 0.8384615384615385,
+          "n_pairs": 1300,
+          "n_tp": 1090
+        },
+        "medium": {
+          "recall": 0.93,
+          "n_pairs": 1300,
+          "n_tp": 1209
+        }
+      },
+      "by_operator": {
+        "text": {
+          "recall": 0.79,
+          "n_pairs": 300,
+          "n_tp": 237
+        },
+        "line_height": {
+          "recall": 0.91,
+          "n_pairs": 300,
+          "n_tp": 273
+        },
+        "opacity": {
+          "recall": 0.84,
+          "n_pairs": 300,
+          "n_tp": 252
+        },
+        "letter_spacing": {
+          "recall": 0.94,
+          "n_pairs": 300,
+          "n_tp": 282
+        },
+        "font_size": {
+          "recall": 0.9366666666666666,
+          "n_pairs": 300,
+          "n_tp": 281
+        },
+        "color": {
+          "recall": 0.7933333333333333,
+          "n_pairs": 300,
+          "n_tp": 238
+        },
+        "border": {
+          "recall": 0.8166666666666667,
+          "n_pairs": 300,
+          "n_tp": 245
+        },
+        "spacing": {
+          "recall": 0.9466666666666667,
+          "n_pairs": 300,
+          "n_tp": 284
+        },
+        "justify": {
+          "recall": 0.98,
+          "n_pairs": 300,
+          "n_tp": 294
+        },
+        "font_weight": {
+          "recall": 0.9333333333333333,
+          "n_pairs": 300,
+          "n_tp": 280
+        },
+        "position": {
+          "recall": 0.9933333333333333,
+          "n_pairs": 300,
+          "n_tp": 298
+        },
+        "gradient": {
+          "recall": 0.7933333333333333,
+          "n_pairs": 300,
+          "n_tp": 238
+        },
+        "rounded": {
+          "recall": 0.94,
+          "n_pairs": 300,
+          "n_tp": 282
+        }
+      }
+    },
+    "auroc_diff_vs_no_diff": 0.9999933333333333,
+    "detection": {
+      "precision": 1.0,
+      "recall": 0.8933333333333333,
+      "f1": 0.9436619718309859,
+      "accuracy": 0.9054545454545454
+    },
+    "detection_by_tier": {
+      "easy": 0.9115384615384615,
+      "medium": 0.93,
+      "hard": 0.8384615384615385,
+      "no_diff": 1.0
+    },
+    "detection_by_operator": {
+      "font_weight": {
+        "n": 300,
+        "recall": 0.9333333333333333
+      },
+      "font_size": {
+        "n": 300,
+        "recall": 0.9366666666666666
+      },
+      "letter_spacing": {
+        "n": 300,
+        "recall": 0.94
+      },
+      "line_height": {
+        "n": 300,
+        "recall": 0.91
+      },
+      "text": {
+        "n": 300,
+        "recall": 0.79
+      },
+      "color": {
+        "n": 300,
+        "recall": 0.7933333333333333
+      },
+      "opacity": {
+        "n": 300,
+        "recall": 0.84
+      },
+      "gradient": {
+        "n": 300,
+        "recall": 0.7933333333333333
+      },
+      "position": {
+        "n": 300,
+        "recall": 0.9933333333333333
+      },
+      "spacing": {
+        "n": 300,
+        "recall": 0.9466666666666667
+      },
+      "justify": {
+        "n": 300,
+        "recall": 0.98
+      },
+      "border": {
+        "n": 300,
+        "recall": 0.8166666666666667
+      },
+      "rounded": {
+        "n": 300,
+        "recall": 0.94
+      }
+    },
+    "no_diff_fpr_at_95_detection_recall": {
+      "threshold": 0.6040744781494141,
+      "recall": 0.95,
+      "fpr": 0.0
+    },
+    "localization": {
+      "target": "Visible intersection of native target element, not changed-pixel bbox",
+      "n_changed": 3900,
+      "n_box": 3900,
+      "n_point": 3900,
+      "mean_iou_all_changed": 0.2183906610095198,
+      "pointing_all_changed": 0.9535897435897436,
+      "mean_iou_conditional": 0.2183906610095198,
+      "pointing_conditional": 0.9535897435897436,
+      "localized_recall_iou50": 0.10948717948717948
+    },
+    "type_classification": {
+      "status": "unavailable",
+      "mapped_support": 2616,
+      "predicted_support": 0,
+      "metrics": null
+    },
+    "taxonomy_slices": {
+      "mapped": {
+        "n": 2616,
+        "detection_recall": 0.9124617737003058
+      },
+      "unmapped": {
+        "n": 1284,
+        "detection_recall": 0.8543613707165109
+      }
+    }
+  },
+  "predictions_sha256": "67a1efb9f99c59a9145b18ce1bbc8a00d5a1f7670a032c58249b4860549d51f7",
+  "frozen_sha256": "cbabb91b872743aaa9551bb694b5b1b19a3911ac27fa02b31bf1d7e90f042346",
+  "artifact_hashes": {
+    "official_predictions": null,
+    "judged": null,
+    "judge_metadata": null
+  }
+}
