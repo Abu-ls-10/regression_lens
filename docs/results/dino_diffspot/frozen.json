@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "selection_dataset": "design2code_val",
+  "runs": [
+    {
+      "id": "selected-dino",
+      "family": "DINOv2 B \u2014 frozen backbone and trained spatial head",
+      "checkpoint_sha256": "ad9dd9a40f9fd8a4e173f6522533e026035eeefa26be0fd0d9ad8707431cc20f",
+      "checkpoint_fingerprint_source": "model owner; weights not read by this dataset tool",
+      "seed_policy": "Original v1 run; seed 490; update 2000; single checkpoint",
+      "preprocessing": "RGB; native-scale aligned 448px windows, stride 224; white padding; pinned DINOv2 backbone and saved ImageNet normalization; float32; page score is maximum window confidence; location averaged on 2px grid",
+      "box_rule": "half_peak_largest_4connected_v1; clipped to screenshot union; existing zero-map fallback; point at maximum averaged location response",
+      "supports_type": false,
+      "threshold": 0.7153723835945129,
+      "validation_metrics_sha256": "1db7e58f0183ce69728a66f331c427e7295719228976eb53bc4ac82de42d8de9",
+      "base_prompt_version": "base-v1"
+    }
+  ],
+  "kimi": {
+    "model": "kimi-k2.5",
+    "prompt_version": "rl-verify-v1",
+    "prompt_sha256": "19625ea5f604086ca48719279fc07f90adee0857781f3d6e2eb1a9fa434abd59",
+    "temperature": 0,
+    "max_tokens": 16384,
+    "max_regions": 1,
+    "crop_padding_px": 32,
+    "overview_width_px": 1280,
+    "coordinate_refinement": false,
+    "no_diff_response": "No differences identified.",
+    "api": "OpenRouter moonshotai/kimi-k2.5, provider amazon-bedrock, no fallbacks",
+    "thinking": "disabled",
+    "image_labels": [
+      "Image A overview (expected):",
+      "Image B overview (actual):",
+      "Image A crop (expected), proposed region:",
+      "Image B crop (actual), proposed region:"
+    ],
+    "no_box_rule": "Pairs without a detector box are answered reject with the no-difference text; Kimi is not called"
+  },
+  "dataset_manifest_sha256": "f6763a5facd9494d9c46cf82009335b63a0e6aef117af4352e10623142c4209f",
+  "preliminary": false,
+  "official_provenance_sha256": "545a124ef197e163c9bc5c27d1c2b368723f70e4369f0e48488ae97335102203",
+  "design2code_split_sha256": "f98ba5e9a49865e5741440e216af119aaddd3f68eb1630e2dbca4046ed889b32",
+  "scorer_sha256": "d2e0f9a27fda91e97f12aa6477364d70b1a1190014e87c08933db1b030dc95f6",
+  "source_specification_sha256": "f07ae84340f068ec120e8e73637847e461b196dca68006856152ee2bf99a658f",
+  "policy": "No DiffSpot training, threshold/prompt/checkpoint tuning or per-model VLM tuning",
+  "round": "single-model"
+}

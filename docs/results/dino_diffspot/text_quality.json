@@ -1,0 +1,40 @@
+{
+  "all_changed": {
+    "n": 3900,
+    "correct": 1211,
+    "correct_fraction": 0.31051282051282053,
+    "mutation_verdicts": {
+      "missed": 2278,
+      "correct": 1211,
+      "partial": 411
+    },
+    "pairs_with_hallucinations": 922,
+    "hallucinated_claims": 1038
+  },
+  "accepted_changed": {
+    "n": 2104,
+    "correct": 1211,
+    "correct_fraction": 0.5755703422053232,
+    "mutation_verdicts": {
+      "correct": 1211,
+      "missed": 482,
+      "partial": 411
+    },
+    "pairs_with_hallucinations": 922,
+    "hallucinated_claims": 1038
+  },
+  "changed_detection_acceptance_overlap": {
+    "detected_true_accepted_false": 1528,
+    "detected_true_accepted_true": 1956,
+    "detected_false_accepted_true": 148,
+    "detected_false_accepted_false": 268
+  },
+  "judge_providers": {
+    "DeepInfra": 3921,
+    "Crusoe": 472,
+    "Google": 7
+  },
+  "judge_cost_usd": 1.142906052500021,
+  "kimi_cost_usd": 8.8998,
+  "total_cost_usd": 10.042706052500021
+}

@@ -4,13 +4,13 @@
 
 Given expected and actual screenshots, investigate regression detection,
 localization and optional change classification. Natural-language diagnosis
-is a planned integration stage. No overall winner or deployment claim is made.
+has been evaluated with DINOv2 + Kimi on DiffSpot. No overall winner or deployment claim is made.
 
 ## Current work
 
 | Track | Entry point | Results |
 |---|---|---|
-| DINOv2/v3 | `scripts/dino_heads.py`, `run_dino_fullpage.py` | [Verified A/B/C and box-IoU report](docs/results/dino/trained-validation-results.md) |
+| DINOv2/v3 | `scripts/dino_heads.py`, `run_dino_fullpage.py` | [A/B/C and box-IoU](docs/results/dino/trained-validation-results.md); [DiffSpot Test 1/2](docs/results/dino_diffspot/README.md) |
 | UIClip/CLIP/SigLIP | `scripts/train_uiclip.py`, `run_all_experiments.sh` | [Team-split results](docs/results/uiclip_team_split/README.md) |
 | ConvNeXt/SAM2 encoder | [Team notebook](notebooks/convnext_sam2/CSC490_ConvNeXt_SAM2_team.ipynb) | Notebook-reported; shared rescoring pending |
 | FC-Siam-diff | [Training/export workflow](notebooks/fc_siam_diff/README.md) | [Shared-scorer results and charts](docs/results/fc_siam_diff/README.md) |
@@ -76,6 +76,8 @@ On the lab always use **python3**, including inside its environment. Follow
 home quota. Existing CLI names and run namespaces remain valid.
 
 ## Documentation and collaboration
+
+- [Research framing and paper-writing reference](docs/research-framing.md)
 
 - [Experiment protocol](docs/experiment-protocol.md)
 - [Data policy](data/README.md) and [data design](docs/data-design.md)

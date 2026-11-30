@@ -1,0 +1,28 @@
+{
+  "commit": "07aaaf88a2058e443133e01698dfd44067716e63",
+  "peers": {
+    "SigLIP": {
+      "source": "docs/results/siglip_diffspot/siglip_ft4_s0-frozen.json",
+      "dataset_manifest_sha256": "de40c330d3633ae647b9eb2d49b40496b1313e6c972c018fc278422fc90451ac",
+      "matches": {
+        "dataset_manifest_sha256": false,
+        "official_provenance_sha256": true,
+        "design2code_split_sha256": true,
+        "scorer_sha256": true
+      },
+      "kimi_settings_equal": true
+    },
+    "SAM2 B": {
+      "source": "docs/results/convnext_sam2/sam2_B-frozen.json",
+      "dataset_manifest_sha256": "de40c330d3633ae647b9eb2d49b40496b1313e6c972c018fc278422fc90451ac",
+      "matches": {
+        "dataset_manifest_sha256": false,
+        "official_provenance_sha256": true,
+        "design2code_split_sha256": true,
+        "scorer_sha256": true
+      },
+      "kimi_settings_equal": true
+    }
+  },
+  "conclusion": "shared ZIP confirmed by user; prepared-manifest hash discrepancy remains unexplained, not evidence of different benchmark content"
+}

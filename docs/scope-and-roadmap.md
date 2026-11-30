@@ -74,3 +74,7 @@ experiment expansion below without changing labels, dataset roles or splits.
 | 2026-11-26 | Organize FC-Siam after its merge into main, preserve legacy Python entry points, and restore saved checkpoint settings during export. | Keep all four team tracks navigable and prevent notebook defaults from changing checkpoint inference. | [FC-Siam integration](fc-siam-integration.md); training recipe, labels, split and scorer unchanged |
 
 | 2026-11-26 | Reconcile DiffSpot foundation with merged DINO/FC-Siam work for main. | Preserve all four model tracks, shared commands and both dependency extras while adopting ADR 0007. | [DiffSpot workflow](diffspot-benchmark.md); D2C split/scorer unchanged |
+
+| 2026-11-30 | Complete and verify the original v1 DINOv2 B Test 1/2 DiffSpot run; separate detection, localization and text metrics. | User completed full inference and supplied result artifacts; offline rescoring matches both reports. | [DiffSpot results](results/dino_diffspot/README.md); ADR 0007 unchanged, cross-model manifest equality pending |
+
+| 2026-11-30 | Formalize the completed work as a rigorous empirical and systems contribution, with paper-ready framing and explicit evidence boundaries. | User requested professional capstone/report positioning that emphasizes technical substance and originality. | [Research framing](research-framing.md); no change to experiments, claims of completed extensions, or ADR 0007 |

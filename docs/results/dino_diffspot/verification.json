@@ -1,0 +1,31 @@
+{
+  "recomputed_test1_exact_match": true,
+  "recomputed_test2_exact_match": true,
+  "local_dataset_manifest_matches_frozen": true,
+  "source_revision": "c6dd79d5e1c0cbb4e7ca234c9f53c418a75e30ce",
+  "artifacts": {
+    "base.jsonl": "67a1efb9f99c59a9145b18ce1bbc8a00d5a1f7670a032c58249b4860549d51f7",
+    "frozen.json": "cbabb91b872743aaa9551bb694b5b1b19a3911ac27fa02b31bf1d7e90f042346",
+    "judge-inputs\\judge-metadata.json": "8bceb304324ba2b8c20f91dc651e7cbd75ade9f62fcb53a8661b512f73b076c7",
+    "judged.jsonl": "af6f382993812e26d91ab6a495d22c71b95553f7a49525fe720ca14024505634",
+    "kimi-full\\responses.jsonl": "0731c0b0ec47afcbacd4796f28b009390b0c29b1afe779aa6d8435a8281bd965",
+    "kimi-full\\run.json": "4beaa38612fa1897fef089b6db3b838bd3706efe66d84b5dea80224ac9e440b7",
+    "kimi-full\\settings.json": "6ec762fd1952677fc07e5eb5006601250518019e4e57f7a83c12990e95a35f11",
+    "kimi-full\\verification.jsonl": "5471cfaf448792ad188ac467084a84f931e5abdb9ed17cd077437214ef6436cf",
+    "kimi-official.jsonl": "491e35df220ea16124429b69e56e3c2cb28b0944be635e2f14b47f13fd3c37da",
+    "model-config.json": "d7573110dcf590d02c84ae4c61ec960ccdf7da9c2524da33cf60d4e5d55a6ddc",
+    "parity.jsonl": "9ac1ff88a38c3890ed6c3632dfd73ba1717730303fa54b27dd1977134a6b5539",
+    "spec.json": "f07ae84340f068ec120e8e73637847e461b196dca68006856152ee2bf99a658f",
+    "test1\\metrics.json": "04597ea016c826d39178b91d8be7d050741763539c824ab065dd8b290b44027b",
+    "test2\\metrics.json": "141397fa0b89ebe8c9798d568c24a7b39e634470c52bf09c168f0409253c1900",
+    "test2\\official_predictions.jsonl": "491e35df220ea16124429b69e56e3c2cb28b0944be635e2f14b47f13fd3c37da",
+    "test2\\official_scores.json": "98eaf9b8b2fa48e99b44157d05a05c41523b94ecad29617632e99391a6f2106f"
+  },
+  "dataset_manifest_sha256": "f6763a5facd9494d9c46cf82009335b63a0e6aef117af4352e10623142c4209f",
+  "peer_manifest_sha256": "de40c330d3633ae647b9eb2d49b40496b1313e6c972c018fc278422fc90451ac",
+  "cross_model_dataset_equality": "shared ZIP confirmed by user; prepared-manifest hash discrepancy remains unexplained, not evidence of different benchmark content",
+  "checkpoint_rehashed_locally": false,
+  "real_checkpoint_parity": "4 pairs passed on lab; user supplied output",
+  "scope": "Offline scoring/provenance verification only; no model/API rerun",
+  "dataset_origin_confirmation": "User confirmed on 2026-11-30 that all teammates used the same diffspot-v1 ZIP; peer ZIP checksums and unchanged extraction were not independently inspected."
+}

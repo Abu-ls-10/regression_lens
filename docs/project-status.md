@@ -2,11 +2,13 @@
 
 Reader guide: [Understanding experiments A, B and C](dino-experiments-explained.md).
 
-**Last updated:** 2026-11-26
+Writing reference: [Research framing, contribution statements and paper-ready abstract](research-framing.md).
 
-**Phase:** DiffSpot data/scoring foundation implemented; four-model predictions and remote Kimi/judging pending
+**Last updated:** 2026-11-30
 
-**Current follow-up:** export heatmap-derived boxes and shared-scorer IoU from
+**Phase:** DINO DiffSpot Test 1/2 complete and locally verified; team provenance reconciliation pending
+
+**Earlier D2C follow-up (completed):** export heatmap-derived boxes and shared-scorer IoU from
 the original saved A/B/C maps, without retraining or changing v1 predictions.
 A CPU-only exporter and fixed, annotation-blind half-peak component rule are
 implemented; see [box-localization procedure and lab commands](results/dino/box-localization.md).
@@ -164,3 +166,53 @@ See [integration audit and remaining issues](integration-audit.md).
 4. Any longer-training or localization revision must be a separately declared follow-up. DiffSpot and VLM work remain deferred.
 
 The crops are guided by known mutation locations. These observations study local feature sensitivity and must not be reported as full-page detection performance. The sample/crop manifest and local artifacts live under ignored `outputs/dino_fit/`. See the [notebook guide](../notebooks/README.md).
+
+
+## DINO DiffSpot adapter (2026-11-29)
+
+The lab's original v1 DINOv2 B seed-490 step-2000 checkpoint is selected for
+the two-test run (SHA256 `ad9dd9a40f9fd8a4e173f6522533e026035eeefa26be0fd0d9ad8707431cc20f`).
+Its 1,033-pair Design2Code metrics give threshold `0.7153723835945129`.
+The DiffSpot ZIP checksum passed and it was extracted outside the checkout.
+`models/dino_diffspot.py` provides an image-only adapter with the existing
+full-page scoring, pointing and fixed half-peak box rule. `scripts/dino_diffspot.py`
+adds a saved-score/point/map-derived-box parity gate and label-free predictions.
+At this checkpoint, no DiffSpot performance or real checkpoint parity had been established; see the completed run below.
+Prediction outputs use exclusive partial files and do not resume automatically;
+preserve partial outputs and use a new path after a failed run. Independent
+freezing and shared paid API stages were pending at this checkpoint. No training/selection or
+change to ADR 0007 is introduced. Preserve the lab's dirty historical checkout;
+use a separate source checkout with absolute artifact paths.
+
+
+## DINO DiffSpot results verified (2026-11-30)
+
+Both full 4,400-pair saved scorer reports reproduce exactly locally from the
+transferred artifacts. DINO detection recall is 89.33%, pointing is 95.36%,
+and proposal mean IoU is 0.2184. DINO + Kimi official overall accuracy is
+38.89%, with 31.05% changed-pair description recall and 100% no-diff specificity.
+Correct descriptions among accepted changes: 57.56%; joint correct-text and
+IoU>=0.5 recall: 4.85%. See the [report, chart and metrics](results/dino_diffspot/README.md).
+No API/model rerun was needed for verification or independent text breakdowns.
+Main at `07aaaf8` includes PRs #9/#10/#11, shared API scripts, and SigLIP/SAM2
+results. The local DINO work remains on its feature branch. Our frozen manifest
+matches the local dataset exactly but differs from the peers' fingerprint;
+per-ID dataset equality and a final cross-model ranking remain unverified.
+Next obtain the peer manifest/inference fingerprints, then integrate the DINO
+report with current main. Do not change original frozen files to match hashes.
+
+
+**Dataset provenance clarification (2026-11-30):** the user confirms all
+teammates used the same DiffSpot v1 ZIP. Treat the prepared-manifest hash
+mismatch as unexplained metadata provenance, not evidence of a different
+benchmark corpus. Peer ZIP checksums/unchanged extraction have not been
+independently inspected. No dataset regeneration or experiment rerun is needed
+solely for this discrepancy; retain the original frozen files and results.
+
+
+**Research positioning (2026-11-30):** formalized the project as an empirical
+and systems study of nuisance-aware detection, external transfer and grounded
+issue reporting. The writing reference distinguishes completed contributions
+from proposed integration-policy/reasoning/box-refinement ablations, preserves
+attribution, and avoids unsupported first-of-kind or state-of-the-art claims.
+No experiment, dataset role or evaluation protocol changes accompany this framing.
