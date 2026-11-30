@@ -73,7 +73,7 @@ tracks once their evidence and attribution are consolidated.
 |---|---|---|
 | RQ1. Do pretrained patch representations distinguish regressions from benign browser variation without task-specific learning? | Training-free DINOv2/v3 feature-distance baselines with regression, benign and no-change controls | Completed on Design2Code |
 | RQ2. How does explicit benign supervision affect paired-image discrimination? | Matched B/C spatial-head experiments, frozen backbones, three seeds, unchanged page split and update budget | Completed on Design2Code |
-| RQ3. How do detection and localization transfer to an external webpage-change dataset? | Freeze a Design2Code-selected configuration and threshold; evaluate the entire DiffSpot release | DINO completed and independently rescored; merged SigLIP/SAM2 reports available |
+| RQ3. How do detection and localization transfer to an external webpage-change dataset? | Freeze a Design2Code-selected configuration and threshold; evaluate the entire DiffSpot release | All four tracks reported; DINO full scoring and FC-Siam Test 1 independently reproduced |
 | RQ4. Does VLM verification preserve useful detections and produce accurate, localized explanations? | Shared Kimi input/prompt settings; independent detection, acceptance, geometry, text and joint metrics | Current DINO integration completed; causal comparison of alternative integration policies remains proposed |
 
 These questions distinguish experimental findings from architectural hypotheses.
@@ -133,9 +133,10 @@ retain or reject a proposal, but cannot modify its coordinates. The common VLM
 stage enables comparison of complete detector-guided pipelines while preserving
 each family's original inference recipe.
 
-Completed reports are available for DINO, SigLIP and SAM2. The FC-Siam pipeline
-is implemented, but its completed DiffSpot metrics were not present in the
-reviewed main snapshot. Do not describe all four external runs as complete.
+Completed DiffSpot reports are available for all four tracks. DINO full scoring
+and FC-Siam Test 1 were independently reproduced locally. The other peer
+results retain their reported verification status; missing raw judge artifacts
+limit independent Test 2 rescoring. See the [shared comparison](results/diffspot/README.md).
 
 ### 4. An auditable analysis of detection–localization–explanation failure
 
@@ -251,11 +252,11 @@ detector coverage, but is not by itself a new detection algorithm.
 ### Suggested assets
 
 - [DINO experiment design and A/B/C results](results/dino/trained-validation-results.md).
-- [External component-analysis figure](results/dino_diffspot/results.png).
-- [Complete Test 1/Test 2 report and tables](results/dino_diffspot/README.md).
-- [Independent text and disagreement counts](results/dino_diffspot/text_quality.json).
-- [Scoring verification](results/dino_diffspot/verification.json) and
-  [peer configuration comparison](results/dino_diffspot/peer_provenance.json).
+- [External component-analysis figure](results/diffspot/dino/results.png).
+- [Complete Test 1/Test 2 report and tables](results/diffspot/dino/README.md).
+- [Independent text and disagreement counts](results/diffspot/dino/text_quality.json).
+- [Scoring verification](results/diffspot/dino/verification.json) and
+  [peer configuration comparison](results/diffspot/dino/peer_provenance.json).
 
 Use separate visuals for the data/split design, the model pipeline, and the
 component metrics. Every chart should name its denominator and distinguish

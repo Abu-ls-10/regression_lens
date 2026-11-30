@@ -49,7 +49,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--bundle', type=Path, required=True)
     p.add_argument('--dataset', type=Path, required=True)
-    p.add_argument('--out', type=Path, default=REPO/'docs/results/dino_diffspot')
+    p.add_argument('--out', type=Path, default=REPO/'docs/results/diffspot/dino')
     p.add_argument('--peer-ref', help='Optional fetched ref for auditing merged peer provenance')
     a = p.parse_args()
     root, out = a.bundle, a.out
@@ -85,7 +85,7 @@ def main():
                  artifacts={str(f.relative_to(root)):digest(f) for f in sorted(root.rglob('*')) if f.is_file()},
                  dataset_manifest_sha256=digest(a.dataset/'manifest.json'),
                  peer_manifest_sha256='de40c330d3633ae647b9eb2d49b40496b1313e6c972c018fc278422fc90451ac',
-                 cross_model_dataset_equality='shared ZIP confirmed by user; prepared-manifest hash discrepancy remains unexplained, not evidence of different benchmark content',
+                 cross_model_dataset_equality='Shared ZIP confirmed; DINO/FC-Siam manifest serialization reconciled in shared provenance audit; SigLIP/SAM2 metadata discrepancy remains unexplained.',
                  dataset_origin_confirmation='User confirmed on 2026-11-30 that all teammates used the same diffspot-v1 ZIP; peer ZIP checksums and unchanged extraction were not independently inspected.',
                  checkpoint_rehashed_locally=False, real_checkpoint_parity='4 pairs passed on lab; user supplied output',
                  scope='Offline scoring/provenance verification only; no model/API rerun')
@@ -93,16 +93,23 @@ def main():
     if a.peer_ref:
         commit = subprocess.check_output(['git','rev-parse',a.peer_ref], text=True).strip()
         peers = {}
-        for name, folder, filename in [('SigLIP','siglip_diffspot','siglip_ft4_s0-frozen.json'),
-                                       ('SAM2 B','convnext_sam2','sam2_B-frozen.json')]:
-            path = f'docs/results/{folder}/{filename}'
-            peer = json.loads(subprocess.check_output(['git','show',f'{commit}:{path}']))
+        tracks = [('SigLIP','siglip','siglip_diffspot','siglip_ft4_s0-frozen.json'),
+                  ('SAM2 B','sam2','convnext_sam2','sam2_B-frozen.json'),
+                  ('FC-Siam-diff','fc_siam_diff','fc_siam_diff_diffspot','fc_siam_diff-frozen.json')]
+        for name, folder, legacy, filename in tracks:
+            for path in (f'docs/results/diffspot/{folder}/{filename}', f'docs/results/{legacy}/{filename}'):
+                result = subprocess.run(['git','show',f'{commit}:{path}'],capture_output=True)
+                if result.returncode == 0:
+                    peer = json.loads(result.stdout)
+                    break
+            else:
+                raise ValueError(f'Missing peer configuration for {name} at {commit}')
             peers[name] = dict(source=path, dataset_manifest_sha256=peer['dataset_manifest_sha256'],
                 matches={key:peer[key] == frozen[key] for key in
                          ('dataset_manifest_sha256','official_provenance_sha256','design2code_split_sha256','scorer_sha256')},
                 kimi_settings_equal=peer['kimi'] == frozen['kimi'])
         write_json(out/'peer_provenance.json', dict(commit=commit, peers=peers,
-            conclusion='shared ZIP confirmed by user; prepared-manifest hash discrepancy remains unexplained, not evidence of different benchmark content'))
+            conclusion='Shared ZIP confirmed; DINO/FC-Siam manifest serialization reconciled in shared provenance audit; SigLIP/SAM2 metadata discrepancy remains unexplained.'))
     one, two = first['supplementary'], second['supplementary']
     values = [('DINO detection recall', one['detection']['recall']),
               ('DINO detection F1', one['detection']['f1']), ('DINO AUROC', one['auroc_diff_vs_no_diff']),

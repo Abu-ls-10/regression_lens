@@ -6,7 +6,7 @@ Writing reference: [Research framing, contribution statements and paper-ready ab
 
 **Last updated:** 2026-11-30
 
-**Phase:** DINO DiffSpot Test 1/2 complete and locally verified; team provenance reconciliation pending
+**Phase:** All four DiffSpot tracks reported; shared results organized and DINO/FC-Siam provenance reconciled
 
 **Earlier D2C follow-up (completed):** export heatmap-derived boxes and shared-scorer IoU from
 the original saved A/B/C maps, without retraining or changing v1 predictions.
@@ -65,7 +65,7 @@ The SigLIP-512 fine-tuned entry (seed 0, threshold 0.2962 from Design2Code) comp
 - **Test 1:** detection recall 0.965 and no-diff specificity 1.000. Pointing is 0.895, but only 5.5% of boxes reach IoU ≥ 0.5.
 - **Test 2 (Kimi K2.5, judged by gpt-oss-120b):** official overall accuracy 0.386 and diff recall 0.307 (easy/medium/hard 0.47/0.32/0.13). Cost $10.07.
 
-Six UIClip/CLIP runs had exploratory Test 1 only. The team compares families side by side rather than selecting one winner. See [SigLIP-512 on DiffSpot](results/siglip_diffspot/README.md).
+Six UIClip/CLIP runs had exploratory Test 1 only. The team compares families side by side rather than selecting one winner. See [SigLIP-512 on DiffSpot](results/diffspot/siglip/README.md).
 
 ## Team integration (2026-11-26)
 
@@ -200,7 +200,7 @@ transferred artifacts. DINO detection recall is 89.33%, pointing is 95.36%,
 and proposal mean IoU is 0.2184. DINO + Kimi official overall accuracy is
 38.89%, with 31.05% changed-pair description recall and 100% no-diff specificity.
 Correct descriptions among accepted changes: 57.56%; joint correct-text and
-IoU>=0.5 recall: 4.85%. See the [report, chart and metrics](results/dino_diffspot/README.md).
+IoU>=0.5 recall: 4.85%. See the [report, chart and metrics](results/diffspot/dino/README.md).
 No API/model rerun was needed for verification or independent text breakdowns.
 Main at `07aaaf8` includes PRs #9/#10/#11, shared API scripts, and SigLIP/SAM2
 results. The local DINO work remains on its feature branch. Our frozen manifest
@@ -224,3 +224,20 @@ issue reporting. The writing reference distinguishes completed contributions
 from proposed integration-policy/reasoning/box-refinement ablations, preserves
 attribution, and avoids unsupported first-of-kind or state-of-the-art claims.
 No experiment, dataset role or evaluation protocol changes accompany this framing.
+
+
+## Four-track result reconciliation (2026-11-30)
+
+Merged main including Dev's PR #13. All four tracks now live under
+`docs/results/diffspot/{dino,siglip,sam2,fc_siam_diff}/`, with a generated
+comparison table/CSV/JSON/chart and README redirects at the former locations.
+Design2Code evidence remains separate. Original result JSON/predictions and
+frozen records are preserved. SAM2 supplementary Test 2 geometry is unavailable
+in the supplied files; report it as unavailable rather than zero.
+FC-Siam detects all changed pairs against identical controls (pixel-diff gating)
+and correctly describes 1,227/3,900 changes, giving 39.25% official overall
+accuracy. Its full Test 1 supplementary report reproduces on the DINO dataset.
+DINO/FC-Siam manifest differences are exactly explained by consistent LF
+normalization of the manifests and underlying JSON/taxonomy fingerprints,
+without changing original files. SigLIP/SAM2 metadata hashes remain unexplained;
+shared ZIP origin is user-confirmed. No model/API rerun or scoring changes.

@@ -1,0 +1,12 @@
+{
+  "fc_siam_test1_all_supplementary_metrics_reproduced": true,
+  "fc_siam_prediction_LF_bytes_match_saved_hash": true,
+  "dino_original_manifest_sha256": "f6763a5facd9494d9c46cf82009335b63a0e6aef117af4352e10623142c4209f",
+  "fc_siam_manifest_sha256": "f79c69354dd1801bac3e9bab25e17f845c61b673ffdf81abd1c768942272b267",
+  "normalized_manifest_sha256": "f79c69354dd1801bac3e9bab25e17f845c61b673ffdf81abd1c768942272b267",
+  "normalized_manifest_matches_fc_siam": true,
+  "normalization": "Read-only reconstruction: CRLF to LF in inference, annotations, taxonomy; update digest fields; serialize manifest with LF. No original files changed.",
+  "conclusion": "DINO/FC-Siam manifest difference is reconciled by line-ending normalization.",
+  "remaining": "SigLIP/SAM2 de40c330 not reconciled; shared ZIP origin confirmed by user; peer manifest unavailable.",
+  "fc_siam_test2_verification": "Aggregate/official reports agree; raw judge labels and verification responses unavailable for full local Test 2 rescoring."
+}

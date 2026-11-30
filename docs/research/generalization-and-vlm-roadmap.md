@@ -191,7 +191,7 @@ to the model. Human-check generated training descriptions on training data only.
    external-generalization evaluation. Retain another untouched source/domain
    challenge if that is a claim we want to make.
 
-The separate [WUICC research](https://arxiv.org/abs/2607.01728) is relevant to a
+The separate [WUICC research](https://arxiv.org/html/2605.29615v10) is relevant to a
 future UI-description evaluation beyond one benchmark. It is not an additional
 required dataset or an automatically comparable score in this proposal.
 
