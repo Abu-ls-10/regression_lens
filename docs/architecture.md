@@ -2,7 +2,7 @@
 
 ## Status
 
-This document describes the intended boundaries for the first trustworthy end-to-end pipeline. It is not a claim that those components are implemented. The current code contains only shared metadata, mutation, and render-configuration contracts.
+This document describes the data-generation, inference and evaluation boundaries. The implementation includes shared metadata and rendering contracts, model-specific training and inference, and offline scoring. See the [model directory](model-index.md) and [experiment results](results/README.md) for implementation status and evidence.
 
 ## Conceptual pipeline
 
@@ -52,7 +52,7 @@ DiffSpot external evaluation
 
 These boundaries should remain lightweight. They do not require a plugin framework, service architecture, database, or deep class hierarchy.
 
-## Stable contracts in the scaffold
+## Core data contracts
 
 - `MutationRecord` records mutation family/type, target, before/after values, and parameters.
 - `Mutation` is the minimal interface for future mutation implementations.
@@ -85,4 +85,4 @@ Generation success does not imply sample acceptance. Before a pair enters a vers
 - the changed region is implausibly far outside the intended target; or
 - an unrelated page failure dominates the pair.
 
-The bootstrap does not implement a quality score. The first renderer milestone should implement only the smallest checks needed to make manual inspection reliable.
+The shared rendering contracts do not define an aggregate quality score. Dataset-generation workflows record the checks and exclusions applied to each release; see the data design and exclusion decisions.

@@ -1,6 +1,6 @@
 # Regression Lens
 
-**Nuisance-aware visual regression detection for web interfaces ? CSC490**
+**Nuisance-aware visual regression detection for web interfaces | CSC490**
 
 Given expected and actual screenshots, investigate regression detection,
 localization and optional change classification. Natural-language diagnosis
@@ -35,7 +35,7 @@ explains its experiments and logs.
 - [DiffSpot workflow](docs/diffspot-benchmark.md): pinned dataset preparation,
   frozen run configuration, detector scoring and exact official Test 2 scoring
   from official judge labels. Shared API runners and model adapters now support
-  completed DINO, SigLIP and SAM2 evaluations; see the results linked above.
+  completed DINO, SigLIP, SAM2 and FC-Siam evaluations; see the results linked above.
 - Kimi verifies/describes detector proposals without changing their coordinates.
   Missing base description scores remain unavailable; binary detector metrics
   are never relabelled as official mutation-identification accuracy.
@@ -79,7 +79,8 @@ home quota. Existing CLI names and run namespaces remain valid.
 
 ## Documentation and collaboration
 
-- [Research framing and paper-writing reference](docs/research-framing.md)
+- [Research overview and contribution statements](docs/research-framing.md)
+- [Constraints, lessons learned and prospective improvements](docs/limitations-and-retrospective.md)
 
 - [Experiment protocol](docs/experiment-protocol.md)
 - [Data policy](data/README.md) and [data design](docs/data-design.md)

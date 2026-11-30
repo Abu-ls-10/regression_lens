@@ -1,7 +1,7 @@
 # Project overview
 
-For the completed study's formal positioning, contribution statements and
-paper-ready abstract, see [research framing](research-framing.md). Detailed
+For the completed study's research questions, contribution statements and
+abstract, see [the research overview](research-framing.md). Detailed
 experiment evidence is linked there; this overview retains the project's
 original motivation and data strategy.
 
@@ -34,6 +34,6 @@ Detection is the core task. Localization and categorization are important resear
 - Model architecture and training details are expected to evolve.
 - Label, split, metadata, and evaluation contracts should change deliberately because they affect experiment comparability.
 - No final model has been selected.
-- The first objective is a small, manually inspected, reproducible pipeline—not dataset scale.
+- Initial data-generation milestones are complete; current experiments and external evaluations are listed in project status.
 
 Current priorities and unknowns are maintained in [project status](project-status.md), while scope tiers and historical changes are maintained in [scope and roadmap](scope-and-roadmap.md).

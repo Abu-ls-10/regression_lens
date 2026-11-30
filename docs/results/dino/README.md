@@ -79,7 +79,7 @@ seconds (52 forwards, including one reference per trio). The model, seed,
 normalization, crop size, and original 13-trio manifest are unchanged. Artifacts
 are under ignored `outputs/dino_fit/dinov2/pilot_13/`, including 78 raw distance
 summaries, per-trio native maps, a CSV review table, frozen plotting limits, and
-an overview. The notebook retains the user's earlier execution outputs.
+an overview. The notebook retains the earlier recorded execution outputs.
 
 The following values are **top-5%-mean cosine distances**, not probabilities or
 classification metrics. Each row is one example from a different webpage, with

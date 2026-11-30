@@ -1,12 +1,12 @@
 # Regression Lens: From Visual Change Detection to Grounded Webpage Issue Reporting
 
-**Research framing and report-writing reference**
+**Research overview and contribution statement**
 
 **Updated:** 2026-11-30
 
-**Status:** Evidence-based positioning of completed work; proposed extensions are identified separately.
+**Status:** Completed study and proposed extensions.
 
-## Executive positioning
+## Research objective
 
 Regression Lens investigates the transition from identifying visual changes to
 producing actionable webpage issue reports. It combines controlled data
@@ -22,7 +22,7 @@ from rendering variation, identify their location, and explain the observable
 issue without inventing unsupported details. Regression Lens treats these as
 separate, measurable responsibilities rather than relying on one aggregate score.
 
-**Recommended central claim:**
+**Central contribution:**
 
 > We develop and evaluate a modular framework for webpage visual regression
 > analysis that separates nuisance-aware detection, spatial localization, and
@@ -36,7 +36,7 @@ and evidence connecting architectural decisions to practical reporting failures.
 It does not require a claim that a new backbone was invented or that the system
 exceeds the best published description benchmark result.
 
-## Paper-ready abstract
+## Abstract
 
 Visual regression analysis requires more than identifying differences between
 screenshots: useful issue reports must distinguish regressions from benign
@@ -207,6 +207,14 @@ These references establish relevant context, not an exhaustive novelty search.
 Method sections must additionally cite the upstream model/backbone papers and
 attribute reused architectures, checkpoints and evaluation code.
 
+## Constraints and lessons learned
+
+The [limitations and retrospective](limitations-and-retrospective.md) provides
+discussion of taxonomy coverage, a proposed disjoint VLM-integration
+development stage, remote judge throughput and the non-thinking Kimi configuration.
+It separates observed constraints from untested explanations and preserves the
+completed split and benchmark protocol.
+
 ## Distinguishing completed contributions from future hypotheses
 
 | Status | Appropriate statement |
@@ -226,7 +234,7 @@ authority should reside; it does not constitute a completed comparison of
 alternative decision policies. Retaining more existing detector outputs restores
 detector coverage, but is not by itself a new detection algorithm.
 
-## Recommended final report structure
+## Report organization
 
 1. **Introduction:** motivate actionable issue reporting; introduce the distinction
    between visible change, nuisance variation and a complete regression report.
@@ -249,7 +257,7 @@ detector coverage, but is not by itself a new detection algorithm.
 9. **Conclusion:** articulate what the experiments establish about constructing
    reliable visual issue reports and which architectural questions remain open.
 
-### Suggested assets
+### Figures and supporting evidence
 
 - [DINO experiment design and A/B/C results](results/dino/trained-validation-results.md).
 - [External component-analysis figure](results/diffspot/dino/results.png).
@@ -272,7 +280,7 @@ credit Dev's shared Kimi/judge runners. Describe shared dataset work according
 to the actual team contribution record; do not imply sole authorship of group
 assets or upstream methods.
 
-Suggested individual contribution wording:
+Individual contribution statement:
 
 > My contribution investigated the suitability of pretrained DINO representations
 > for webpage visual regression analysis, implemented frozen-backbone spatial
@@ -282,12 +290,12 @@ Suggested individual contribution wording:
 > stage. This work provides both a functioning component of the team system and
 > a reproducible empirical account of its generalization and reporting limitations.
 
-## Claim discipline and scope
+## Scope of conclusions
 
-Strong framing should emphasize demonstrated technical depth: explicit controls,
-matched supervision ablations, source-page separation, external transfer, modular
-integration, fixed inference policies and independently reproduced scoring. These
-provide substance without unsupported adjectives or inflated priority claims.
+The conclusions are supported by explicit controls, matched supervision
+ablations, source-page separation, external transfer, modular integration, fixed
+inference policies and independently reproduced scoring. The following boundaries
+apply when interpreting the results.
 
 - Use **“nuisance-aware”** to describe the training problem; do not claim DiffSpot
   establishes browser-noise robustness, because its negative controls are identical.
@@ -300,13 +308,13 @@ provide substance without unsupported adjectives or inflated priority claims.
 - Report all-changed and conditional localization with their respective coverage.
 - Treat official judge correctness and hallucination counts as separate dimensions.
 - Describe peer results as their reported outputs unless independently rescored.
-- Record the user's confirmation that all teammates used the same DiffSpot v1 ZIP.
+- Record the confirmation from the project discussion that all teammates used the same DiffSpot v1 ZIP.
   Prepared-manifest hash differences remain a provenance detail to explain, not
   evidence by themselves that the benchmark corpus differs.
 - Preserve ADR 0007. Changes developed after observing DiffSpot findings belong to
   a separately declared exploratory round; they do not replace the original result.
 
-**Recommended concluding statement:**
+**Conclusion:**
 
 > Regression Lens demonstrates that reliable visual regression reporting requires
 > evaluating visual sensitivity, localization, and explanation as distinct but

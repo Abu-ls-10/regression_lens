@@ -171,7 +171,7 @@ must agree with the official reducer. All IDs must be returned exactly once.
 Keep the generated judge metadata with the judgments as provenance. It binds
 prediction bytes, dataset/frozen hashes, prompt and judge settings; metadata
 does not independently prove which remote model was called. The external
-runner must record real calls/settings honestly. Aggregate-only official
+runner must record the actual requests and inference settings. Aggregate-only official
 score files cannot substitute for per-case labels for audit/pairing purposes.
 
 ```bash

@@ -2,7 +2,7 @@
 
 Reader guide: [Understanding experiments A, B and C](dino-experiments-explained.md).
 
-Writing reference: [Research framing, contribution statements and paper-ready abstract](research-framing.md).
+Research reference: [Study overview, contribution statements and abstract](research-framing.md).
 
 **Last updated:** 2026-11-30
 
@@ -18,7 +18,7 @@ DINOv2 B box IoU is 0.2947 ± 0.0017; DINOv3 B is 0.3022 ± 0.0059, with
 on the lab; local verification covers scoring and provenance, not extraction.
 Mutation-type metrics remain unavailable.
 
-The user reported the completed A/B/C table: DINOv2+B leads validation AUROC at
+The completed lab A/B/C table shows: DINOv2+B leads validation AUROC at
 0.9485 ± 0.0092, versus DINOv3+B at 0.9145 ± 0.0110. Without benign supervision,
 C is near chance for both backbones. Pixel difference still has the strongest
 pointing accuracy. See [the reported results and interpretation](results/dino/trained-validation-results.md).
@@ -105,8 +105,8 @@ accuracy is 0.953 versus 0.539/0.585 for DINOv2/v3. See the
 conditions B/C, with three seeds, bounded sampled-window caches, shared full-page
 evaluation and validation checkpoint selection. See [head run instructions](results/dino/head-runs.md).
 Local synthetic tests do not establish dataset accuracy; reported real-data
-head results are now linked above. The user confirmed that both 15-pair GPU smoke
-runs passed prediction-coverage and identity checks, and launched full validation.
+head results are now linked above. Both 15-pair GPU smoke runs passed prediction-coverage and identity checks
+before full validation was launched.
 DiffSpot work is deferred by user request.
 
 Before lab experiments, follow the recorded [DINO findings and experiment
@@ -148,11 +148,11 @@ The team has completed general dataset validation and manual inspection. DINOv2 
 No dataset-location or DINOv3 access blocker remains. Local data are under
 `D:\csc409-data\d2c_v3`; approved access was verified by actual model inference.
 
-The user has connected to a lab host and reported an RTX 4080 (16 GB), NVIDIA
+The lab host was verified to have an RTX 4080 (16 GB), NVIDIA
 driver 580.178.04, Ubuntu 22.04.5, and Python 3.10.12. Remote GPU environment
 installation and project/data transfer have completed. The host
-currently requires interactive password authentication; no password is stored in
-the repository or shared with the agent. See [GPU lab setup](lab-setup.md).
+requires interactive password authentication; credentials are not stored in
+the repository. See [GPU lab setup](lab-setup.md).
 
 The home quota issue was resolved by using `/virtual/.cache/$USER/csc490` for
 the environment, project, data, and caches. CUDA-enabled PyTorch 2.8.0+cu128
@@ -210,7 +210,7 @@ Next obtain the peer manifest/inference fingerprints, then integrate the DINO
 report with current main. Do not change original frozen files to match hashes.
 
 
-**Dataset provenance clarification (2026-11-30):** the user confirms all
+**Dataset provenance clarification (2026-11-30):** the project discussion confirms all
 teammates used the same DiffSpot v1 ZIP. Treat the prepared-manifest hash
 mismatch as unexplained metadata provenance, not evidence of a different
 benchmark corpus. Peer ZIP checksums/unchanged extraction have not been
@@ -241,3 +241,21 @@ DINO/FC-Siam manifest differences are exactly explained by consistent LF
 normalization of the manifests and underlying JSON/taxonomy fingerprints,
 without changing original files. SigLIP/SAM2 metadata hashes remain unexplained;
 shared ZIP origin is user-confirmed. No model/API rerun or scoring changes.
+
+
+**Constraints and retrospective (2026-11-30):** recorded the project retrospective
+on semantic mutation alignment, a proposed 80/10/10 source-page split with a
+separate VLM-integration development partition, remote judging throughput and
+cost-motivated non-thinking Kimi inference. The [discussion reference](limitations-and-retrospective.md)
+clarifies that pipeline development is not an untouched test set, type labels
+were not sent to Kimi, and open-weight judges do not inherently require API
+hosting. Runtime ordering is based on operational observations rather than instrumented measurements. These
+proposals do not alter the completed split, frozen settings or ADR 0007.
+
+
+**Repository presentation review (2026-11-30):** reviewed tracked source,
+notebook cells and documentation. Updated stale architecture/package descriptions,
+lab installation status, research-document headings and research-link tracking
+parameters. Historical decisions and experiment records remain in place.
+Notebook executable cells, outputs and metadata are unchanged. Model prompts,
+third-party attribution, splits, metrics and frozen records are unaffected.

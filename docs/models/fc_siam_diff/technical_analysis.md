@@ -116,7 +116,7 @@ Charts of these results (score spread by label, regression-vs-benign curve, per-
 - The threshold that maximises F1 is 0.082. Every regression page scores above it, and so does every benign page.
 - That gives recall 1.00, benign false-alarm rate 1.00, precision 0.857 and F1 0.923.
 - 0.857 is simply the share of regressions among pages that differ at all. So these numbers measure the veto, not the model, and should not be reported as model skill.
-- The threshold-free numbers, AUROC 0.725 and 95% of benign pages flagged at 95% recall, are the honest summary.
+- The threshold-free numbers, AUROC 0.725 and 95% of benign pages flagged at 95% recall, provide the relevant threshold-independent summary.
 
 ### 4.2 Type: does it name the right regression?
 | | Ours | Chance or simple baseline |

@@ -74,7 +74,7 @@ does not supply its supplementary acceptance/final-localization outputs.
 
 ## Dataset fingerprints and verification levels
 
-The user confirms all teammates used the same DiffSpot v1 ZIP and reports name
+The project discussion confirms a shared DiffSpot v1 ZIP across all teammates and reports name
 the same release revision. Original frozen records are preserved unchanged.
 
 | Tracks | Frozen manifest SHA256 prefix | Reconciliation |
@@ -94,6 +94,13 @@ raw artifacts. FC-Siam's Test 2 aggregate and official reports agree, but its ra
 verification and judge outputs are not committed; full local Test 2 rescoring
 is therefore not claimed. SigLIP/SAM2 values here are their committed reports,
 not independently reproduced raw-prediction evaluations.
+
+## Constraints and retrospective
+
+See [constraints and lessons learned](../../limitations-and-retrospective.md)
+for the taxonomy mismatch, proposed 80/10/10 development design, remote judge
+latency and reasoning-cost trade-offs. These are reflections and future proposals,
+not changes to the completed benchmark or claims of measured improvements.
 
 ## Layout and regeneration
 

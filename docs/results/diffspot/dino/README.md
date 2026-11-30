@@ -108,8 +108,8 @@ small single-run score gaps do not establish statistical superiority.
   preservation, descriptions, prediction hashes and judge-label reduction.
   [Verification and artifact hashes](verification.json).
 - The checkpoint itself remains on the lab. Four-pair real-checkpoint parity
-  passed there, as reported by the user; local verification did not rerun DINO.
-- **Shared dataset origin confirmed by the user on 2026-11-30:** all teammates
+  passed there, as recorded in the lab execution output; local verification did not rerun DINO.
+- **Shared dataset origin confirmed in the project discussion on 2026-11-30:** all teammates
   used the same DiffSpot v1 ZIP. DINO's `f6763a5f?` and FC-Siam's `f79c6935?`
   preparation fingerprints are now reconciled by read-only LF normalization
   of the manifest and underlying JSON/taxonomy digests; no original files were

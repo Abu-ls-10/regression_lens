@@ -1,3 +1,6 @@
+Historical model-investigation notes (early project planning).
+Current implementations and results: docs/model-index.md.
+
 Potential models to investigate on our diffspot dataset
 
 - DinoV2 (from proposal)
@@ -16,9 +19,9 @@ For feature extraction / identifying regressions
 
 For describing what the regression is
 - VLM/LVLM
-    - Qwen3-VL (https://github.com/QwenLM/Qwen3-VL?utm_source=chatgpt.com)
-    - InternVL3.0 (https://internvl.readthedocs.io/en/latest/internvl3.0/introduction.html?utm_source=chatgpt.com)
-    - Gemma 3 (https://deepmind.google/models/gemma/gemma-3/?utm_source=chatgpt.com), good for running the model locally
+    - Qwen3-VL (https://github.com/QwenLM/Qwen3-VL)
+    - InternVL3.0 (https://internvl.readthedocs.io/en/latest/internvl3.0/introduction.html)
+    - Gemma 3 (https://deepmind.google/models/gemma/gemma-3/), good for running the model locally
     - LLaVA / LLaVA-OneVision (https://ollama.com/library/llava), good baseline
 
 Give the VLM

@@ -111,7 +111,7 @@ Passing these automated checks is not enough to scale generation. A representati
 - `sample_id` is unique within a dataset version.
 - `source_page_id` is stable across all derivatives of a page.
 - Artifact paths stored in metadata are relative POSIX-style paths, even when generated on Windows.
-- Absolute paths and parent traversal (`..`) are not portable and are rejected by the scaffold.
+- Absolute paths and parent traversal (`..`) are not portable and are rejected by the metadata validators.
 - Dataset manifests record their schema version and upstream dataset revision.
 
 ## Existing exploratory notebook

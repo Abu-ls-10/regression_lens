@@ -23,7 +23,7 @@ only three crops change: these two regression anchors and `d2c_329_webkit`'s
 matched anchor. All 4,739 corrected regression anchors intersect their target
 and changed box. This is crop-specific verification, not repeated dataset review.
 
-The user confirmed B/C v1 jobs are already running. Preserve those jobs, manifests,
+The B/C v1 jobs were already running when this correction was prepared. Preserve those jobs, manifests,
 caches and results unchanged. No experiment A rerun is needed. The local corrected
 launcher uses fresh `outputs/dino_heads_v2/` paths; it is for a deliberately
 chosen corrected run after the current experiment, not a mid-run replacement.

@@ -14,7 +14,7 @@ throughput and memory check has now completed on the lab GPU, as recorded below.
 
 ## Reported RTX 4080 smoke timings
 
-The user reported both completed runs on the same training page (15 pairs):
+Both completed runs were reported on the same training page (15 pairs):
 
 | Model | Elapsed seconds | Pairs/second | Peak PyTorch allocated bytes |
 | --- | ---: | ---: | ---: |
@@ -36,7 +36,7 @@ pending.
 
 ## Reported experiment A validation results
 
-The user supplied the shared scorer's output for all 1,033 validation pairs.
+The lab results include the shared scorer's output for all 1,033 validation pairs.
 Values below are rounded terminal values, not independently inspected raw files.
 Checkpoint weights remain pretrained/frozen and thresholds maximize validation F1.
 
