@@ -1,0 +1,36 @@
+{
+  "settings": {
+    "model": "kimi-k2.5",
+    "openrouter_model": "moonshotai/kimi-k2.5",
+    "provider": "amazon-bedrock",
+    "temperature": 0,
+    "max_tokens": 16384,
+    "thinking": "disabled",
+    "crop_padding_px": 32,
+    "overview_width_px": 1280,
+    "image_labels": [
+      "Image A overview (expected):",
+      "Image B overview (actual):",
+      "Image A crop (expected), proposed region:",
+      "Image B crop (actual), proposed region:"
+    ],
+    "prompt_file": "configs/prompts/kimi_diffspot_verification_v1.txt",
+    "prompt_sha256": "19625ea5f604086ca48719279fc07f90adee0857781f3d6e2eb1a9fa434abd59",
+    "source_prediction_sha256": "10b2d688b373b1f60998e73389e58b42931f0b780fa2e58bab0fbb73ef3a7daf"
+  },
+  "pairs": 4400,
+  "called": 3391,
+  "decisions": {
+    "accept": 1992,
+    "reject": 2408,
+    "unsure": 0
+  },
+  "tokens": {
+    "prompt": 10563583,
+    "completion": 175584
+  },
+  "cost_usd": 6.8649,
+  "providers": [
+    "Amazon Bedrock"
+  ]
+}

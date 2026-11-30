@@ -1,0 +1,145 @@
+{
+  "test": 2,
+  "run": "selected-fc-siam",
+  "preliminary": false,
+  "official_status": "official description scoring",
+  "official_metrics": {
+    "overall_accuracy": 0.3925,
+    "diff_overall_recall": 0.31461538461538463,
+    "no_diff_specificity": 1.0,
+    "n_total": 4400,
+    "n_has_diff": 3900,
+    "n_no_diff": 500,
+    "n_tp": 1227,
+    "n_tn": 500,
+    "by_tier": {
+      "easy": {
+        "recall": 0.4976923076923077,
+        "n_pairs": 1300,
+        "n_tp": 647
+      },
+      "hard": {
+        "recall": 0.13384615384615384,
+        "n_pairs": 1300,
+        "n_tp": 174
+      },
+      "medium": {
+        "recall": 0.3123076923076923,
+        "n_pairs": 1300,
+        "n_tp": 406
+      }
+    },
+    "by_operator": {
+      "text": {
+        "recall": 0.59,
+        "n_pairs": 300,
+        "n_tp": 177
+      },
+      "line_height": {
+        "recall": 0.23666666666666666,
+        "n_pairs": 300,
+        "n_tp": 71
+      },
+      "opacity": {
+        "recall": 0.2966666666666667,
+        "n_pairs": 300,
+        "n_tp": 89
+      },
+      "letter_spacing": {
+        "recall": 0.45666666666666667,
+        "n_pairs": 300,
+        "n_tp": 137
+      },
+      "font_size": {
+        "recall": 0.20666666666666667,
+        "n_pairs": 300,
+        "n_tp": 62
+      },
+      "color": {
+        "recall": 0.23666666666666666,
+        "n_pairs": 300,
+        "n_tp": 71
+      },
+      "border": {
+        "recall": 0.2633333333333333,
+        "n_pairs": 300,
+        "n_tp": 79
+      },
+      "spacing": {
+        "recall": 0.23666666666666666,
+        "n_pairs": 300,
+        "n_tp": 71
+      },
+      "justify": {
+        "recall": 0.6966666666666667,
+        "n_pairs": 300,
+        "n_tp": 209
+      },
+      "font_weight": {
+        "recall": 0.19666666666666666,
+        "n_pairs": 300,
+        "n_tp": 59
+      },
+      "position": {
+        "recall": 0.18666666666666668,
+        "n_pairs": 300,
+        "n_tp": 56
+      },
+      "gradient": {
+        "recall": 0.23333333333333334,
+        "n_pairs": 300,
+        "n_tp": 70
+      },
+      "rounded": {
+        "recall": 0.25333333333333335,
+        "n_pairs": 300,
+        "n_tp": 76
+      }
+    }
+  },
+  "supplementary": {
+    "verification_counts": {
+      "accept": 1992,
+      "reject": 2408
+    },
+    "abstention_rate": 0.0,
+    "accepted_issue_detection": {
+      "precision": 1.0,
+      "recall": 0.5107692307692308,
+      "f1": 0.6761710794297353,
+      "accuracy": 0.5663636363636364
+    },
+    "proposal_localization": {
+      "target": "Visible intersection of native target element, not changed-pixel bbox",
+      "n_changed": 3900,
+      "n_box": 3391,
+      "n_point": 3391,
+      "mean_iou_all_changed": 0.16311083210506933,
+      "pointing_all_changed": 0.8648717948717949,
+      "mean_iou_conditional": 0.1875942923060367,
+      "pointing_conditional": 0.9946918313181953,
+      "localized_recall_iou50": 0.10794871794871795
+    },
+    "final_localization": {
+      "target": "Visible intersection of native target element, not changed-pixel bbox",
+      "n_changed": 3900,
+      "n_box": 1992,
+      "n_point": 1992,
+      "mean_iou_all_changed": 0.11098284382442411,
+      "pointing_all_changed": 0.507948717948718,
+      "mean_iou_conditional": 0.21728568821046892,
+      "pointing_conditional": 0.9944779116465864,
+      "localized_recall_iou50": 0.07666666666666666
+    },
+    "correctly_described_and_localized_recall_iou50": 0.04435897435897436,
+    "coordinate_refinement": false
+  },
+  "base_predictions_sha256": "10b2d688b373b1f60998e73389e58b42931f0b780fa2e58bab0fbb73ef3a7daf",
+  "predictions_sha256": "9a476a727dde8ae8893e91f07c1af3e88b67f22ed0d88f39b111b08ef5a94a14",
+  "frozen_sha256": "89088ef16a0da4a9f824cabaf4d4ec2ff5f9f2d34d48403edbf75c21681f2d06",
+  "artifact_hashes": {
+    "decisions": "4dd6f1690ec133c6f08d7ae6f1c3df4968329a1ecc9c4058833d0b801987f68f",
+    "judged": "2ed9397b624721faaaddcf623114ef00e30c49ff382c4d46e1ae8f92f4339f08",
+    "judge_metadata": "91c43df38e6d7afd0c8beb2bf746444a1396b5ca9461fe07355c4d13c314dbbd"
+  }
+}
