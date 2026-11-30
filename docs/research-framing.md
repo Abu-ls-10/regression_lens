@@ -207,6 +207,14 @@ These references establish relevant context, not an exhaustive novelty search.
 Method sections must additionally cite the upstream model/backbone papers and
 attribute reused architectures, checkpoints and evaluation code.
 
+## Constraints and lessons learned
+
+The [limitations and retrospective](limitations-and-retrospective.md) provides
+report-ready discussion of taxonomy coverage, a proposed disjoint VLM-integration
+development stage, remote judge throughput and the non-thinking Kimi configuration.
+It separates observed constraints from untested explanations and preserves the
+completed split and benchmark protocol.
+
 ## Distinguishing completed contributions from future hypotheses
 
 | Status | Appropriate statement |

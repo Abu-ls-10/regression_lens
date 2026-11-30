@@ -80,6 +80,7 @@ home quota. Existing CLI names and run namespaces remain valid.
 ## Documentation and collaboration
 
 - [Research framing and paper-writing reference](docs/research-framing.md)
+- [Constraints, lessons learned and prospective improvements](docs/limitations-and-retrospective.md)
 
 - [Experiment protocol](docs/experiment-protocol.md)
 - [Data policy](data/README.md) and [data design](docs/data-design.md)

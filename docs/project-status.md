@@ -241,3 +241,13 @@ DINO/FC-Siam manifest differences are exactly explained by consistent LF
 normalization of the manifests and underlying JSON/taxonomy fingerprints,
 without changing original files. SigLIP/SAM2 metadata hashes remain unexplained;
 shared ZIP origin is user-confirmed. No model/API rerun or scoring changes.
+
+
+**Constraints and retrospective (2026-11-30):** recorded the user's reflections
+on semantic mutation alignment, a proposed 80/10/10 source-page split with a
+separate VLM-integration development partition, remote judging throughput and
+cost-motivated non-thinking Kimi inference. The [discussion reference](limitations-and-retrospective.md)
+clarifies that pipeline development is not an untouched test set, type labels
+were not sent to Kimi, and open-weight judges do not inherently require API
+hosting. Runtime ordering is user-reported rather than instrumented. These
+proposals do not alter the completed split, frozen settings or ADR 0007.

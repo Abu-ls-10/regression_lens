@@ -95,6 +95,13 @@ verification and judge outputs are not committed; full local Test 2 rescoring
 is therefore not claimed. SigLIP/SAM2 values here are their committed reports,
 not independently reproduced raw-prediction evaluations.
 
+## Constraints and retrospective
+
+See [constraints and lessons learned](../../limitations-and-retrospective.md)
+for the taxonomy mismatch, proposed 80/10/10 development design, remote judge
+latency and reasoning-cost trade-offs. These are reflections and future proposals,
+not changes to the completed benchmark or claims of measured improvements.
+
 ## Layout and regeneration
 
 ```text
