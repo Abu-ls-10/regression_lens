@@ -80,8 +80,14 @@ bash scripts/setup.sh              # Windows: powershell -ExecutionPolicy Bypass
 bash scripts/verify_results.sh     # rebuilds the result tables and checks they match the committed ones
 ```
 
+**Something not working?** `python3 scripts/sanity_check.py` checks each stage
+on its own: environment, committed results, datasets, GPU and API key. It takes a
+few seconds and prints the fix for whatever fails, so you never have to debug the
+whole pipeline at once. Add `--d2c /path/to/d2c_v3` to check a dataset copy, or
+`--online` to confirm the API key (free).
+
 `setup.sh` creates `.venv/`, installs the package and runs the tests (expect
-`104 passed, 7 skipped`). Add extras for the later steps:
+`107 passed, 7 skipped`). Add extras for the later steps:
 `bash scripts/setup.sh diffspot fc-siam` (profiles: `diffspot`, `fc-siam`,
 `dino`, `uiclip`).
 

@@ -45,3 +45,4 @@ if ($env:SKIP_TESTS -ne "1") { Invoke-Checked $python @("-m", "pytest", "-q") }
 
 Write-Host ""
 Write-Host "Ready. Use $python for every command."
+Write-Host "Next: py -3 scripts\sanity_check.py   (checks each stage on its own and prints fixes)"

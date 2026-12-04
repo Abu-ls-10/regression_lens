@@ -15,6 +15,21 @@ you need; each one builds on the one before.
 Commands below run from the repository root. On Windows, replace
 `.venv/bin/python3` with `.venv\Scripts\python.exe`.
 
+**Check before each level, and whenever something breaks:**
+
+```bash
+python3 scripts/sanity_check.py                                   # setup + committed results
+python3 scripts/sanity_check.py --only data --d2c /path/to/d2c_v3 # before training
+python3 scripts/sanity_check.py --only gpu                        # before training on a new machine
+python3 scripts/sanity_check.py --only api --online               # before a paid Test 2 run
+```
+
+Each check runs on its own and prints PASS, FAIL, WARN or SKIP, and every FAIL
+comes with the command that fixes it. Sections follow the levels below: `setup`
+(1), `results` (2), `data` (3), `gpu` (4), `api` (5). It changes nothing,
+downloads nothing and never prints the API key; `--online` makes one free,
+read-only request that confirms the key and shows the credit left.
+
 ## 1. Set up
 
 ```bash
@@ -25,8 +40,9 @@ bash scripts/setup.sh                 # Windows: powershell -ExecutionPolicy Byp
 
 The script creates `.venv/`, installs the package with the tools for scoring,
 tests and figures, creates `.env` from `.env.example`, and runs the tests. Expect
-`104 passed, 7 skipped` without a model framework: the skipped tests need
-PyTorch or the local Design2Code dataset.
+`107 passed, 7 skipped` without a model framework: the skipped tests need
+PyTorch or the local Design2Code dataset. With a model profile installed, more
+tests run (for example `134 passed, 4 skipped` with `fc-siam`).
 
 Add the extras a later step needs, in the same command or later. Rerunning is safe.
 
@@ -221,6 +237,9 @@ and each script's `--help`. Before a full run, the 44-pair sample from the
   scoring in a new [ADR](adr/README.md).
 
 ## Troubleshooting
+
+Start with `python3 scripts/sanity_check.py` (add `--d2c`, `--diffspot` or
+`--online` as needed). It narrows the problem to one stage and prints the fix.
 
 | Problem | Fix |
 |---|---|

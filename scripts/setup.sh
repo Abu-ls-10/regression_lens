@@ -53,4 +53,4 @@ fi
 
 echo
 echo "Ready. Use $VENV/bin/python3 for every command, or: source $VENV/bin/activate"
-echo "Next: bash scripts/verify_results.sh   (rebuilds the committed result tables and checks they match)"
+echo "Next: python3 scripts/sanity_check.py   (checks each stage on its own and prints fixes)"
