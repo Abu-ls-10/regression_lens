@@ -6,8 +6,12 @@ and SAM2 B. It never substitutes prerecorded output for live model inference.
 
 ## Current readiness
 
-The checkpoint manifest intentionally has null paths: the four selected weights
-are not in this checkout. The UI reports this instead of inventing predictions.
+Next action: [collect and install the selected model bundles](demo-model-handoff.md).
+
+The committed checkpoint manifest intentionally has null paths. The selected
+DINO checkpoint is now installed locally under ignored outputs/demo/models; the
+other three checkpoints remain pending. A fresh checkout still reports missing
+weights until bundles are installed.
 GPU/ZeroGPU parity, latency and memory checks are pending real checkpoint bundles.
 FC-Siam public hosting permission and ZeroGPU account eligibility remain unresolved.
 Hosted capture is disabled. These are release gates, not completed validations.
@@ -151,7 +155,7 @@ Do not purchase plans, GPU upgrades, credits or a database automatically.
 
 ## Local validation record (2026-12-04)
 
-Verified in this checkout: 158 Python tests passed (one local-dataset-dependent
+Verified in this checkout: 169 Python tests passed (one local-dataset-dependent
 test skipped), 3 frontend unit tests passed, and 4 browser checks passed:
 
 - Production TypeScript/Vite build; frontend unit tests.
@@ -223,3 +227,26 @@ Kimi may inspect any returned proposal, including a below-threshold one, matchin
 the recorded Test 2 policy. It is not a new calibrated detector score. JSON exports
 retain detector evidence alongside verification; PNG exports draw detector
 proposals on the actual image and omit hidden ground truth.
+
+## DINO installation and real inference (2026-12-04)
+
+The downloaded DINO ZIP matched its checksum; the contained selected checkpoint
+matched the frozen ad9dd9a4... fingerprint. The local backend was restarted with
+outputs/demo/models/manifest.json. The optional DEMO_DINO_TEST browser check
+successfully uploaded a real saved pair and rendered the detector score and box,
+with Kimi disabled. Its initial 150-second wait expired during CPU computation;
+the rerun with a longer CPU deadline passed. DEMO_INFERENCE_TIMEOUT_MS controls
+this optional test deadline and never changes scoring tolerances.
+
+The four-case CPU parity report is outputs/demo/parity-reports/dino-cpu.json.
+All detection decisions, boxes and points matched exactly. Three scores met the
+1e-5 tolerance; sample 00365868-05de-44f0-8476-e9491841991c produced 0.9577226043
+versus the recorded CUDA score 0.9577010870 (absolute error 2.15173e-5).
+The report correctly remains failed. No tolerance or prediction recipe was changed.
+Cross-device arithmetic is a possible explanation, requiring a matched GPU check.
+
+Observed CPU inference was 122-243 seconds per 1280x800 pair (15 windows), with
+some concurrent test execution. These are local observations, not a dedicated
+latency benchmark. The real browser test took approximately 4.2 minutes. GPU
+latency and ZeroGPU compatibility remain unmeasured. The live response retains
+parity_verified=false; a successful browser test does not establish full parity.

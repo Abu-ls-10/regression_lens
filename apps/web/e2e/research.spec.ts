@@ -1,4 +1,45 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+
+test("installed DINO returns a real saved-case prediction in the playground", async ({
+  page,
+}) => {
+  test.skip(
+    !process.env.DEMO_DINO_TEST,
+    "Requires the selected DINO checkpoint and local backend",
+  );
+  const inferenceTimeout = Number(
+    process.env.DEMO_INFERENCE_TIMEOUT_MS || 600000,
+  );
+  test.setTimeout(inferenceTimeout + 30000);
+  const file = resolve(
+    process.cwd(),
+    "../../outputs/demo/parity/dino/fixtures.jsonl",
+  );
+  const row = JSON.parse(readFileSync(file, "utf8").trim().split("\n")[1]);
+  await page.goto("/playground");
+  for (const name of ["FC-Siam-diff", "SigLIP", "SAM2 B"])
+    await page.getByLabel(name, { exact: true }).uncheck();
+  await page
+    .getByLabel("Expected screenshot", { exact: true })
+    .setInputFiles(resolve(dirname(file), row.expected));
+  await page
+    .getByLabel("Actual screenshot", { exact: true })
+    .setInputFiles(resolve(dirname(file), row.actual));
+  await page.getByRole("button", { name: "Run selected models" }).click();
+  const result = page.locator(".model-result");
+  await expect(result).toHaveCount(1);
+  await expect(result.locator(".result-details")).toContainText(
+    row.prediction.score.toFixed(4),
+    { timeout: inferenceTimeout },
+  );
+  await expect(page.locator(".prediction-layer rect")).toHaveCount(1);
+  await expect(
+    page.getByLabel("Enable paid Kimi verification"),
+  ).not.toBeChecked();
+  await page.screenshot({ path: "test-results/dino-live.png", fullPage: true });
+});
 test("research remains accessible independently of inference backend", async ({
   page,
 }) => {
@@ -57,7 +98,10 @@ test("recorded explorer has aligned native geometry and no live API calls", asyn
 test("browser uploads a real pair through the Gradio client without checkpoints or paid calls", async ({
   page,
 }) => {
-  test.skip(!process.env.DEMO_LIVE_TEST, "Requires the local Gradio backend");
+  test.skip(
+    !process.env.DEMO_LIVE_TEST || !!process.env.DEMO_DINO_TEST,
+    "Requires the local Gradio backend with the empty checkpoint manifest",
+  );
   await page.goto("/playground");
   const png = await page.evaluate(() => {
     const c = document.createElement("canvas");
@@ -69,13 +113,11 @@ test("browser uploads a real pair through the Gradio client without checkpoints 
     return c.toDataURL("image/png").split(",")[1];
   });
   for (const name of ["Expected screenshot", "Actual screenshot"])
-    await page
-      .getByLabel(name, { exact: true })
-      .setInputFiles({
-        name: "white.png",
-        mimeType: "image/png",
-        buffer: Buffer.from(png, "base64"),
-      });
+    await page.getByLabel(name, { exact: true }).setInputFiles({
+      name: "white.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(png, "base64"),
+    });
   await page.getByRole("button", { name: "Run selected models" }).click();
   await expect(page.locator(".pixel-readout")).toContainText("0.0%", {
     timeout: 30000,

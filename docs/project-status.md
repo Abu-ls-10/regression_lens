@@ -13,6 +13,16 @@ parity/ZeroGPU validation and FC-Siam hosting permission remain outstanding.
 Recorded replay preserves missing peer artifacts as unavailable. Frozen research
 results and the external benchmark protocol remain unchanged.
 
+**Active demo milestone:** collect the selected checkpoint bundles and reproduce
+saved predictions through the four web adapters. A standard-library exporter,
+private ZIP installer and portable parity-fixture builder are available; see
+[team handoff and exact commands](demo-model-handoff.md). The selected DINO checkpoint has now been transferred and installed locally;
+A genuine DINO browser inference passed. CPU checking matched all four decisions,
+boxes and points; three scores passed the 1e-5 tolerance and one differed by
+2.15e-5. GPU comparison remains required; tolerance is unchanged. Peer checkpoints
+remain missing. These are artifact/access blockers;
+no retraining or paid inference is needed for collection.
+
 **Phase:** All four DiffSpot tracks reported; shared results organized and DINO/FC-Siam provenance reconciled
 
 **Earlier D2C follow-up (completed):** export heatmap-derived boxes and shared-scorer IoU from
