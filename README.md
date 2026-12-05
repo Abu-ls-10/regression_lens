@@ -164,3 +164,9 @@ Open PRs into `main` and get at least one team review before merging. Record
 changes to labels, splits, dataset roles or evaluation in an ADR. Keep datasets,
 credentials, weights and local runs out of Git; curated metrics, figures and
 small prediction files are versioned as evidence.
+
+## Interactive research showcase
+
+The React/Vite research site and Gradio inference service are documented in
+[the application guide](docs/webapp.md). Live model readiness depends on installing
+the original checkpoint bundles; no synthetic predictions are substituted.

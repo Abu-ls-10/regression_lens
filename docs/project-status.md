@@ -4,7 +4,14 @@ Reader guide: [Understanding experiments A, B and C](dino-experiments-explained.
 
 Research reference: [Study overview, contribution statements and abstract](research-framing.md).
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-04
+
+**Demo development (2026-12-04):** The interactive research showcase is implemented
+on `abu-regression-lens-webapp`; see [setup and release gates](webapp.md) and
+ADR 0008. Four live adapters are present, but trained checkpoints, numerical
+parity/ZeroGPU validation and FC-Siam hosting permission remain outstanding.
+Recorded replay preserves missing peer artifacts as unavailable. Frozen research
+results and the external benchmark protocol remain unchanged.
 
 **Phase:** All four DiffSpot tracks reported; shared results organized and DINO/FC-Siam provenance reconciled
 

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "models": {
+    "dino": {"name": "DINOv2 B", "threshold": 0.7153723835945129, "checkpoint_sha256": "ad9dd9a40f9fd8a4e173f6522533e026035eeefa26be0fd0d9ad8707431cc20f", "checkpoint": null, "config": null, "complete": null},
+    "fc_siam_diff": {"name": "FC-Siam-diff", "threshold": 0.08158037811517715, "checkpoint_sha256": "1ab65e606aa77fd32303e463a7faffd076c8293139beb3ae34e35c6c083f9c29", "checkpoint": null, "config": null, "operators": null},
+    "siglip": {"name": "SigLIP", "threshold": 0.2961941659450531, "checkpoint_sha256": "6e4cbff818e76b6b9e86ba7c3455aeee50eabff0d0d9fba9b73441ccff636486", "checkpoint": null, "config": null, "backbone_revision": "753a949581523b60257d93e18391e8c27f72eb22"},
+    "sam2": {"name": "SAM2 B", "threshold": 0.5250644683837891, "checkpoint_sha256": "69796701317135e67b0fb691c07054d7fe04374e7dd6d83fe50122ffacac5eda", "checkpoint": null, "timm_model": "sam2_hiera_tiny.fb_r896"}
+  }
+}

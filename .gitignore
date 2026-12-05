@@ -39,3 +39,6 @@ AGENTS.md
 /*_Bootstrap_Instructions.md
 # Local browser/runtime diagnostics
 debug.log
+node_modules/
+apps/web/public/demo/
+apps/web/tsconfig.tsbuildinfo
