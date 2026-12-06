@@ -52,6 +52,11 @@ test("research remains accessible independently of inference backend", async ({
       page.getByRole("heading", { name, exact: true }),
     ).toBeVisible();
   await page.getByRole("link", { name: "Playground", exact: true }).click();
+  for (const name of ["DINOv2 B", "FC-Siam-diff", "SigLIP", "SAM2 B"]) {
+    const choice = page.getByRole("checkbox", { name, exact: true });
+    await expect(choice).toBeVisible();
+    await expect(choice).toBeEnabled();
+  }
   await expect(
     page.getByRole("button", { name: "Run selected models" }),
   ).toBeDisabled();
