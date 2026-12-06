@@ -21,7 +21,7 @@ artifacts are described in the [reproduction guide](../docs/guides/reproducing.m
 | Application verification | `check_demo_parity.py`, `check_demo_shared_gpu.py`, `run_demo_gpu_checks.py`, `check_demo_public.py`, `diagnose_demo_exporters.py` |
 | Application packaging | `package_demo_frontend.py`, `package_demo_space.py`, `prepare_demo_space_pilot.py`, `package_demo_gpu.py` |
 | Local application and GPU setup | `run_demo_local.py`, `setup_demo_gpu.sh`, `start_demo_kimi_test.sh` |
-| Figures | `plot_fc_siam_results.py`, `plot_model_comparison_overview.py`, `plot_poster_shared_architecture.py`, `plot_uiclip_architecture.py`, `plot_uiclip_findings.py` |
+| Figures | `build_final_report_figures.py`, `plot_fc_siam_results.py`, `plot_model_comparison_overview.py`, `plot_poster_shared_architecture.py`, `plot_uiclip_architecture.py`, `plot_uiclip_findings.py` |
 | Lab transfer | `prepare_lab_transfer.ps1` |
 
 `run_all_experiments.sh` runs the CLIP-family experiments. ConvNeXt/SAM2

@@ -4,10 +4,11 @@
 
 ## Submission finalization
 
-The active phase is repository and submission preparation. The complete supplied
-Overleaf project is preserved under [reports/final](reports/final/README.md).
-All 38 files match the uploaded ZIP. Its report text, references, figures and
-supporting files retain their supplied contents.
+The active phase is repository and submission preparation. The
+[final report](reports/final/README.md) has been refined to balance all four
+tracks, explain objectives and evaluation denominators, and include shared
+examples, implementation details and limitations. Its original Overleaf import
+is preserved in Git history. The revised PDF and source remain together.
 
 Use the [documentation index](README.md) to navigate the organized design,
 guides, application, research, results, reports and history sections.
