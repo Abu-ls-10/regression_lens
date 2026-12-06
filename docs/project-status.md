@@ -6,7 +6,76 @@ Research reference: [Study overview, contribution statements and abstract](resea
 
 **Last updated:** 2026-12-05
 
-**Active phase:** Prepare the research showcase for a hosting pilot. The private
+The project owner authorized treating FC-Siam-diff as approved for this release.
+The four-model launch package includes its frozen checkpoint and upstream
+attribution. The Playground displays FC-Siam when the backend advertises it as
+available. The separate three-model package remains available for deployments
+that omit it. The existing Hugging Face Space now uses Protected visibility.
+
+The existing Space rebuilt successfully on revision
+`9ebcd7ee3bb7da7ec7230fe65ca23a8415f7f93b`. All four models produced live CUDA
+predictions and boxes on one saved test pair using the owner login. The staging
+checker verified frozen thresholds and checkpoint fingerprints. The production
+frontend bundle points directly at the existing HTTPS endpoint and is staged as
+regression-lens-four-model-launch.zip.
+The signed-out app API responded while the source returned HTTP 401. The
+signed-out inference probe reached ZeroGPU and encountered its anonymous quota
+limit. Use the Hugging Face Space page while signed in for live GPU access.
+
+Hosted Kimi is enabled for invited visitors. The OpenRouter key has a cumulative
+US$10 cap with no reset. The private bucket stores the hosted counter across
+restarts. The hosted allowance is 50 lifetime attempts, with four per session
+and four globally per rolling minute. The local and hosted ledgers are separate
+and both use the same provider spending cap. The hosted FC-Siam smoke test cost
+US$0.0021732. The cache served a repeat, and an empty code was rejected. All four
+detectors also passed a signed-in smoke check after Kimi was enabled. Evidence
+is in outputs/demo/deployment/hosted-kimi-check.json and
+outputs/demo/deployment/protected-hosted-four-model-check.json.
+
+The public release candidate now supports direct HTTPS inference, browser tab
+capture, capability-aware controls, optional sponsored Kimi access and explicit
+replay selection. Staged public detector artifacts include DINO, SigLIP and SAM2.
+The earlier three-model package retains FC-Siam as a benchmark result.
+
+Launch artifacts are staged in outputs/demo/deployment/regression-lens-live-space
+and regression-lens-showcase-release.zip. The packaged backend passed unauthenticated
+local capabilities checks with exactly three available models. FC-Siam is held
+out of public Playground controls and comparison mode. The private four-model
+Space remains available. A new launch Space and Vercel project are still needed
+for the signed-out hosted smoke test.
+
+The refreshed showcase separates the project introduction, model playground,
+benchmark cases and research background into dedicated views. The introduction
+uses illustrated CSS and browser differences, and the benchmark compares
+detection, pointing, box overlap and explanation scores with accessible labels.
+The playground reports capture, inference and verification progress separately.
+
+The 44-case replay was rebuilt from the frozen runs. FC-Siam has all 44 detector
+outputs, including 34 proposed boxes, and no imported per-case Kimi or judge
+records. Its full Test 2 aggregate metrics remain available. The importer accepts
+the original artifacts only when their hashes match the saved metrics receipt.
+Live Kimi preflight found the configured key has a US$50 ceiling, above the
+local US$0.10 test ceiling. The provider metadata check incurred no completion.
+The local configuration now accepts a US$10 capped key and allows 20 total
+paid attempts and four per session. Four global attempts per minute allow one
+verification for each model. These settings use the existing ledger.
+
+The updated key passed the provider budget check. A local React browser run
+verified one saved changed pair through FC-Siam, DINO, SigLIP and SAM2. Kimi
+accepted all four proposals and returned descriptions that appeared in the
+JSON report. The FC-Siam repeat used the cache without reserving another
+attempt. Four paid completions cost US$0.009261 total. This is a live integration
+check on one pair. The frozen benchmark scores and per-case FC-Siam replay
+coverage are reported separately. Evidence is in outputs/demo/kimi-four-model-check.
+
+The browser walkthrough passed desktop and mobile navigation, benchmark metric
+selection, replay overlays, website capture and eight hosted predictions with
+JSON and PNG export. The owner bridge now prepares one hosted image pair per
+comparison and reuses it for all selected models. This addresses the temporary
+cache exhaustion seen when each model uploaded the same screenshots separately.
+
+**Active phase:** Private four-model hosted demo with local website capture;
+public deployment and optional Kimi validation remain pending. The private
 RTX 4080 service passed shared-process checking (16/16 comparisons) and browser
 checking (eight real predictions over two image pairs). All four selected weights
 are installed locally. Frozen benchmark metrics and thresholds are unchanged.
@@ -27,11 +96,48 @@ browser walkthrough of the extracted static package pass. Direct routes,
 missing-replay feedback and absence of unintended localhost inference requests
 were checked. Actual hosted cross-origin/ZeroGPU validation remains pending.
 
-**External steps:** Confirm ZeroGPU account eligibility, document FC-Siam public
+**External steps:** Document FC-Siam public
 hosting permission and team checkpoint-sharing consent, and run the actual Space
 pilot. No public service or paid infrastructure has been created. Hosted URL
 capture remains disabled pending browser isolation checks. FC-Siam language/judge
 records remain the replay gap; their absence is represented explicitly.
+
+**Private hosted pilot:** All four selected models are running in the private
+Space Abu-ls-10/RegressionLens at commit
+58101825e42ff397daf09678dd686167ad53b4da. The public-only FC-Siam gate was scoped
+correctly to allow an explicitly private pilot; no teammate objection or new
+approval requirement is implied. Upstream public-release terms still need
+clarification. See ADR 0008 for this distinction.
+
+Sixteen hosted API fixtures completed: DINO 4/4 and FC-Siam 4/4 historical
+matches, SigLIP 3/4 (one box mismatch), SAM2 3/4 (one score mismatch). An additional
+eight predictions passed the actual React browser walkthrough through a
+loopback-only authenticated owner bridge. Browser outputs match hosted-runtime
+references; historical mismatches remain recorded. Upload recovery, progress,
+overlays and JSON/native-resolution PNG export passed. Thirty-one targeted
+Python tests pass. Evidence is retained under ignored outputs/demo.
+
+The bridge keeps the Hugging Face token in local Python and refuses paid
+verification. It is only for private owner testing, not public visitor traffic.
+The React preview runs on port 5175 with the bridge on 7864; no lab tunnel is
+needed. Public frontend deployment, direct visitor authentication/quota behavior
+and URL capture remain separate steps. No public release or paid hardware was
+requested. Standalone Space requirements and the src import path preserve the
+host's dependency-first build; hosted spaces 0.52.1 differs from lab 0.53.0.
+Frozen checkpoints, thresholds and scoring tolerances are unchanged.
+
+**Local capture (implemented):** The owner bridge can enable a sandboxed
+Playwright HTTPS viewport capture workflow. React supports expected screenshot
+plus actual website URL, and exported reports include capture provenance. The
+worker uses a minimal environment and a public-IP-only proxy with DNS pinning;
+local/private destinations are blocked, including resource/redirect connections.
+Hosted capture remains disabled. See ADR 0008 and webapp.md for scope and limits.
+
+The end-to-end capture ? hosted DINO ? JSON export browser test passed, including
+rejection of a localhost URL while preserving the previous result. Real hostname
+and public-IP captures succeeded. Fifty-three Python tests, five frontend tests
+and the production build pass. The local bridge runs on 7864 with --enable-capture
+and React on 5175; this is an owner-only pilot, not a public capture service.
 
 **Optional Kimi check:** The enabled lab server was reached through the GUI.
 Invalid-code rejection preserves detector evidence. The valid-code attempt was
@@ -39,6 +145,25 @@ blocked at the provider's key-budget metadata check before a paid inference POST
 Explanation/cache/call-cap browser acceptance is pending an eligible key; no paid
 completion was requested. The private test retains a two-attempt persistent limit
 and requires a cumulative key budget of at most US$0.10 without automatic reset.
+
+The local owner bridge now supports --enable-verification. scripts/run_demo_local.py
+provides a short launch command with optional capture and Kimi flags. Key setup
+uses a hidden terminal prompt, reports the specific budget failure and stores no
+provider key on disk. A local access-code file and persistent ledger support the
+same two-attempt test. The GUI keeps verification disabled until the connected
+service reports readiness. Sixty Python tests, five frontend tests and the updated
+production build pass. Live local Kimi acceptance is still pending entry of an
+eligible OpenRouter key; none exists in this process or local environment files.
+No paid completion or public deployment was performed.
+
+**Kimi usage controls:** The local launcher now automatically loads the ignored
+apps/inference/.env; all three environment examples document backend-only secrets.
+Default limits are US$0.10 provider-key ceiling, two global paid attempts, two
+per session and three per minute globally. Persistent counters use an OS file
+lock, preventing simultaneous processes from overspending the attempt allowance.
+Four-process concurrency, restart/session limits, cache and budget checks pass
+in the 63-test targeted backend suite. The key may be entered in the backend .env
+or at the hidden prompt; it never enters the frontend. Live Kimi remains pending.
 
 **Earlier D2C follow-up (completed):** export heatmap-derived boxes and shared-scorer IoU from
 the original saved A/B/C maps, without retraining or changing v1 predictions.
@@ -315,3 +440,10 @@ Kimi remained disabled. Evidence is in outputs/demo/browser-gpu-acceptance.
 Next milestones are FC-Siam replay records, opt-in Kimi GUI verification and
 then a separately validated ZeroGPU pilot/public release. Historical SigLIP/SAM2
 parity and FC-Siam public-hosting permission remain unresolved.
+
+**Local Kimi simplification:** The backend env example now contains only the API
+key and budget/usage settings; FC-Siam permission and unused Hub settings were
+removed from that example. The loopback-only owner bridge no longer requires
+a second access code. Explicit launch/UI opt-in, ownership checks, provider cap,
+cache and cross-process persistent limits remain. The generic hosted-service
+access-code default is preserved. All 64 targeted Python tests pass.

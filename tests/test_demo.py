@@ -103,8 +103,9 @@ def test_extracted_fc_functions_match_notebook():
     assert RECIPE == "\n\n".join(functions)
 
 
+@pytest.mark.parametrize("require_code", [True, False])
 def test_verification_is_cached_and_requires_a_persistent_provider_cap(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, require_code
 ):
     import io
     from types import SimpleNamespace
@@ -116,7 +117,6 @@ def test_verification_is_cached_and_requires_a_persistent_provider_cap(
     monkeypatch.setenv("DEMO_MAX_VERIFICATION_CALLS", "2")
     monkeypatch.setenv("DEMO_VERIFICATION_LEDGER", str(ledger))
     monkeypatch.setattr(v, "CACHE", {})
-    monkeypatch.setattr(v, "REQUESTS", {})
     prompt = tmp_path / "prompt.txt"
     prompt.write_text("test prompt")
     recipe = SimpleNamespace(
@@ -130,6 +130,9 @@ def test_verification_is_cached_and_requires_a_persistent_provider_cap(
     )
     monkeypatch.setattr(v, "_recipe", lambda: recipe)
     service = Service()
+    service.require_access_code = require_code
+    if not require_code:
+        monkeypatch.delenv("DEMO_ACCESS_CODE")
     a = image(tmp_path, "a.png")
     pair = service.prepare(a, a, "visitor")
     service.models["dino"] = lambda a, b: dict(
@@ -155,7 +158,7 @@ def test_verification_is_cached_and_requires_a_persistent_provider_cap(
     with pytest.raises(ValueError, match="capped"):
         v.verify_one(*args)
     assert len(calls) == 1  # No paid request without a provider-level cap.
-    limit[0] = 1
+    limit[0] = 0.1
     first = v.verify_one(*args)
     second = v.verify_one(*args)
     assert first["called"] and not first["cached"] and second["cached"]
@@ -172,7 +175,6 @@ def test_paid_attempt_cap_persists(tmp_path, monkeypatch):
     v.reserve_attempt()
     v.reserve_attempt()
     # Disk state, not the process-local request/cache dictionaries, enforces cap.
-    monkeypatch.setattr(v, "REQUESTS", {})
     monkeypatch.setattr(v, "CACHE", {})
     with pytest.raises(ValueError, match="limit has been reached"):
         v.reserve_attempt()
@@ -180,3 +182,67 @@ def test_paid_attempt_cap_persists(tmp_path, monkeypatch):
     ledger.write_text("invalid")
     with pytest.raises(ValueError, match="ledger is invalid"):
         v.reserve_attempt()
+
+
+@pytest.mark.parametrize(
+    "metadata,reason",
+    [
+        ({"limit": None, "limit_remaining": 1}, "no spending limit"),
+        (
+            {"limit": 0.1, "limit_remaining": 0.1, "limit_reset": "daily"},
+            "reset schedule",
+        ),
+        ({"limit": 1, "limit_remaining": 1}, "at most US\\$0.1"),
+        ({"limit": 0.1, "limit_remaining": 0}, "no remaining allowance"),
+        ({"limit": float("nan"), "limit_remaining": 1}, "valid budget"),
+    ],
+)
+def test_budget_rejection_explains_configuration_without_exposing_key(
+    monkeypatch, metadata, reason
+):
+    import io
+    from regression_lens.demo import verification as v
+
+    monkeypatch.setenv("DEMO_MAX_KEY_LIMIT_USD", "0.10")
+    monkeypatch.setattr(
+        v.urllib.request,
+        "urlopen",
+        lambda *a, **kw: io.BytesIO(json.dumps({"data": metadata}).encode()),
+    )
+    with pytest.raises(ValueError, match=reason) as error:
+        v.key_budget("sk-or-test-private")
+    assert "sk-or-test-private" not in str(error.value)
+
+
+def test_local_key_setup_keeps_provider_key_in_memory_and_preserves_attempts(
+    tmp_path, monkeypatch
+):
+    import getpass
+    from regression_lens.demo import verification as v
+
+    for name in [
+        "OPENROUTER_API_KEY",
+        "DEMO_ACCESS_CODE",
+        "DEMO_MAX_KEY_LIMIT_USD",
+        "DEMO_MAX_VERIFICATION_CALLS",
+        "DEMO_VERIFICATION_LEDGER",
+    ]:
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(v, "ROOT", tmp_path)
+    monkeypatch.setattr(getpass, "getpass", lambda *a: "sk-or-test-private")
+    monkeypatch.setattr(
+        v, "key_budget", lambda key: {"limit": 0.1, "limit_remaining": 0.1}
+    )
+    ledger = tmp_path / "outputs/demo/local-kimi-attempts.json"
+    ledger.parent.mkdir(parents=True)
+    ledger.write_text('{"attempts":1}')
+    path, _ = v.configure_local_verification()
+    code = path.read_text()
+    again, _ = v.configure_local_verification()
+    assert again.read_text() == code
+    assert json.loads(ledger.read_text())["attempts"] == 1
+    assert all(
+        "sk-or-test-private" not in p.read_text()
+        for p in tmp_path.rglob("*")
+        if p.is_file()
+    )

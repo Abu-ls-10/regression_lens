@@ -20,6 +20,11 @@ def build(service):
                 try:
                     service.load(model_id)
                 except Exception as error:
+                    import logging
+
+                    logging.getLogger(__name__).exception(
+                        "Model initialization failed: %s", model_id
+                    )
                     service.load_errors[model_id] = (
                         f"Model initialization failed ({type(error).__name__}); "
                         "check its checkpoint and configuration, then restart"
@@ -36,9 +41,27 @@ def build(service):
         return result
 
     def prepare(a, b, request: gr.Request):
-        return service.prepare(a, b, request.session_hash)
+        try:
+            return service.prepare(a, b, request.session_hash)
+        except ValueError as error:
+            raise gr.Error(str(error)) from None
+
+    def capture_page(url, width, height):
+        if (
+            not getattr(service, "allow_capture", False)
+            or service.runtime != "private-space"
+        ):
+            raise gr.Error("Website capture is disabled on this service")
+        from .capture import capture
+
+        try:
+            return capture(url, width, height)
+        except (ValueError, OSError) as error:
+            raise gr.Error(str(error)) from None
 
     def verify(pair_id, prediction_id, code, request: gr.Request):
+        if not getattr(service, "allow_verification", True):
+            raise gr.Error("Paid verification is disabled on this service")
         from .verification import verify_one
         import urllib.error
 
@@ -79,6 +102,18 @@ def build(service):
         gr.Button("Prepare pair").click(
             prepare, [expected, actual], prepared, api_name="prepare_pair"
         )
+        with gr.Accordion("Local website capture", open=False):
+            capture_url = gr.Textbox(label="Public HTTPS URL")
+            capture_width = gr.Number(value=1280, label="Viewport width")
+            capture_height = gr.Number(value=800, label="Viewport height")
+            gr.Button("Capture website").click(
+                capture_page,
+                [capture_url, capture_width, capture_height],
+                gr.JSON(),
+                api_name="capture_page",
+                concurrency_id="capture",
+                concurrency_limit=1,
+            )
         model = gr.Dropdown(choices=list(service.profiles), value="dino", label="Model")
         result = gr.JSON()
         gr.Button("Predict").click(

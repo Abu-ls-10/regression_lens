@@ -57,7 +57,11 @@ def main():
             "fc_siam_diff": {
                 "base": str(
                     ROOT / "docs/results/diffspot/fc_siam_diff/test1_predictions.jsonl"
-                )
+                ),
+                "verification": str(
+                    ROOT / "outputs/demo/records/fc_siam_diff/kimi/verification.jsonl"
+                ),
+                "judged": str(ROOT / "outputs/demo/records/fc_siam_diff/judged.jsonl"),
             },
             "siglip": {
                 "base": str(ROOT / "outputs/demo/records/siglip/base.jsonl"),
@@ -75,6 +79,18 @@ def main():
             },
         }
     )
+    fc_metrics = ROOT / "docs/results/diffspot/fc_siam_diff/test2_metrics.json"
+    fc_hashes = json.loads(fc_metrics.read_text(encoding="utf-8"))["artifact_hashes"]
+    for field, receipt in (("verification", "decisions"), ("judged", "judged")):
+        source = sources.get("fc_siam_diff", {}).get(field)
+        if source and Path(source).is_file():
+            if (
+                hashlib.sha256(Path(source).read_bytes()).hexdigest()
+                != fc_hashes[receipt]
+            ):
+                raise ValueError(
+                    f"FC-Siam {field} file differs from the frozen Test 2 record"
+                )
     loaded = {
         m: {kind: rows(Path(path)) for kind, path in config.items()}
         for m, config in sources.items()

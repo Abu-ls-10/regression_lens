@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 
 test.afterEach(async ({ page }) => {
@@ -17,15 +17,21 @@ test("private Kimi GUI verification respects cache and two-attempt cap", async (
   );
   test.setTimeout(240000);
   const root = resolve(process.cwd(), "../..");
-  const out = resolve(root, "outputs/demo/browser-kimi-acceptance");
+  const out = resolve(
+    root,
+    process.env.DEMO_KIMI_OUTPUT_DIR || "outputs/demo/browser-kimi-acceptance",
+  );
   mkdirSync(out, { recursive: true });
   // A second execution must not silently consume another paid allowance.
   const { openSync, closeSync } = await import("node:fs");
   closeSync(openSync(resolve(out, "started.lock"), "wx"));
-  const code = readFileSync(
-    resolve(root, "outputs/demo/kimi-test-access-code.txt"),
-    "utf8",
-  ).trim();
+  const codePath = resolve(
+    root,
+    process.env.DEMO_KIMI_CODE_FILE || "outputs/demo/kimi-test-access-code.txt",
+  );
+  const code = existsSync(codePath)
+    ? readFileSync(codePath, "utf8").trim()
+    : "";
   const fixturesFile = resolve(root, "outputs/demo/parity/dino/fixtures.jsonl");
   const fixtures = readFileSync(fixturesFile, "utf8")
     .trim()
@@ -73,7 +79,7 @@ test("private Kimi GUI verification respects cache and two-attempt cap", async (
     await expect(verify).toBeEnabled();
     const before = await report(`pair-${index + 1}-detector`);
     expect(before.results.dino.box).toBeTruthy();
-    if (index === 0) {
+    if (index === 0 && (await access.count())) {
       await access.fill("deliberately-invalid-test-code");
       await verify.click();
       await expect(page.getByRole("alert")).toContainText(
@@ -84,7 +90,7 @@ test("private Kimi GUI verification respects cache and two-attempt cap", async (
         before.results,
       );
     }
-    await access.fill(code);
+    if (await access.count()) await access.fill(code);
     await verify.click();
     await expect(verify).toBeEnabled({ timeout: 90000 });
     if (index === 2) {

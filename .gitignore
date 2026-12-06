@@ -21,6 +21,7 @@ htmlcov/
 .env
 .env.*
 !.env.example
+.vercel/
 
 # Datasets and generated artifacts
 data/raw/

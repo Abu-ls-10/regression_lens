@@ -4,12 +4,33 @@ export function client() {
   const endpoint = import.meta.env.VITE_GRADIO_URL?.trim();
   if (import.meta.env.PROD && !endpoint)
     return Promise.reject(
-      Error("Live inference is not configured for this deployment. Benchmark charts and research pages remain available."),
+      Error(
+        "Live inference is not configured for this deployment. Benchmark charts and research pages remain available.",
+      ),
     );
-  return (connection ??= Client.connect(
-    endpoint || "http://127.0.0.1:7860",
-    { events: ["status", "data"] },
-  ).catch((error) => {
+  if (import.meta.env.PROD) {
+    try {
+      const url = new URL(endpoint!);
+      if (
+        url.protocol !== "https:" ||
+        url.username ||
+        url.password ||
+        url.search ||
+        url.hash
+      ) {
+        throw Error();
+      }
+    } catch {
+      return Promise.reject(
+        Error(
+          "The deployed inference endpoint must be an HTTPS URL without embedded credentials.",
+        ),
+      );
+    }
+  }
+  return (connection ??= Client.connect(endpoint || "http://127.0.0.1:7860", {
+    events: ["status", "data"],
+  }).catch((error) => {
     connection = undefined;
     throw error;
   }));

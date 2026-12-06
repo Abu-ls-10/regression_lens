@@ -6,9 +6,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def package(out, permission_record=None, private_preview=False):
+def package(
+    out,
+    permission_record=None,
+    private_preview=False,
+    *,
+    public_detectors=False,
+    include_fc_siam=False,
+):
     out = Path(out)
-    if not private_preview:
+    if not private_preview and not public_detectors:
         if permission_record is None or not Path(permission_record).is_file():
             raise ValueError(
                 "A documented FC-Siam permission record is required for the public package"
@@ -25,7 +32,16 @@ def package(out, permission_record=None, private_preview=False):
         ROOT / "src",
         out / "src",
         ignore=shutil.ignore_patterns(
-            "__pycache__", "*.pyc", "*.egg-info", "*.dist-info"
+            "__pycache__",
+            "*.pyc",
+            "*.egg-info",
+            "*.dist-info",
+            *(
+                ("private_space.py", "capture.py")
+                + (() if include_fc_siam else ("fc_siam_diff.py", "fc_recipe.py"))
+                if public_detectors
+                else ()
+            ),
         ),
     )
     for name in ("demo.models.json", "prompts/kimi_diffspot_verification_v1.txt"):
@@ -44,7 +60,7 @@ def package(out, permission_record=None, private_preview=False):
                 "\n## Private preparation only\n\nThis source-only preview is not approved for publication. "
                 "Checkpoint files, credentials, permission evidence and hosted validation are not included.\n"
             )
-    else:
+    elif not public_detectors:
         shutil.copyfile(permission_record, out / "FC_SIAM_PERMISSION.json")
     (out / "PACKAGE.json").write_text(
         json.dumps(

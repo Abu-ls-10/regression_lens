@@ -35,7 +35,15 @@ def normalize(path):
 
 
 class Service:
-    def __init__(self, manifest=None, runtime="local", device="cpu"):
+    def __init__(
+        self,
+        manifest=None,
+        runtime="local",
+        device="cpu",
+        *,
+        public=False,
+        public_fc_siam=False,
+    ):
         self.manifest_path = Path(
             manifest
             or os.environ.get("DEMO_MODEL_MANIFEST", ROOT / "configs/demo.models.json")
@@ -44,6 +52,13 @@ class Service:
             "models"
         ]
         self.runtime, self.device = runtime, device
+        self.public = public
+        self.public_fc_siam = public and public_fc_siam
+        self.allow_verification = not public or (
+            os.getenv("DEMO_ENABLE_SPONSORED_KIMI") == "1"
+            and bool(os.getenv("DEMO_VERIFICATION_LEDGER"))
+            and len(os.getenv("DEMO_ACCESS_CODE", "").strip().replace("-", "")) >= 12
+        )
         self.models, self.pairs, self.results = {}, {}, {}
         self.load_errors = {}
         self.lock = threading.Lock()
@@ -62,11 +77,15 @@ class Service:
 
     def availability(self, model_id):
         p = self.artifacts(model_id)
+        if self.public and model_id == "fc_siam_diff" and not self.public_fc_siam:
+            return "Available in recorded benchmark results"
         if model_id in self.load_errors:
             return self.load_errors[model_id]
         if (
             self.runtime == "zerogpu"
             and model_id == "fc_siam_diff"
+            and not self.public_fc_siam
+            and p.get("hosting_scope") != "private-pilot"
             and os.environ.get("FC_SIAM_PUBLIC_PERMISSION") != "confirmed"
         ):
             return "Public hosting permission is not confirmed"
@@ -85,13 +104,16 @@ class Service:
     def capabilities(self):
         return dict(
             api_version=1,
+            public_demo=self.public,
             runtime=self.runtime,
             device=self.device,
             capture_available=False,
             verification_configured=bool(
-                os.environ.get("OPENROUTER_API_KEY")
+                self.allow_verification
+                and os.environ.get("OPENROUTER_API_KEY")
                 and os.environ.get("DEMO_ACCESS_CODE")
             ),
+            verification_requires_code=True,
             models=[
                 dict(
                     id=m,
@@ -118,7 +140,10 @@ class Service:
             )
         with self.lock:
             if len(self.pairs) >= 32:
-                raise ValueError("The demo is full; please try later")
+                if not self.public:
+                    raise ValueError("The demo is full; please try later")
+                oldest = min(self.pairs, key=lambda key: self.pairs[key]["created"])
+                del self.pairs[oldest]
             key = uuid.uuid4().hex
             self.pairs[key] = dict(images=(a, b), owner=owner, created=time.time())
         width, height = a.width, max(a.height, b.height)

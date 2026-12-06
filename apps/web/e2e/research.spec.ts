@@ -67,13 +67,19 @@ test("recorded explorer has aligned native geometry and no live API calls", asyn
     if (r.url().includes(":7860")) live.push(r.url());
   });
   await page.goto("/explorer");
+  await page.getByRole("button", { name: "Box overlap", exact: true }).click();
+  await expect(page.getByText(/Average intersection over union/)).toBeVisible();
+  await page.getByText("All benchmark scores", { exact: true }).click();
+  await expect(
+    page.getByRole("columnheader", { name: "Official accuracy" }),
+  ).toBeVisible();
   await expect(
     page
-      .getByRole("heading", { name: "One pair, multiple interpretations." })
+      .getByRole("heading", { name: "Compare model evidence" })
       .or(page.getByText(/Recorded case bundle is not installed/)),
   ).toBeVisible();
   const installed = await page
-    .getByRole("heading", { name: "One pair, multiple interpretations." })
+    .getByRole("heading", { name: "Compare model evidence" })
     .isVisible();
   if (!installed) {
     await expect(
@@ -93,6 +99,116 @@ test("recorded explorer has aligned native geometry and no live API calls", asyn
   await expect(page.locator(".four-grid .image-frame")).toHaveCount(4);
   await page.screenshot({ path: "test-results/benchmark.png", fullPage: true });
   expect(live).toEqual([]);
+});
+
+test("overview introduces the project and links to the live workflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "What should a visual test flag?" }),
+  ).toBeVisible();
+  await page.screenshot({ path: "test-results/overview.png", fullPage: true });
+  await page.getByRole("button", { name: "Open playground" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Compare a webpage" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Run selected models" }),
+  ).toBeDisabled();
+});
+
+test("wipe reveals the expected and actual pixels at the visible divider", async ({
+  page,
+}) => {
+  const panel = (color: string) =>
+    "data:image/svg+xml," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="512"><rect width="800" height="512" fill="${color}"/></svg>`,
+    );
+  await page.route("**/demo/catalog.json", (route) =>
+    route.fulfill({
+      json: {
+        cases: [
+          {
+            id: "wipe-fixture",
+            operator: "font_size",
+            tier: "easy",
+            expected: panel("#ff0000"),
+            actual: panel("#0000ff"),
+            models: {},
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto("/explorer");
+  const frame = page.locator(".image-frame");
+  const slider = page.getByLabel("Expected actual wipe position");
+  await expect(frame.locator("img")).toHaveCount(2);
+
+  async function verifyPixels(positions: number[]) {
+    const png = (await frame.screenshot()).toString("base64");
+    return page.evaluate(
+      async ({ png, positions }) => {
+        const image = new Image();
+        image.src = "data:image/png;base64," + png;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext("2d")!;
+        context.drawImage(image, 0, 0);
+        return positions.map((x) =>
+          Array.from(
+            context.getImageData(
+              Math.floor(x * image.width),
+              Math.floor(image.height / 3),
+              1,
+              1,
+            ).data,
+          ).slice(0, 3),
+        );
+      },
+      { png, positions },
+    );
+  }
+
+  await slider.fill("0");
+  expect(await verifyPixels([0.25, 0.75])).toEqual([
+    [0, 0, 255],
+    [0, 0, 255],
+  ]);
+  await slider.fill("100");
+  expect(await verifyPixels([0.25, 0.75])).toEqual([
+    [255, 0, 0],
+    [255, 0, 0],
+  ]);
+  await slider.fill("25");
+  await page.getByRole("button", { name: "Zoom in", exact: true }).click();
+  await page.getByRole("button", { name: "Zoom in", exact: true }).click();
+  expect(await verifyPixels([0.2, 0.3])).toEqual([
+    [255, 0, 0],
+    [0, 0, 255],
+  ]);
+  const handle = page.getByRole("button", { name: "Drag comparison divider" });
+  await handle.scrollIntoViewIfNeeded();
+  const from = (await handle.boundingBox())!;
+  const bounds = (await frame.boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.75,
+    from.y + from.height / 2,
+    { steps: 5 },
+  );
+  await page.mouse.up();
+  await expect(slider).toHaveValue(/^(74|75|76)$/);
+  expect(await verifyPixels([0.7, 0.8])).toEqual([
+    [255, 0, 0],
+    [0, 0, 255],
+  ]);
 });
 
 test("browser uploads a real pair through the Gradio client without checkpoints or paid calls", async ({
@@ -137,9 +253,66 @@ test("landing works at mobile width with reduced motion", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "See the change. Question the pixels." }),
   ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Browser variation", exact: true })
+    .click();
+  await expect(
+    page.getByText("The text looks slightly different."),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth + 1,
     ),
   ).toBeTruthy();
+});
+
+test("browser tab capture previews local pixels and releases the stream", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", {
+      configurable: true,
+      value: async () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 640;
+        canvas.height = 512;
+        const context = canvas.getContext("2d")!;
+        const stream = canvas.captureStream(20);
+        const track = stream.getVideoTracks()[0];
+        track.getSettings = () => ({ displaySurface: "browser" });
+        const timer = setInterval(() => context.fillRect(0, 0, 640, 512), 50);
+        const stop = track.stop.bind(track);
+        track.stop = () => {
+          clearInterval(timer);
+          stop();
+          document.body.dataset.captureStopped = "true";
+        };
+        return stream;
+      },
+    });
+  });
+  await page.goto("/playground");
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 640;
+    canvas.height = 512;
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  await page.getByLabel("Expected screenshot", { exact: true }).setInputFiles({
+    name: "reference.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  });
+  await page.getByLabel("Actual UI source").selectOption("tab");
+  await page
+    .getByRole("button", { name: "Capture browser tab", exact: true })
+    .click();
+  await expect(
+    page.getByText("Browser tab captured.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".image-frame img")).toHaveCount(2);
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-capture-stopped",
+    "true",
+  );
 });

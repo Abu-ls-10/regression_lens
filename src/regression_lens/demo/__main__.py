@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 
-def main():
+def main(*, public=False, public_fc_siam=False):
     # Keep public backbones in the ignored demo cache across local restarts.
     os.environ.setdefault(
         "HF_HUB_CACHE",
@@ -39,7 +39,9 @@ def main():
         if a.runtime == "zerogpu" or a.device == "auto" and torch.cuda.is_available()
         else ("cpu" if a.device == "auto" else a.device)
     )
-    service = Service(a.manifest, a.runtime, device)
+    service = Service(
+        a.manifest, a.runtime, device, public=public, public_fc_siam=public_fc_siam
+    )
     protected = [str(service.manifest_path.parent.resolve())]
     protected.extend(
         str(Path(p["checkpoint"]).parent.resolve())

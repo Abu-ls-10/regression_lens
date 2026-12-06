@@ -137,7 +137,6 @@ nav a.active {
   color: #edf4e4;
   border-color: var(--accent);
 }
-.header-note,
 .eyebrow {
   font-size: 10px;
   letter-spacing: 1.7px;
@@ -357,8 +356,7 @@ nav a.active {
   transform-origin: center;
   touch-action: none;
 }
-.image-transform > img,
-.expected-layer > img {
+.image-transform > img {
   display: block;
   width: 100%;
   height: auto;
@@ -371,6 +369,11 @@ nav a.active {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
+}
+.image-annotations {
+  z-index: 2;
+  pointer-events: none;
 }
 .prediction-layer {
   position: absolute;
@@ -1117,9 +1120,6 @@ td:first-child {
   }
 }
 @media (max-width: 1000px) {
-  .header-note {
-    display: none;
-  }
   .hero-heading {
     grid-template-columns: 1.4fr 1fr;
   }

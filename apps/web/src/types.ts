@@ -83,3 +83,21 @@ export type Metric = {
   description_recall: number;
   mean_iou_all_changed: number;
 };
+
+export type Cap = {
+  models: { id: ModelId; available: boolean; reason: string | null }[];
+  runtime: string;
+  public_demo?: boolean;
+  device: string;
+  verification_configured: boolean;
+  verification_requires_code?: boolean;
+  capture_available: boolean;
+};
+export type Catalog = {
+  cases: Case[];
+  metrics: Metric[];
+  coverage: Record<string, number>;
+  source: string;
+};
+
+export const percent = (n: number) => `${(n * 100).toFixed(1)}%`;
