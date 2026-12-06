@@ -7,7 +7,8 @@
 - Overview introduces visual regression testing and the team's approach.
 - Playground compares uploaded expected/actual screenshots with the selected models, displays original-image boxes and offers optional Kimi explanations.
 - Benchmark shows full DiffSpot metrics and 14 recorded examples, one per mutation type plus an identical control.
-- Research explains the experiments, limitations and contributions.
+- Research explains the experiments, limitations and contributions, and links
+  to the final report PDF in the repository.
 
 The recorded examples contain saved outputs for all four models, including
 Kimi decisions, descriptions and judge verdicts. Live predictions use the
