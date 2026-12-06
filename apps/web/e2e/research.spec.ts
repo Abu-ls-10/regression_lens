@@ -76,14 +76,14 @@ test("recorded explorer has aligned native geometry and no live API calls", asyn
   await expect(
     page
       .getByRole("heading", { name: "Compare model evidence" })
-      .or(page.getByText(/Recorded case bundle is not installed/)),
+      .or(page.getByText(/Recorded examples could not be loaded/)),
   ).toBeVisible();
   const installed = await page
     .getByRole("heading", { name: "Compare model evidence" })
     .isVisible();
   if (!installed) {
     await expect(
-      page.getByText(/Recorded case bundle is not installed/),
+      page.getByText(/Recorded examples could not be loaded/),
     ).toBeVisible();
     return;
   }

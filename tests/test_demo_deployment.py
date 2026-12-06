@@ -134,6 +134,9 @@ def test_frontend_package_excludes_replay_and_other_private_files(tmp_path):
     (dist / "assets").mkdir(parents=True)
     (dist / "index.html").write_text("<html></html>")
     (dist / "assets/app.js").write_text("console.log('research');")
+    (dist / "favicon.ico").write_bytes(b"icon")
+    (dist / "branding").mkdir()
+    (dist / "branding/social-card.png").write_bytes(b"social card")
     (dist / "demo").mkdir()
     (dist / "demo/private.png").write_bytes(b"private screenshot")
     (dist / ".env").write_text("PRIVATE=must-not-ship")
@@ -142,6 +145,8 @@ def test_frontend_package_excludes_replay_and_other_private_files(tmp_path):
         assert set(archive.namelist()) == {
             "index.html",
             "assets/app.js",
+            "favicon.ico",
+            "branding/social-card.png",
             "vercel.json",
             "_redirects",
             "PACKAGE.json",

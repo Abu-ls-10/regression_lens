@@ -1,5 +1,25 @@
 # Regression Lens research application
 
+## Deployed benchmark examples and site assets
+
+The Benchmark explorer loads a pinned public Hugging Face catalog by default.
+Its 14 examples cover all 13 DiffSpot mutation types and one identical control.
+Changed examples cycle through easy, medium and hard difficulty in alphabetical
+operator order, independently of detector scores. Full-benchmark charts retain
+the original 4,400-pair results. Per-case FC-Siam Kimi records remain unavailable.
+
+The replay catalog and original PNGs are hosted in
+[RegressionLens-demo](https://huggingface.co/datasets/Abu-ls-10/RegressionLens-demo),
+with the original MIT notice. Dataset files stay outside Git. An optional
+`VITE_REPLAY_URL` overrides the catalog for another deployment. No token is
+needed to load the published examples. The bundled replay is approximately 2 MB,
+and the browser loads images as cases are selected.
+
+Vite copies only `apps/web/public/site` into production builds. This directory
+contains the favicon, app icons, manifest and social preview image. Vercel's
+production domain supplies absolute social-image URLs at build time when system
+environment variables are available. The site title follows the current view.
+
 ## Public release candidate
 
 The project owner approved including FC-Siam for this deployment on 2026-12-05.
