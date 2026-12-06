@@ -28,6 +28,7 @@ Architecture Decision Records (ADRs) preserve consequential research and enginee
 | [0005](0005-diffspot-comparison-and-final-evaluation-halves.md) | Split DiffSpot into comparison and final-evaluation halves | Superseded by 0007 |
 | [0006](0006-posthoc-dino-box-localization.md) | Add DINO heatmap-derived boxes as a separate validation extension | Accepted |
 | [0007](0007-frozen-full-diffspot-benchmark.md) | Freeze four Design2Code-selected pipelines; evaluate full DiffSpot with official scoring | Accepted |
+| [0008](0008-interactive-research-demo.md) | Static research showcase with four live adapters and recorded benchmark replay | Accepted; release gates remain |
 
 ## Template
 

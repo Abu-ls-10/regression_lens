@@ -1,0 +1,10 @@
+# Install a CPU or CUDA torch 2.8.0 build separately for your hardware.
+torchvision==0.23.0
+transformers==4.57.6
+numpy==2.2.6
+scipy==1.15.3
+Pillow==12.3.0
+timm==1.0.22
+gradio==6.12.0
+huggingface-hub==0.36.2
+spaces==0.53.0

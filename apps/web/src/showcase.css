@@ -1,0 +1,436 @@
+.site-header {
+  height: 72px;
+  padding-inline: max(4%, calc((100vw - 1450px) / 2));
+  background: #151913;
+}
+.site-header nav a:hover {
+  color: var(--accent);
+}
+.welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 84px);
+  align-items: center;
+  max-width: 1480px;
+  padding: clamp(52px, 8vw, 112px) 5% 62px;
+  margin: auto;
+}
+.welcome-copy h1 {
+  font-size: clamp(54px, 6.4vw, 100px);
+  line-height: 0.98;
+  margin: 22px 0;
+}
+.welcome-copy h1 em {
+  display: block;
+  color: var(--accent);
+  font-style: normal;
+}
+.welcome-lead {
+  max-width: 460px;
+  font-size: clamp(15px, 1.3vw, 19px);
+}
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.change-exhibit {
+  border: 1px solid #465342;
+  border-radius: 22px;
+  padding: clamp(16px, 2.5vw, 33px);
+  background:
+    radial-gradient(ellipse at 90% 0, #283725 0%, transparent 66%), #191f18;
+  box-shadow: 0 22px 80px #06090670;
+}
+.specimen-header {
+  display: flex;
+  gap: 8px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.specimen-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.specimen-header h2 svg {
+  color: var(--accent);
+}
+.specimen-header > span {
+  color: #adb7a4;
+  font-size: 11px;
+}
+.exhibit-switch,
+.metric-switch {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  width: fit-content;
+  padding: 4px;
+  border: 1px solid #394737;
+  background: #121712;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+.exhibit-switch button,
+.metric-switch button {
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+  color: #bdc6b5;
+  font-size: 12px;
+}
+.exhibit-switch button[aria-pressed="true"],
+.metric-switch button[aria-pressed="true"] {
+  background: #d7eea2;
+  color: #202819;
+  font-weight: 650;
+}
+.specimen-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.specimen {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f1efe4;
+  color: #1d2723;
+}
+.specimen-chrome {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  background: #dcded1;
+}
+.specimen-chrome i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #7b8576;
+}
+.specimen-chrome span {
+  margin-inline-start: auto;
+  font-weight: 600;
+  font-size: 11px;
+}
+.specimen-page {
+  display: grid;
+  gap: 8px;
+  padding: clamp(11px, 2vw, 24px);
+}
+.specimen-store {
+  color: #5a6458;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.specimen-page strong {
+  font:
+    600 clamp(18px, 2.1vw, 31px) / 1.15 Georgia,
+    serif;
+  margin-bottom: 7px;
+}
+.specimen-field {
+  padding: 7px 6px;
+  border: 1px solid #bfc2b5;
+  border-radius: 4px;
+  font-size: 9px;
+}
+.specimen-pay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  gap: 6px;
+  padding: 7px;
+  background: #284439;
+  color: white;
+  border-radius: 4px;
+  font-size: 10px;
+  margin-top: 4px;
+}
+.specimen-page.regression .specimen-pay {
+  justify-self: end;
+  outline: 2px dashed #a52e45;
+  outline-offset: 3px;
+}
+.specimen-page.browser strong,
+.specimen-page.browser .specimen-field {
+  font-family: Arial, sans-serif;
+}
+.specimen-caption {
+  border-top: 1px solid #384536;
+  margin-top: 17px;
+  padding-top: 14px;
+}
+.specimen-caption strong {
+  font-size: 15px;
+}
+.specimen-caption p,
+.measure-detail {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+.field-guide {
+  border-top: 1px solid var(--line);
+}
+.guide-grid,
+.team-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 22px 0;
+}
+.guide-grid article,
+.team-grid article {
+  border: 1px solid #354134;
+  border-radius: 14px;
+  padding: 20px;
+  background: #191e18;
+}
+.guide-grid svg {
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.guide-grid h3,
+.team-grid h3 {
+  font-size: 18px;
+  margin: 7px 0;
+}
+.guide-grid p,
+.team-grid p {
+  margin: 0;
+  font-size: 14px;
+}
+.team-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.team-grid article > span:last-child {
+  display: block;
+  margin-top: 12px;
+  color: var(--model-color);
+  font-size: 12px;
+}
+.finding-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 7vw, 100px);
+  border-block: 1px solid #354134;
+  background: #1a2219;
+}
+.finding-story h2,
+.field-guide h2,
+.team-section h2 {
+  margin-bottom: 14px;
+}
+.finding-story p {
+  margin-bottom: 16px;
+}
+.finding-values {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.finding-values div {
+  display: grid;
+  flex: 1 1 150px;
+  gap: 5px;
+}
+.finding-values strong {
+  font-size: clamp(37px, 5vw, 72px);
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+.finding-values .fc-siam-stat {
+  color: #79d6da;
+}
+.finding-values span {
+  color: #c6d0bb;
+  font-size: 13px;
+}
+.research-contribution {
+  margin-block: 28px;
+}
+.benchmark-summary {
+  display: grid;
+  grid-template-columns: 0.75fr 1fr;
+  gap: 22px 40px;
+  border: 1px solid #384635;
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 36px);
+  background: #191f18;
+  margin-block: 26px;
+}
+.benchmark-intro h2 {
+  margin-block: 12px;
+}
+.benchmark-intro p {
+  max-width: 35ch;
+}
+.metric-switch {
+  margin-top: 0;
+}
+.metric-bars {
+  display: grid;
+  gap: 13px;
+  margin-top: 22px;
+}
+.metric-bar {
+  display: grid;
+  grid-template-columns: minmax(84px, auto) 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.metric-bar strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bar-track {
+  height: 10px;
+  min-width: 20px;
+  border-radius: 10px;
+  background: #343f32;
+}
+.bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.18s ease;
+}
+.metric-details {
+  grid-column: 1 / -1;
+  border-top: 1px solid #384635;
+  padding-top: 14px;
+}
+.metric-details summary {
+  cursor: pointer;
+  font-weight: 550;
+  color: #d7eea2;
+}
+.metric-details .metric-table {
+  margin-top: 12px;
+}
+.metric-details th[scope="row"] {
+  color: #d7dfd0;
+  text-align: left;
+  white-space: nowrap;
+}
+.playground .input-panel {
+  align-self: start;
+}
+.playground .upload-field span {
+  overflow-wrap: anywhere;
+}
+.playground .empty-workspace {
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at top, #242f23 0%, transparent 75%), #181e17;
+}
+.model-result {
+  border-radius: 12px;
+}
+.two-results .model-result {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.replay-controls + .results-list,
+.replay-controls + .truth {
+  margin-top: 16px;
+}
+.model-result .description {
+  padding: 12px 14px;
+  border-top: 0;
+  border-left: 2px solid var(--model-color);
+  border-radius: 0 7px 7px 0;
+  background: #20281f;
+}
+.model-result .description p {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+.result-footer {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.result-footer:empty {
+  display: none;
+}
+.result-footer .judge-note {
+  margin: 0;
+}
+.result-footer .case-source {
+  margin-top: 5px;
+}
+.comparison-note {
+  padding: 8px 18px;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  color: #bdc6b5;
+  font-size: 12px;
+}
+.model-result .result-details {
+  gap: 4px 13px;
+}
+.case-source,
+.reset-filters {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .welcome {
+    grid-template-columns: 1fr;
+  }
+  .welcome-copy h1 {
+    max-width: 12ch;
+  }
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .site-header {
+    height: auto;
+    min-height: 74px;
+  }
+  .site-header nav {
+    gap: clamp(8px, 2.7vw, 18px);
+  }
+  .site-header nav a {
+    min-height: 36px;
+  }
+  .welcome {
+    padding-top: 40px;
+    padding-bottom: 32px;
+  }
+  .welcome-copy h1 {
+    font-size: clamp(44px, 11vw, 63px);
+  }
+  .guide-grid,
+  .finding-story,
+  .benchmark-summary {
+    grid-template-columns: 1fr;
+  }
+  .specimen-page {
+    padding: 12px;
+  }
+  .metric-switch button {
+    padding-inline: 8px;
+  }
+}

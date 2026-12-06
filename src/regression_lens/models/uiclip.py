@@ -79,9 +79,10 @@ class SiameseDetector(nn.Module):
         train_last_n: int = 0,
         hidden: int = 256,
         self_calibrate: bool = True,
+        revision: str | None = None,
     ) -> None:
         super().__init__()
-        self.encoder = AutoModel.from_pretrained(checkpoint).vision_model
+        self.encoder = AutoModel.from_pretrained(checkpoint, revision=revision).vision_model
         # CLIP prepends a CLS token to the patch tokens; SigLIP does not.
         self.has_cls = self.encoder.config.model_type.startswith("clip")
         # Transformers 4.x CLIP layers require a separate causal mask; newer
