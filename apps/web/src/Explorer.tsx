@@ -152,8 +152,9 @@ export function Explorer({
                 ))}
               </div>
               <p className="small-note">
-                One sample for each edit type and difficulty, plus five
-                identical controls.
+                Saved examples across edit types and difficulties, including
+                identical controls. These examples are separate from the full
+                benchmark scores above.
               </p>
               <button
                 className="reset-filters"

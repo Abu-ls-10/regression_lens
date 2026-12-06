@@ -123,6 +123,15 @@ Not committed (local `outputs/diffspot/fc-siam/`), with SHA-256:
 
 Checkpoints and the dataset are not committed either.
 
+The original verification, judged and judge-metadata files were transferred on
+2026-12-06 and checked against the artifact hashes in `test2_metrics.json`.
+Both JSONL files contain 4,400 unique, matching IDs. They reproduce 1,992
+accepted changes, 1,227 correct descriptions and 500 correct controls. Local
+demo copies are stored under `outputs/demo/records/fc_siam_diff/`; the hosted
+14-case catalog now includes their explanations and verdicts. Cases without
+a proposed box retain the original skipped-Kimi status. This evidence import
+does not rerun the models or change the reported benchmark metrics.
+
 ## Reproducing
 
 ```bash

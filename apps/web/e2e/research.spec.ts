@@ -106,6 +106,62 @@ test("recorded explorer has aligned native geometry and no live API calls", asyn
   expect(live).toEqual([]);
 });
 
+test("FC-Siam replay shows saved explanations, verdicts and skipped controls", async ({
+  page,
+}) => {
+  const image =
+    "data:image/svg+xml," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="white"/></svg>',
+    );
+  const example = (control: boolean) => ({
+    id: control ? "control" : "changed",
+    operator: control ? "no_diff" : "border",
+    tier: control ? "no_diff" : "easy",
+    expected: image,
+    actual: image,
+    models: {
+      fc_siam_diff: {
+        prediction: {
+          model_id: "fc_siam_diff",
+          score: control ? 0 : 0.9,
+          threshold: 0.0816,
+          detected: !control,
+          box: control ? null : [10, 10, 20, 20],
+          point: control ? null : [15, 15],
+        },
+        verification: {
+          decision: control ? "reject" : "accept",
+          description: control
+            ? "No differences identified."
+            : "The button border is thicker in the actual page.",
+          called: !control,
+        },
+        judge: {
+          is_true_positive: !control,
+          is_true_negative: control,
+        },
+      },
+    },
+  });
+  await page.route("**/demo/catalog.json", (route) =>
+    route.fulfill({ json: { cases: [example(false), example(true)] } }),
+  );
+  await page.goto("/explorer");
+  const card = page.locator(".model-result").filter({
+    has: page.getByRole("heading", { name: "FC-Siam-diff", exact: true }),
+  });
+  await expect(card.locator(".pill")).toContainText("accept");
+  await expect(card).toContainText("The button border is thicker");
+  await expect(card).not.toContainText("explanation unavailable");
+  await expect(card).not.toContainText("Official description verdict");
+  await page.getByRole("button", { name: "Reveal ground truth" }).click();
+  await expect(card).toContainText("Official description verdict: correct");
+  await page.getByLabel("Difficulty filter").selectOption("no_diff");
+  await expect(card.locator(".pill")).toHaveText("Kimi skipped");
+  await expect(card).toContainText("No differences identified.");
+});
+
 test("overview introduces the project and links to the live workflow", async ({
   page,
 }) => {

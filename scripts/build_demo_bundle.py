@@ -144,9 +144,13 @@ def main():
                 )
                 coverage[model] += 1
             if sid in source.get("verification", {}):
+                verification = source["verification"][sid]
                 record["verification"] = {
-                    k: source["verification"][sid].get(k)
-                    for k in ("decision", "description", "called")
+                    "decision": verification.get("decision"),
+                    "description": verification.get("description"),
+                    "called": verification.get(
+                        "called", verification.get("box") is not None
+                    ),
                 }
             if sid in source.get("judged", {}):
                 record["judge"] = source["judged"][sid]

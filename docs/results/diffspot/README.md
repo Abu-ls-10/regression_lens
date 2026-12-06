@@ -90,9 +90,12 @@ committed FC-Siam predictions. This reconciles the DINO/FC-Siam preparation
 difference without editing datasets or frozen files.
 
 DINO's full Test 1/2 scores are independently reproduced from its transferred
-raw artifacts. FC-Siam's Test 2 aggregate and official reports agree, but its raw
-verification and judge outputs are not committed; full local Test 2 rescoring
-is therefore not claimed. SigLIP/SAM2 values here are their committed reports,
+raw artifacts. FC-Siam's original 4,400-pair verification and judge outputs were
+transferred locally on 2026-12-06. Their SHA-256 hashes match the frozen Test 2
+record, and their accepted-change, correct-description and correct-control
+counts reproduce the committed aggregates. The raw files remain outside Git;
+this import checks artifact identity and counts, rather than claiming a full
+local Test 2 rescore. SigLIP/SAM2 values here are their committed reports,
 not independently reproduced raw-prediction evaluations.
 
 ## Constraints and retrospective

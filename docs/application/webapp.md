@@ -9,9 +9,16 @@
 - Benchmark shows full DiffSpot metrics and 14 recorded examples, one per mutation type plus an identical control.
 - Research explains the experiments, limitations and contributions.
 
-The recorded examples contain saved outputs. Live predictions use the installed
-frozen checkpoints. Per-case FC-Siam Kimi records remain unavailable in replay,
-while its aggregate results and live Kimi integration are available.
+The recorded examples contain saved outputs for all four models, including
+Kimi decisions, descriptions and judge verdicts. Live predictions use the
+installed frozen checkpoints. Cases without a proposed region display
+"Kimi skipped" rather than implying that a paid request was made.
+
+FC-Siam's original 4,400-pair verification and judge files were transferred on
+2026-12-06 and checked against the saved run hashes. Their 1,992 accepted
+changes, 1,227 correct descriptions and 500 correct controls match the committed
+aggregate results. The hosted catalog retains the same 14 cases and detector
+predictions; importing these records required no inference or paid API calls.
 
 ## Components
 

@@ -26,7 +26,7 @@ DINO's reported runs preserve the original v1 crop manifest. The model tracks
 have different preprocessing, training budgets and proposal rules.
 
 Remaining evidence limitations include missing SAM2 supplementary Test 2
-geometry, incomplete FC-Siam per-case Kimi replay records, historical prediction
+geometry, historical prediction
 parity differences for SigLIP/SAM2, and unresolved metadata fingerprint
 differences for some transferred dataset packages. These are documented with
 the [results](results/diffspot/README.md) and [retrospective](research/limitations-and-retrospective.md).
@@ -38,6 +38,11 @@ The public application is available at
 It connects to the Protected Hugging Face inference Space and provides all four
 selected detectors, optional invited Kimi explanations, 14 recorded examples
 and full-benchmark charts. Provider keys stay on the backend.
+
+All 14 hosted examples now include FC-Siam's original Kimi decisions,
+descriptions and judge verdicts alongside the other models. The transferred
+4,400-pair files match the saved artifact hashes and aggregate counts;
+detector predictions and benchmark metrics remain unchanged.
 
 Hosted Kimi has 50 lifetime attempts, four per session and four globally per
 minute, backed by a private bucket ledger and a cumulative US$10 provider cap.
