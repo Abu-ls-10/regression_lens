@@ -10,12 +10,17 @@ import argparse
 from datetime import datetime, timezone
 import json
 import math
+import os
 from pathlib import Path
 import platform
 import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+os.environ.setdefault(
+    "HF_HUB_CACHE",
+    str(Path(__file__).resolve().parents[1] / "outputs/demo/backbone_cache"),
+)
 from prepare_demo_models import reference, sha, write_json
 
 
@@ -145,6 +150,17 @@ def check(manifest, model, fixtures, device="cpu", atol=1e-5, backend=None):
 
             check_frozen(read_json(manifest))
             service = Service(manifest, device=device)
+            if device == "cuda":
+                import torch
+
+                if not torch.cuda.is_available():
+                    raise RuntimeError("CUDA is unavailable; no CPU fallback was used")
+                torch.cuda.reset_peak_memory_stats()
+                report.update(
+                    gpu=torch.cuda.get_device_name(0),
+                    torch_version=torch.__version__,
+                    cuda_version=torch.version.cuda,
+                )
             started = time.perf_counter()
             service.load(model)
             report["model_load_seconds"] = time.perf_counter() - started
@@ -173,6 +189,9 @@ def check(manifest, model, fixtures, device="cpu", atol=1e-5, backend=None):
                 break
             report["runs"].append(entry)
         report["not_run"] = len(rows) - report["attempted"]
+        if not backend and device == "cuda":
+            report["peak_gpu_allocated_bytes"] = torch.cuda.max_memory_allocated()
+            report["peak_gpu_reserved_bytes"] = torch.cuda.max_memory_reserved()
         if report["passed"] == len(rows):
             report["status"] = "passed"
     except Exception as error:

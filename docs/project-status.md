@@ -4,26 +4,41 @@ Reader guide: [Understanding experiments A, B and C](dino-experiments-explained.
 
 Research reference: [Study overview, contribution statements and abstract](research-framing.md).
 
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-05
 
-**Demo development (2026-12-04):** The interactive research showcase is implemented
-on `abu-regression-lens-webapp`; see [setup and release gates](webapp.md) and
-ADR 0008. Four live adapters are present, but trained checkpoints, numerical
-parity/ZeroGPU validation and FC-Siam hosting permission remain outstanding.
-Recorded replay preserves missing peer artifacts as unavailable. Frozen research
-results and the external benchmark protocol remain unchanged.
+**Active phase:** Prepare the research showcase for a hosting pilot. The private
+RTX 4080 service passed shared-process checking (16/16 comparisons) and browser
+checking (eight real predictions over two image pairs). All four selected weights
+are installed locally. Frozen benchmark metrics and thresholds are unchanged.
 
-**Active demo milestone:** collect the selected checkpoint bundles and reproduce
-saved predictions through the four web adapters. A standard-library exporter,
-private ZIP installer and portable parity-fixture builder are available; see
-[team handoff and exact commands](demo-model-handoff.md). The selected DINO checkpoint has now been transferred and installed locally;
-A genuine DINO browser inference passed. CPU checking matched all four decisions,
-boxes and points; three scores passed the 1e-5 tolerance and one differed by
-2.15e-5. GPU comparison remains required; tolerance is unchanged. Peer checkpoints
-remain missing. These are artifact/access blockers;
-no retraining or paid inference is needed for collection.
+DINO and FC-Siam pass their four historical GPU fixtures. SigLIP and SAM2 exactly
+match their original exporters in the candidate runtime on four fixtures, but
+historical-output parity remains unresolved. Public responses continue to report
+parity_verified=false. See [GPU validation evidence](demo-gpu-verification.md).
 
-**Phase:** All four DiffSpot tracks reported; shared results organized and DINO/FC-Siam provenance reconciled
+**Deployment preparation:** A source-only backend preview and static frontend
+package are prepared under ignored outputs/demo/deployment. Packaging excludes
+checkpoints, local environments and generated Python metadata. The static ZIP
+also excludes private replay images and per-case records. Production without a
+configured backend retains research pages/charts and explicitly reports live
+inference as unconfigured. See [hosting setup and commands](webapp.md).
+Validation: 27 Python tests, five frontend tests, the production build and a
+browser walkthrough of the extracted static package pass. Direct routes,
+missing-replay feedback and absence of unintended localhost inference requests
+were checked. Actual hosted cross-origin/ZeroGPU validation remains pending.
+
+**External steps:** Confirm ZeroGPU account eligibility, document FC-Siam public
+hosting permission and team checkpoint-sharing consent, and run the actual Space
+pilot. No public service or paid infrastructure has been created. Hosted URL
+capture remains disabled pending browser isolation checks. FC-Siam language/judge
+records remain the replay gap; their absence is represented explicitly.
+
+**Optional Kimi check:** The enabled lab server was reached through the GUI.
+Invalid-code rejection preserves detector evidence. The valid-code attempt was
+blocked at the provider's key-budget metadata check before a paid inference POST.
+Explanation/cache/call-cap browser acceptance is pending an eligible key; no paid
+completion was requested. The private test retains a two-attempt persistent limit
+and requires a cumulative key budget of at most US$0.10 without automatic reset.
 
 **Earlier D2C follow-up (completed):** export heatmap-derived boxes and shared-scorer IoU from
 the original saved A/B/C maps, without retraining or changing v1 predictions.
@@ -276,3 +291,27 @@ lab installation status, research-document headings and research-link tracking
 parameters. Historical decisions and experiment records remain in place.
 Notebook executable cells, outputs and metadata are unchanged. Model prompts,
 third-party attribution, splits, metrics and frozen records are unaffected.
+
+**FC-Siam GPU follow-up:** the user-supplied RTX 4080 rerun after restoring the
+original cuDNN benchmark setting passes all four fixtures at the unchanged 1e-5
+score tolerance with exact geometry/type matching. The pasted report was parsed
+and checked against the local saved references. DINO and FC-Siam have reported
+4/4 GPU matches; SigLIP and SAM2 remain unresolved. This is four-case evidence,
+not full-benchmark revalidation or ZeroGPU certification.
+
+**Shared GPU deployment check:** the user-supplied report passes all 16 comparisons
+against isolated candidate-runtime outputs with zero score error. All four models
+co-reside on the RTX 4080; peak allocation is 7.817 GiB. The full pasted report
+was parsed, checked for 16 successful entries and retained locally. This does not
+resolve historical SigLIP/SAM2 differences. The next check is the actual Gradio
+API/browser flow through a private SSH tunnel; commands are in the GPU guide.
+
+**Browser GPU acceptance:** completed through the real Gradio API/SSH tunnel.
+Two pairs and all four models produced eight live CUDA results matching shared
+candidate-runtime references. Progressive results, invalid-width recovery,
+second-pair reuse, overlays and JSON/native-size PNG exports passed. The frontend
+build/unit checks and offline research/replay/mobile browser checks passed.
+Kimi remained disabled. Evidence is in outputs/demo/browser-gpu-acceptance.
+Next milestones are FC-Siam replay records, opt-in Kimi GUI verification and
+then a separately validated ZeroGPU pilot/public release. Historical SigLIP/SAM2
+parity and FC-Siam public-hosting permission remain unresolved.

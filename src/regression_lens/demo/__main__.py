@@ -4,6 +4,11 @@ from pathlib import Path
 
 
 def main():
+    # Keep public backbones in the ignored demo cache across local restarts.
+    os.environ.setdefault(
+        "HF_HUB_CACHE",
+        str(Path(__file__).resolve().parents[3] / "outputs/demo/backbone_cache"),
+    )
     p = argparse.ArgumentParser()
     p.add_argument(
         "--runtime",

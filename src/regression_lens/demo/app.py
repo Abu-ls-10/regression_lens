@@ -40,8 +40,22 @@ def build(service):
 
     def verify(pair_id, prediction_id, code, request: gr.Request):
         from .verification import verify_one
+        import urllib.error
 
-        return verify_one(service, pair_id, prediction_id, code, request.session_hash)
+        try:
+            return verify_one(
+                service, pair_id, prediction_id, code, request.session_hash
+            )
+        except ValueError as error:
+            raise gr.Error(str(error)) from None
+        except urllib.error.HTTPError as error:
+            raise gr.Error(
+                f"Verification provider returned HTTP {error.code}; detector results are preserved."
+            ) from None
+        except (urllib.error.URLError, TimeoutError):
+            raise gr.Error(
+                "Verification provider is unavailable; detector results are preserved."
+            ) from None
 
     with gr.Blocks(
         title="Regression Lens · inference", delete_cache=(600, 3600)

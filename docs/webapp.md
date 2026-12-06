@@ -6,19 +6,23 @@ and SAM2 B. It never substitutes prerecorded output for live model inference.
 
 ## Current readiness
 
-Next action: [collect and install the selected model bundles](demo-model-handoff.md).
+The private RTX 4080 service passed shared-process checking (16/16 comparisons)
+and live browser checking (eight predictions across two pairs). DINO and FC-Siam
+match their four historical fixtures. SigLIP and SAM2 match their original
+exporters exactly in the candidate runtime, but still differ from historical
+recorded outputs. This distinction remains visible; `parity_verified` is false.
+See [GPU evidence and lab commands](demo-gpu-verification.md).
 
-The committed checkpoint manifest intentionally has null paths. The selected
-DINO checkpoint is now installed locally under ignored outputs/demo/models; the
-other three checkpoints remain pending. A fresh checkout still reports missing
-weights until bundles are installed.
-GPU/ZeroGPU parity, latency and memory checks are pending real checkpoint bundles.
+All four selected checkpoints are installed locally under ignored outputs/demo/models.
+The committed manifest intentionally has null paths; fresh checkouts require
+artifact installation. ZeroGPU startup, allocation and hosted-browser behavior
+remain untested. The Kimi browser test reached the enabled service and correctly
+refused a key that failed its US$0.10 budget guard; no paid completion was requested.
 FC-Siam public hosting permission and ZeroGPU account eligibility remain unresolved.
 Hosted capture is disabled. These are release gates, not completed validations.
 
-The local replay builder can currently import complete DINO records and FC-Siam
-base predictions. SigLIP/SAM2 per-case outputs and FC-Siam language/judge records
-must be supplied. The UI distinguishes those absences from negative predictions.
+The local replay builder imports complete DINO, SigLIP and SAM2 records plus
+FC-Siam base predictions. FC-Siam language/judge records remain pending. The UI distinguishes those absences from negative predictions.
 
 ## Local frontend
 
@@ -29,6 +33,10 @@ npm run dev
 ```
 
 The public backend configuration is `VITE_GRADIO_URL` (default localhost:7860).
+The localhost default applies only to development. Production builds without
+an explicit endpoint provide research pages and charts, and explain that live
+inference is unconfigured when a connection is attempted. They never connect
+to a visitor's localhost automatically. See apps/web/.env.example.
 Never place a personal token or OpenRouter key in a VITE variable. The frontend
 is usable for research/recorded exploration when the backend is unavailable. Public aggregate charts are bundled separately
 from private screenshot artifacts; CI checks their agreement with the canonical
@@ -133,6 +141,56 @@ are for loading weights, not forwarding visitor GPU requests.
 a permission record with public_hosting_grant and source fields. It never uploads
 or provisions a service. Set FC_SIAM_PUBLIC_PERMISSION=confirmed only after the
 documented grant is established. Preserve all upstream attribution/conditions.
+
+Source preparation can proceed before those external steps with `--private-preview`.
+This creates an explicitly unapproved, source-only inspection directory; it does
+not bypass the public-package permission check or the runtime FC-Siam gate.
+The package excludes generated Python metadata, checkpoints, datasets and local
+environments. Only the frozen demo manifest and shared Kimi prompt are copied
+from configs. No Space, artifact repository or frontend deployment is created.
+
+Prepare a fresh source preview from the repository root:
+
+```powershell
+apps\inference\.venv\Scripts\python.exe scripts/package_demo_space.py --private-preview --out outputs/demo/deployment/space-preview
+```
+
+Build the frontend from apps/web using `npm run build`. To bind a future build
+to an approved Space, set VITE_GRADIO_URL to its public HTTPS *.hf.space URL
+before building; never use the local SSH tunnel URL for a public deployment.
+Without that setting the build remains a research-only preview. Then package
+it from the repository root:
+
+```powershell
+apps\inference\.venv\Scripts\python.exe scripts/package_demo_frontend.py --out outputs/demo/deployment/research-frontend.zip
+```
+
+The frontend ZIP contains the built index, JavaScript/CSS assets, SPA routing
+configuration and a file-hash receipt. It deliberately excludes public/demo,
+including private replay screenshots and per-case records, even when those
+files exist in the local Vite build. Benchmark aggregate charts remain bundled.
+Recorded case exploration displays its missing-bundle state until an approved
+replay artifact is installed separately. A checksum sidecar accompanies the ZIP.
+
+For the hosting pilot, first confirm ZeroGPU availability in the account, then
+resolve the model-sharing/FC-Siam permission record. Prepare the public source
+package with the real record, install private model artifacts via an immutable
+Hub revision and read-only secret, and leave paid verification disabled. Test
+model readiness, two successive image pairs, quota/queue behavior and exported
+coordinates on the actual Space. Finally build the frontend against that HTTPS
+endpoint and validate cross-origin upload from its deployed origin. Public
+publication and the actual host pilot are still pending.
+
+Deployment-preparation validation (2026-12-05): 27 Python tests and five frontend
+unit tests pass; the TypeScript/Vite production build succeeds. The prepared
+research-frontend.zip was extracted and served locally for an actual production
+browser check. Direct navigation to Overview, Research and Benchmark Explorer
+passed, the excluded replay bundle produced its explicit missing-data state,
+and attempting an unconfigured live connection made no request to local model
+ports 7860/7861. The Playground message and screenshot were retained under
+outputs/demo/deployment with static-acceptance.json. This is local static-package
+validation, not a claim about Vercel or ZeroGPU. Both prepared ZIPs have SHA256
+sidecars; backend-source-preview.zip is source-only and not approved for publication.
 
 Use the public Gradio API through its official client; no browser credentials
 or private tokens are needed for detector calls. Validate cross-origin uploads
@@ -250,3 +308,116 @@ some concurrent test execution. These are local observations, not a dedicated
 latency benchmark. The real browser test took approximately 4.2 minutes. GPU
 latency and ZeroGPU compatibility remain unmeasured. The live response retains
 parity_verified=false; a successful browser test does not establish full parity.
+
+## SigLIP installation and recorded replay (2026-12-05)
+
+The supplied clip-20261205T173420Z-1-001.zip contains siglip.zip and
+siglip-records.zip. Both supplied archive checksums and all internal record hashes
+match. The selected checkpoint matches the frozen 6e4cbff8... fingerprint; the
+run configuration was copied unchanged. The pinned public backbone is cached
+under outputs/demo/backbone_cache. The app entry point and parity CLI default to
+that ignored cache, while respecting an explicit HF_HUB_CACHE override.
+
+All four record files contain 4,400 entries. The judge records credit 1,197
+changed pairs and 500 controls, matching the committed aggregate report.
+The 44-case replay now has complete SigLIP predictions, verification descriptions
+and judge outcomes; its browser interaction check passed. No paid VLM call ran.
+
+Four local CPU compatibility cases completed using the installed checkpoint.
+All threshold decisions, operator predictions and points match. Two cases match
+fully. One changed score differs by 0.00214225, with its box width changing from
+933.333 to 1040 pixels. A second box changes from y=306.667, height=80 to
+y=293.333, height=93.333. The report remains failed at
+outputs/demo/parity-reports/siglip-cpu.json; no tolerance or recipe was altered.
+
+The original GPU runner uses bfloat16 autocast; CPU execution uses float32.
+The supplied config records training with PyTorch 2.11.0, whereas the candidate
+app runtime is 2.8.0. These are compatibility considerations, not established
+causes of the differences. A matched GPU check is required before claiming
+reproduction. CPU forwards took approximately 59-96 seconds per 1280x800 pair;
+these are local observations, not a dedicated latency benchmark. The backend
+now discovers both installed model bundles; FC-Siam and SAM2 weights are pending.
+
+## Selected SAM2 B import (2026-12-05)
+
+Only sam2_B_team.pt was retained from the supplied checkpoints archive: its
+SHA256 is the frozen 69796701... fingerprint. basic_sam2_B.pt has a different
+fingerprint. ConvNeXt checkpoints, preliminary runs, pilot outputs, duplicate
+records, review HTML and the bundled full dataset ZIP were not extracted.
+
+Selected base predictions, full verification, official text predictions, judge
+outputs and compact provenance/metrics were imported under outputs/demo/records/sam2.
+The six artifact hashes recorded by the supplied Test 2 metrics match the imported
+files. Each primary JSONL has 4,400 records; judge counts are 959 credited changes
+and 500 correct controls, matching the committed report. Original archives were
+preserved. No training, API judging or paid VLM call was performed.
+
+All 44 replay cases now have base predictions from all four model families.
+DINO, SigLIP and SAM2 also have verification and judge records. The replay browser
+check and 20 artifact/API contract tests passed after import. Only FC-Siam's
+checkpoint and language-stage records are still missing.
+
+The selected SAM2 adapter loaded and processed the same four CPU fixtures used
+for the other tracks. All decisions, boxes and points match. All four scores
+exceed the 1e-5 tolerance; the maximum absolute error is 0.000326097. CPU forwards
+took 10.7-12.4 seconds per pair. The report remains failed at
+outputs/demo/parity-reports/sam2-cpu.json. Original GPU autocast and CPU float32
+execution differ, but numerical reproduction requires a matched GPU check;
+no tolerance or frozen recipe was changed. The local backend was restarted with
+all three supplied checkpoints installed.
+
+## FC-Siam installation (2026-12-05)
+
+The supplied fc_siam_diff.zip contains the exact frozen 1ab65e60... checkpoint,
+original configuration and original ordered 13-operator list. Bundle hashes
+verified and installation preserved the existing three model entries. All four
+selected weights are now installed locally. The ZIP contains no language-stage
+records; FC-Siam Kimi verification and judge JSONL are still needed for replay.
+
+All four CPU fixtures completed, with matching detection decisions and boxes.
+Scores differ by up to 0.000310719 on changed pairs. One point differs, and the
+zero-score no-change pair returns a different operator label. Its gated operator
+votes are all zero; CPU/GPU top-k tie behavior is a plausible explanation for that
+control label, not a measured classification error on a changed pair. Matched
+GPU checking remains necessary. No scoring rule, tolerance or benchmark output
+was changed. The report remains failed at
+outputs/demo/parity-reports/fc_siam_diff-cpu.json. CPU forwards took 2.7-3.4 seconds
+per pair in this check. The backend was restarted with all four supplied bundles.
+Public FC-Siam hosting permission remains unresolved; local installation is not
+a public redistribution grant.
+
+## Follow-up GPU differences and FC runtime correction
+
+User-supplied RTX 4080 results report DINO 4/4, FC-Siam 2/4, SigLIP 2/4 and
+SAM2 1/4 strict matches. All detection decisions, types and points match on
+these four GPU fixtures. FC-Siam score errors are 1.71661e-5 and 1.15633e-5.
+SigLIP's first failing score differs by 0.00388664, with box width increasing
+106.667 pixels; the second box extends one 13.333-pixel patch row upward.
+Two supplied SAM2 score errors are 0.000148237 and 0.000102758.
+
+Inspection found the original FC notebook setup explicitly enables cuDNN
+benchmarking, omitted by the adapter. The adapter now restores that setting
+around its forward call and restores the previous process flag afterward.
+This is a source-backed recipe correction, not a tolerance change. Its effect
+on GPU parity remains untested. A small private patch at
+outputs/demo/fc-runtime-fix.zip validates the old adapter fingerprint, saves
+backups and updates only the adapter entry in the transfer receipt. Its apply
+and repeat-apply behavior were tested locally. SigLIP/SAM2 numerical differences
+still require matched original-runtime investigation. No benchmark result changed.
+
+### FC-Siam runtime correction: GPU result
+
+The user supplied the full RTX 4080 rerun after enabling the original notebook's
+cuDNN benchmark setting. All four cases pass the unchanged 1e-5 score tolerance;
+boxes, points and types match exactly. The pasted JSON was imported under
+outputs/demo/parity-reports/fc-siam-runtime-fix-gpu-received.json and checked
+against the local fixture hashes and saved outputs. This resolves the observed
+FC-Siam mismatch on this sample, without relaxing the checker.
+
+Reported model loading was 0.668 seconds; the first forward was 0.491 seconds,
+and subsequent forwards were 0.039-0.066 seconds. Peak PyTorch allocation was
+7.02 GiB (reserved 7.14 GiB) over loading and inference; autotuning workspace
+was not measured separately.
+These are one-process sample observations. Combined model residency, independent
+repetition and ZeroGPU remain unverified. SigLIP and SAM2 checks remain failed;
+the old aggregate summary is historical and is not overwritten as an all-pass run.

@@ -97,7 +97,14 @@ class FC:
             arrays.append(np.asarray(canvas))
         diff = torch.from_numpy(np.any(arrays[0] != arrays[1], axis=2)).to(self.device)
         tensors = [self.ns["to_tensor"](im).to(self.device) for im in arrays]
-        p = self.ns["predict"](*tensors, diff)[1]
+        # The original FC-Siam notebook enables cuDNN benchmarking in setup.
+        # Preserve that recipe without leaking its global flag to other models.
+        previous_benchmark = torch.backends.cudnn.benchmark
+        try:
+            torch.backends.cudnn.benchmark = True
+            p = self.ns["predict"](*tensors, diff)[1]
+        finally:
+            torch.backends.cudnn.benchmark = previous_benchmark
         result = self.ns["page_record"](p, diff)
         return {k: result[k] for k in ("score", "box", "point", "op_pred", "op_second")}
 

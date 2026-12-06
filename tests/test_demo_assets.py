@@ -13,6 +13,53 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import prepare_demo_models as bundles
 import build_demo_fixtures as fixtures
 import check_demo_parity as parity
+from diagnose_demo_exporters import compare
+from package_demo_gpu import source_files
+
+
+def test_diagnostic_reports_geometry_independently_from_small_score_drift():
+    a = dict(score=.8,box=[0,0,100,50],point=[5,5],op_pred=None)
+    b = dict(a,score=.800001,box=[0,0,113,50])
+    result = compare(a,b)
+    assert result['score_matches'] and not result['box_matches']
+    assert result['point_matches'] and result['type_matches']
+
+
+def test_sam_diagnostic_reference_matches_original_notebook_definitions():
+    import ast
+    notebook = json.loads(Path('notebooks/convnext_sam2/CSC490_ConvNeXt_SAM2_team.ipynb').read_text(encoding='utf-8'))
+    wanted = {'load_pair','SiameseNet','tile_starts','predict_pair'}
+    original = {}
+    for index in [3,4,6]:
+        for node in ast.parse(''.join(notebook['cells'][index]['source'])).body:
+            if isinstance(node,(ast.ClassDef,ast.FunctionDef)) and node.name in wanted:
+                original[node.name] = ast.dump(node,include_attributes=False)
+    reference = {node.name:ast.dump(node,include_attributes=False)
+        for node in ast.parse(Path('scripts/demo_reference_sam.py').read_text()).body
+        if isinstance(node,(ast.ClassDef,ast.FunctionDef)) and node.name in wanted}
+    assert reference == original and set(reference) == wanted
+
+
+def test_gpu_package_excludes_metadata_rewritten_by_editable_install(tmp_path):
+    src = tmp_path / "src"
+    names = [
+        "regression_lens/model.py",
+        "regression_lens/data.json",
+        "regression_lens.egg-info/SOURCES.txt",
+        "regression_lens.egg-info/top_level.txt",
+        "regression_lens.dist-info/metadata.json",
+        "regression_lens/__pycache__/generated.py",
+    ]
+    for name in names:
+        path = src / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("fixture")
+    before = {p.relative_to(src).as_posix() for p in source_files(src)}
+    (src / "regression_lens.egg-info/SOURCES.txt").write_text(
+        "rewritten by editable install"
+    )
+    assert before == {p.relative_to(src).as_posix() for p in source_files(src)}
+    assert before == {"regression_lens/model.py", "regression_lens/data.json"}
 
 
 @pytest.fixture

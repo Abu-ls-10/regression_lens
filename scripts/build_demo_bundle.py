@@ -59,6 +59,20 @@ def main():
                     ROOT / "docs/results/diffspot/fc_siam_diff/test1_predictions.jsonl"
                 )
             },
+            "siglip": {
+                "base": str(ROOT / "outputs/demo/records/siglip/base.jsonl"),
+                "verification": str(
+                    ROOT / "outputs/demo/records/siglip/kimi-full/verification.jsonl"
+                ),
+                "judged": str(ROOT / "outputs/demo/records/siglip/judged.jsonl"),
+            },
+            "sam2": {
+                "base": str(ROOT / "outputs/demo/records/sam2/base.jsonl"),
+                "verification": str(
+                    ROOT / "outputs/demo/records/sam2/kimi-full/verification.jsonl"
+                ),
+                "judged": str(ROOT / "outputs/demo/records/sam2/judged.jsonl"),
+            },
         }
     )
     loaded = {

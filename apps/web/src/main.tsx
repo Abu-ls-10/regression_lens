@@ -393,6 +393,31 @@ function Playground() {
     setVerification({});
     setStatus({});
     try {
+      const sizes: number[][] = [];
+      for (const file of files) {
+        if (!file || !["image/png", "image/jpeg"].includes(file.type))
+          throw Error("Upload PNG or JPEG images.");
+        let image: ImageBitmap;
+        try {
+          image = await createImageBitmap(file);
+        } catch {
+          throw Error(
+            "The image could not be read. Choose a valid PNG or JPEG.",
+          );
+        }
+        sizes.push([image.width, image.height]);
+        image.close();
+      }
+      if (sizes.some(([w, h]) => w * h > 2_000_000))
+        throw Error("Each image must be at most two megapixels.");
+      if (sizes[0][0] !== sizes[1][0])
+        throw Error(
+          "Use matching image widths. Recapture the same viewport; images are never stretched.",
+        );
+      if (sizes.some(([w, h]) => w < 512 || h < 512))
+        throw Error(
+          "The four-model playground requires images at least 512 × 512 pixels.",
+        );
       const c = await call<Cap>("/capabilities", []);
       setCap(c);
       setConnection(`${c.runtime} · ${c.device}`);

@@ -112,6 +112,9 @@ def test_verification_is_cached_and_requires_a_persistent_provider_cap(
 
     monkeypatch.setenv("DEMO_ACCESS_CODE", "test-code")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-only-not-a-real-key")
+    ledger = tmp_path / "attempts.json"
+    monkeypatch.setenv("DEMO_MAX_VERIFICATION_CALLS", "2")
+    monkeypatch.setenv("DEMO_VERIFICATION_LEDGER", str(ledger))
     monkeypatch.setattr(v, "CACHE", {})
     monkeypatch.setattr(v, "REQUESTS", {})
     prompt = tmp_path / "prompt.txt"
@@ -157,3 +160,23 @@ def test_verification_is_cached_and_requires_a_persistent_provider_cap(
     second = v.verify_one(*args)
     assert first["called"] and not first["cached"] and second["cached"]
     assert sum(url.endswith("/chat/completions") for url in calls) == 1
+    assert json.loads(ledger.read_text())["attempts"] == 1
+
+
+def test_paid_attempt_cap_persists(tmp_path, monkeypatch):
+    from regression_lens.demo import verification as v
+
+    monkeypatch.setenv("DEMO_MAX_VERIFICATION_CALLS", "2")
+    ledger = tmp_path / "calls.json"
+    monkeypatch.setenv("DEMO_VERIFICATION_LEDGER", str(ledger))
+    v.reserve_attempt()
+    v.reserve_attempt()
+    # Disk state, not the process-local request/cache dictionaries, enforces cap.
+    monkeypatch.setattr(v, "REQUESTS", {})
+    monkeypatch.setattr(v, "CACHE", {})
+    with pytest.raises(ValueError, match="limit has been reached"):
+        v.reserve_attempt()
+    assert json.loads(ledger.read_text())["attempts"] == 2
+    ledger.write_text("invalid")
+    with pytest.raises(ValueError, match="ledger is invalid"):
+        v.reserve_attempt()

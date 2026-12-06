@@ -9,11 +9,39 @@ import sys
 import threading
 import time
 import urllib.request
+from pathlib import Path
 from .service import ROOT
 
 LOCK = threading.Lock()
 CACHE = {}
 REQUESTS = {}
+
+
+def reserve_attempt():
+    """Optional persistent test cap; reserve before POST, including failed calls."""
+    configured = os.getenv("DEMO_MAX_VERIFICATION_CALLS")
+    if configured is None:
+        return
+    maximum = int(configured)
+    ledger_name = os.getenv("DEMO_VERIFICATION_LEDGER")
+    if maximum < 1 or not ledger_name:
+        raise ValueError(
+            "A positive verification limit and persistent ledger are required"
+        )
+    path = Path(ledger_name)
+    try:
+        value = json.loads(path.read_text()) if path.exists() else {"attempts": 0}
+        count = value["attempts"]
+        if not isinstance(count, int) or count < 0:
+            raise ValueError()
+    except (ValueError, KeyError):
+        raise ValueError("Verification ledger is invalid; inspect it before continuing")
+    if count >= maximum:
+        raise ValueError("The verification test call limit has been reached")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".pending")
+    temporary.write_text(json.dumps({"attempts": count + 1}) + "\n", encoding="utf-8")
+    temporary.replace(path)
 
 
 def _recipe():
@@ -82,6 +110,7 @@ def verify_one(service, pair_id, prediction_id, code, owner):
             )
         calls.append(time.time())
         REQUESTS[owner] = calls
+        reserve_attempt()
         req = urllib.request.Request(
             "https://openrouter.ai/api/v1/chat/completions",
             json.dumps(body).encode(),
