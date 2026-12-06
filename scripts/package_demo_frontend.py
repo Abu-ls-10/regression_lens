@@ -60,7 +60,13 @@ def package(dist, out, *, replay=None, approved_ids=None):
         selected_replay(Path(replay), approved_ids) if replay is not None else {}
     )
     files = {"index.html": dist / "index.html"}
-    for path in sorted((dist / "assets").rglob("*")):
+    for name in ("favicon.ico", "site.webmanifest"):
+        if (dist / name).is_file():
+            files[name] = dist / name
+    for path in sorted(
+        list((dist / "assets").rglob("*"))
+        + list((dist / "branding").rglob("*"))
+    ):
         if path.is_file():
             if path.is_symlink() or not path.resolve().is_relative_to(dist.resolve()):
                 raise ValueError("Build asset escapes the distribution directory")

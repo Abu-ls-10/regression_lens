@@ -4,7 +4,13 @@ Reader guide: [Understanding experiments A, B and C](dino-experiments-explained.
 
 Research reference: [Study overview, contribution statements and abstract](research-framing.md).
 
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-06
+
+The web application now includes branded browser/app icons and social metadata.
+The deployed Benchmark explorer loads 14 hosted recorded cases, covering each
+DiffSpot mutation type once plus an identical control. Images and saved outputs
+are distributed separately from Git, with dataset attribution. Full-benchmark
+metrics retain their original evaluation scope.
 
 The project owner authorized treating FC-Siam-diff as approved for this release.
 The four-model launch package includes its frozen checkpoint and upstream

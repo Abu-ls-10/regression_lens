@@ -7,6 +7,7 @@ import { Home } from "./Home";
 import { Playground } from "./Playground";
 import { Explorer } from "./Explorer";
 import { Research } from "./Research";
+import { loadCatalog } from "./catalog";
 import "./style.css";
 import "./showcase.css";
 
@@ -28,11 +29,14 @@ function App() {
     [dataError, setDataError] = useState("");
   const reduce = useReducedMotion();
   useEffect(() => {
-    fetch("/demo/catalog.json")
-      .then((r) => {
-        if (!r.ok) throw Error("Recorded case bundle is not installed");
-        return r.json();
-      })
+    const label = routes.find(([route]) => route === page)?.[1] || "Overview";
+    document.title =
+      page === "home"
+        ? "Regression Lens — see what changed."
+        : `${label} | Regression Lens`;
+  }, [page]);
+  useEffect(() => {
+    loadCatalog()
       .then(setCatalog)
       .catch((e) => setDataError(String(e.message)));
     const onpop = () => setPage(currentPage());

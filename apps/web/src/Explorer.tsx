@@ -71,7 +71,7 @@ export function Explorer({
       {!catalog ? (
         <div className="notice">
           {error
-            ? "Recorded case bundle is not installed. You can explore the full benchmark scores above or compare your own images in the Playground."
+            ? "Recorded examples could not be loaded. Refresh to try again, or explore the full benchmark scores above."
             : "Loading recorded cases…"}
         </div>
       ) : (
