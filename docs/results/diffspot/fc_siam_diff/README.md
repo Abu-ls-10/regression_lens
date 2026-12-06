@@ -8,7 +8,7 @@ the committed adapter invokes the notebook's full-page prediction path in
 is preserved unchanged; the run description requires confirmation from the
 model owner. Scorer verification and reported values are unaffected.
 
-The FC-Siam-diff entry in the DiffSpot benchmark ([ADR 0007](../../../adr/0007-frozen-full-diffspot-benchmark.md), [workflow](../../../diffspot-benchmark.md)), run on all 4,400 pairs of the pinned release.
+The FC-Siam-diff entry in the DiffSpot benchmark ([ADR 0007](../../../adr/0007-frozen-full-diffspot-benchmark.md), [workflow](../../../guides/diffspot-benchmark.md)), run on all 4,400 pairs of the pinned release.
 
 - **Test 1:** FC-Siam-diff on its own, before Kimi.
 - **Test 2:** FC-Siam-diff proposes one region per pair; Kimi K2.5 accepts or rejects it and describes the change; DiffSpot's official judge (gpt-oss-120b) grades the descriptions.
@@ -122,6 +122,15 @@ Not committed (local `outputs/diffspot/fc-siam/`), with SHA-256:
 - `judged.jsonl`, judge labels: `2ed9397b…`
 
 Checkpoints and the dataset are not committed either.
+
+The original verification, judged and judge-metadata files were transferred on
+2026-12-06 and checked against the artifact hashes in `test2_metrics.json`.
+Both JSONL files contain 4,400 unique, matching IDs. They reproduce 1,992
+accepted changes, 1,227 correct descriptions and 500 correct controls. Local
+demo copies are stored under `outputs/demo/records/fc_siam_diff/`; the hosted
+14-case catalog now includes their explanations and verdicts. Cases without
+a proposed box retain the original skipped-Kimi status. This evidence import
+does not rerun the models or change the reported benchmark metrics.
 
 ## Reproducing
 

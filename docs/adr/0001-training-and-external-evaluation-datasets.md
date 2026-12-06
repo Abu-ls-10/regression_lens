@@ -4,7 +4,7 @@
 - **Date:** 2026-10-06
 - **Owners:** Regression Lens team
 - **Supersedes:** None
-- **Related:** [Project overview](../project-overview.md), [experiment protocol](../experiment-protocol.md)
+- **Related:** [Project overview](../research/project-overview.md), [experiment protocol](../design/experiment-protocol.md)
 
 ## Context
 

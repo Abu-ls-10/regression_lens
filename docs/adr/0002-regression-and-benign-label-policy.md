@@ -4,7 +4,7 @@
 - **Date:** 2026-10-06
 - **Owners:** Regression Lens team
 - **Supersedes:** None
-- **Related:** [Data design](../data-design.md)
+- **Related:** [Data design](../design/data-design.md)
 
 ## Context
 

@@ -8,7 +8,7 @@ Run it with any Python 3.8+, from anywhere in the repository:
     python3 scripts/sanity_check.py --only data gpu       # just some sections
     python3 scripts/sanity_check.py --online              # + confirm the API key with OpenRouter (free)
 
-Sections, in the order of docs/reproducing.md:
+Sections, in the order of docs/guides/reproducing.md:
 
     setup    environment, package, libraries, .env           (level 1)
     results  committed split, scorer tests, result tables    (level 2)
@@ -39,7 +39,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE = "docs/reproducing.md"
+GUIDE = "docs/guides/reproducing.md"
 DIFFSPOT_REVISION = "c6dd79d5e1c0cbb4e7ca234c9f53c418a75e30ce"
 PNG = b"\x89PNG\r\n\x1a\n"
 SECTIONS = ("setup", "results", "data", "gpu", "api")
@@ -268,7 +268,7 @@ def check_gpu(py: Path, setup_ok: bool) -> None:
     print("\n[gpu] model frameworks (level 4; only needed to train or predict)")
     free = shutil.disk_usage(ROOT).free / 1e9
     report("PASS" if free > 20 else "WARN", "free disk", f"{free:.0f} GB where the repo lives",
-           "training caches need tens of GB (SigLIP's feature cache ~285 GB); on the lab see docs/lab-setup.md")
+           "training caches need tens of GB (SigLIP's feature cache ~285 GB); on the lab see docs/guides/lab-setup.md")
     if not setup_ok:
         report("SKIP", "PyTorch", "fix [setup] first")
         return

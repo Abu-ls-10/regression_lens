@@ -1,0 +1,24 @@
+{
+  "comparison_sha256": "32ba8feedd04c805226ea321e34a21715c9183ccecd12188cac5a89616575037",
+  "examples": [
+    {
+      "id": "73cb937d-bebd-4c9e-aadc-49b5f72a1fa9",
+      "operator": "position",
+      "tier": "easy",
+      "images": {
+        "expected": "608d1959e179f4e70662ba74de7e0a2c933d36cb3f1bd4106a9b50b611fd74f0",
+        "actual": "0dc0f6ab705db368630469e76d7e3b3cd56584e994fa2aa81aaa2242c4699daf"
+      }
+    },
+    {
+      "id": "2a1bac41-8e5b-49e0-8ec4-aa666a50ce61",
+      "operator": "font_size",
+      "tier": "easy",
+      "images": {
+        "expected": "00f190e863047a724c6b6bc67f1f446da93613592e8df57b72556aa2bfd8d206",
+        "actual": "3836797e2249aadd5ffaed178f0170cecf1bba53d0530d7a33fc6aedf490d658"
+      }
+    }
+  ],
+  "replay_catalog_sha256": "f3465e5e8f3ced8aec7b41b2018abc1f1a5e80b34bc3db7371a5bf26e28a78c8"
+}

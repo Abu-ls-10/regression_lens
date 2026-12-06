@@ -14,7 +14,7 @@ The earlier results, on the old placeholder split, are kept unchanged in [`docs/
 | `metrics/<run>__best_auroc.metrics.json` | The scorer's full metrics for each row of `comparison.md` |
 | `run_history/<run>/metrics.json` | Every epoch's train/validation loss and validation metrics, plus which epoch was best by AUROC and by F1 |
 | `run_history/<run>/config.json` | The run's exact settings, git commit, PyTorch version and GPU |
-| `predictions/*_cal_ft4_10_epochs_s*__best_auroc.val_predictions.jsonl` | Validation predictions of the fine-tuned models (last 4 blocks): UIClip and CLIP for seeds 0–2, SigLIP for seed 0. They follow the [shared prediction format](../../prediction-format.md) |
+| `predictions/*_cal_ft4_10_epochs_s*__best_auroc.val_predictions.jsonl` | Validation predictions of the fine-tuned models (last 4 blocks): UIClip and CLIP for seeds 0–2, SigLIP for seed 0. They follow the [shared prediction format](../../design/prediction-format.md) |
 
 ## Runs
 

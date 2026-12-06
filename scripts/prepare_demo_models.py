@@ -286,7 +286,7 @@ def export_kit(out):
     files = {
         "scripts/prepare_demo_models.py": Path(__file__),
         "configs/demo.models.json": REFERENCE,
-        "README.md": ROOT / "docs/demo-model-handoff.md",
+        "README.md": ROOT / "docs/application/demo-model-handoff.md",
     }
     for path in files.values():
         if not path.is_file():

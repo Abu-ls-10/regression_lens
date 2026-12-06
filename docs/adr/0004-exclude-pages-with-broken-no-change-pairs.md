@@ -4,7 +4,7 @@
 - **Date:** 2026-11-11
 - **Owners:** Regression Lens team
 - **Supersedes:** None. Extends [ADR 0003](0003-source-page-disjoint-splits.md).
-- **Related:** [Data design](../data-design.md), [ADR 0002](0002-regression-and-benign-label-policy.md), `data/splits/splits_85_15.json`, `scripts/make_team_split.py`
+- **Related:** [Data design](../design/data-design.md), [ADR 0002](0002-regression-and-benign-label-policy.md), `data/splits/splits_85_15.json`, `scripts/make_team_split.py`
 
 ## Context
 

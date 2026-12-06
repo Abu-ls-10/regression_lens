@@ -2,6 +2,10 @@
 
 **From visual change detection to plain-English webpage bug reports | CSC490**
 
+[Open the web application](https://regression-lens.vercel.app/) ·
+[Final report and Overleaf source](docs/reports/final/README.md) ·
+[Documentation index](docs/README.md) · [Reproduce results](docs/guides/reproducing.md)
+
 Screenshot-comparison tools flag every pixel that changes between two versions
 of a page. But pixels aren't bugs. The same page in Chrome and Firefox differs by
 hundreds of thousands of pixels with nothing wrong, while a button losing its
@@ -24,12 +28,14 @@ benchmark (4,400 pairs) with its official scoring.
 
 | Deliverable | Where |
 |---|---|
+| **Final report** | [Overleaf source and supplied figures](docs/reports/final/README.md) |
+| **Interactive application** | [regression-lens.vercel.app](https://regression-lens.vercel.app/) and [application setup](apps/README.md) |
 | **Implementation** | Library: [`src/regression_lens/`](src/regression_lens). Command-line entry points: [`scripts/`](scripts). Training notebooks: [`notebooks/`](notebooks). Data generation: [`data/scripts/`](data/scripts) |
-| **Setup and reproduction** | [`scripts/setup.sh`](scripts/setup.sh) / [`setup.ps1`](scripts/setup.ps1) (one command) and the step-by-step [reproduction guide](docs/reproducing.md) |
+| **Setup and reproduction** | [`scripts/setup.sh`](scripts/setup.sh) / [`setup.ps1`](scripts/setup.ps1) (one command) and the step-by-step [reproduction guide](docs/guides/reproducing.md) |
 | **Evaluation results** | DiffSpot, all four tracks: [shared report](docs/results/diffspot/README.md). Design2Code validation: [results index](docs/results/README.md) |
-| **Findings and limitations** | [Research overview](docs/research-framing.md) and [constraints and lessons learned](docs/limitations-and-retrospective.md) |
-| **Design decisions** | [Architecture](docs/architecture.md), [experiment protocol](docs/experiment-protocol.md), [decision records (ADRs)](docs/adr/README.md) |
-| **Original proposal** | [Project report (PDF)](Regression_Lens_CSC490_Project_Report_Final_Illustrated.pdf) |
+| **Findings and limitations** | [Research overview](docs/research/research-framing.md) and [constraints and lessons learned](docs/research/limitations-and-retrospective.md) |
+| **Design decisions** | [Architecture](docs/design/architecture.md), [experiment protocol](docs/design/experiment-protocol.md), [decision records (ADRs)](docs/adr/README.md) |
+| **Original proposal** | [Project report (PDF)](docs/reports/proposal/Regression_Lens_CSC490_Project_Report_Final_Illustrated.pdf) |
 
 ## Key findings
 
@@ -86,14 +92,14 @@ few seconds and prints the fix for whatever fails, so you never have to debug th
 whole pipeline at once. Add `--d2c /path/to/d2c_v3` to check a dataset copy, or
 `--online` to confirm the API key (free).
 
-`setup.sh` creates `.venv/`, installs the package and runs the tests (expect
-`107 passed, 7 skipped`). Add extras for the later steps:
+`setup.sh` creates `.venv/`, installs the package and runs the tests. Tests that
+need optional model dependencies or live services may be skipped. Add extras for the later steps:
 `bash scripts/setup.sh diffspot fc-siam` (profiles: `diffspot`, `fc-siam`,
 `dino`, `uiclip`).
 
 To get the data, retrain a detector, rerun the DiffSpot benchmark (about $8 of
 API calls per track) or plug in your own model, follow the
-[reproduction guide](docs/reproducing.md).
+[reproduction guide](docs/guides/reproducing.md).
 
 ## How the pipeline works
 
@@ -125,12 +131,13 @@ Backbones, training budgets and box rules differ.
 - **No tuning on DiffSpot.** Checkpoints and thresholds are frozen on Design2Code
   first, then every DiffSpot pair is run once
   ([ADR 0007](docs/adr/0007-frozen-full-diffspot-benchmark.md)).
-- **One prediction format and one scorer.** See [prediction format](docs/prediction-format.md).
+- **One prediction format and one scorer.** See [prediction format](docs/design/prediction-format.md).
   An output a model doesn't produce counts as unavailable, not zero.
 
 ## Repository layout
 
 ```text
+apps/                    React frontend, Gradio inference backend and local capture worker
 src/regression_lens/     importable code: data loading, models, scoring, official DiffSpot evaluator
 scripts/                 setup, training, prediction, Kimi/judge runners, scoring and figure commands
 notebooks/               model notebooks (FC-Siam-diff, ConvNeXt/SAM2, DINO exploration, DiffSpot smoke test)
@@ -139,22 +146,29 @@ data/splits/             the committed page split (datasets themselves stay loca
 configs/                 frozen-run templates and the shared Kimi prompt
 docs/results/            curated metrics, predictions and figures for every track
 docs/adr/                recorded decisions about labels, splits and evaluation
-docs/                    guides: reproduction, protocol, architecture, lab setup, findings
+docs/reports/            final Overleaf report and original project proposal
+docs/design/             architecture, data design and prediction/evaluation contracts
+docs/guides/             reproduction, lab setup and DiffSpot walkthroughs
+docs/application/        web app deployment, model handoff and GPU verification
+docs/research/           research framing, experiment explanations and retrospective
+docs/history/            integration audits and historical implementation notes
+docs/                    documentation index, model directory, status and scope history
+models/fc_siam_diff/     compatibility wrappers for earlier FC-Siam commands
 tests/                   checks for shared contracts, scoring and model components
 outputs/                 ignored: local runs, checkpoints and caches
 ```
 
 ## More documentation
 
-- [Reproduction guide](docs/reproducing.md): setup, data, training, benchmark, extending
-- [Research overview](docs/research-framing.md): questions, contributions, related work
-- [Constraints and lessons learned](docs/limitations-and-retrospective.md)
+- [Reproduction guide](docs/guides/reproducing.md): setup, data, training, benchmark, extending
+- [Research overview](docs/research/research-framing.md): questions, contributions, related work
+- [Constraints and lessons learned](docs/research/limitations-and-retrospective.md)
 - [Model directory](docs/model-index.md) and [project status](docs/project-status.md)
-- [DiffSpot workflow](docs/diffspot-benchmark.md) and [smoke test](docs/diffspot-smoke.md)
-- [Data policy](data/README.md) and [data design](docs/data-design.md)
-- [Lab setup](docs/lab-setup.md): the shared GPU machine (always use `python3` there)
-- [DINO student guide](docs/dino-experiments-explained.md)
-- [Scope and history](docs/scope-and-roadmap.md) and [integration audit](docs/integration-audit.md)
+- [DiffSpot workflow](docs/guides/diffspot-benchmark.md) and [smoke test](docs/guides/diffspot-smoke.md)
+- [Data policy](data/README.md) and [data design](docs/design/data-design.md)
+- [Lab setup](docs/guides/lab-setup.md): the shared GPU machine (always use `python3` there)
+- [DINO student guide](docs/research/dino-experiments-explained.md)
+- [Scope and history](docs/scope-and-roadmap.md) and [integration audit](docs/history/integration-audit.md)
 
 ## Team
 
@@ -167,6 +181,8 @@ small prediction files are versioned as evidence.
 
 ## Interactive research showcase
 
+Try the deployed application at [regression-lens.vercel.app](https://regression-lens.vercel.app/).
+It includes live screenshot comparison, recorded examples and benchmark results.
 The React/Vite research site and Gradio inference service are documented in
-[the application guide](docs/webapp.md). Live model readiness depends on installing
+[the application guide](docs/application/webapp.md). Live model readiness depends on installing
 the original checkpoint bundles; no synthetic predictions are substituted.

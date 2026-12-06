@@ -13,5 +13,8 @@ No paid hardware is required or automatically provisioned.
 The deployment package must include `src/`, `configs/`, `scripts/diffspot_kimi.py`,
 `scripts/openrouter.py`, and `pyproject.toml` at the Space root. Install exact
 checkpoint bundles and set `DEMO_MODEL_MANIFEST` to their configuration.
-FC-Siam public deployment additionally requires documented hosting permission
-and `FC_SIAM_PUBLIC_PERMISSION=confirmed`. No permission is implied by this flag.
+The approved four-model deployment is packaged with
+`scripts/prepare_demo_space_pilot.py --public-detectors --public-fc-siam`.
+The backend advertises installed models to the frontend through its capabilities
+endpoint. See the [application guide](../../docs/application/webapp.md) for the
+current Protected Space configuration and hosted Kimi usage limits.

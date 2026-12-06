@@ -26,4 +26,4 @@ Quick notebook metrics are rounded and use quantile FPR95/fixed-.5 thresholds;
 no shared-scorer localization result is verified here. The team scoring example
 now uses the real repository URL and explicit data root. Training code and
 outputs are preserved. See [model directory](../../docs/model-index.md) and
-[integration audit](../../docs/integration-audit.md).
+[integration audit](../../docs/history/integration-audit.md).

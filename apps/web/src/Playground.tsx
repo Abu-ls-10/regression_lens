@@ -73,18 +73,6 @@ export function Playground() {
     [paid, setPaid] = useState(false);
   const stop = useRef(false);
   const busy = activity !== null;
-  const publicDemo = import.meta.env.PROD || cap?.public_demo;
-  const holdFcSiam =
-    publicDemo &&
-    !cap?.models.some(
-      (model) => model.id === "fc_siam_diff" && model.available,
-    );
-  const playgroundModels = holdFcSiam
-    ? models.filter((m) => m.id !== "fc_siam_diff")
-    : models;
-  const selectedModels = selected.filter((id) =>
-    playgroundModels.some((model) => model.id === id),
-  );
   const urlRef = useRef(urls);
   urlRef.current = urls;
   useEffect(
@@ -181,7 +169,7 @@ export function Playground() {
     }
   }
   async function run() {
-    if (!files[0] || !files[1] || !selectedModels.length) return;
+    if (!files[0] || !files[1] || !selected.length) return;
     setActivity("models");
     setError("");
     stop.current = false;
@@ -419,7 +407,7 @@ export function Playground() {
           </p>
           <div className="panel-title">Models</div>
           <div className="model-checks">
-            {playgroundModels.map((m) => (
+            {models.map((m) => (
               <label
                 key={m.id}
                 style={{ "--model-color": m.color } as React.CSSProperties}
@@ -451,19 +439,13 @@ export function Playground() {
               </label>
             ))}
           </div>
-          {holdFcSiam && (
-            <p className="small-note">
-              FC-Siam-diff results are available in{" "}
-              <a href="/explorer">Benchmark</a>.
-            </p>
-          )}
           <Button
             onClick={run}
             disabled={
               busy ||
               !files[0] ||
               !files[1] ||
-              !selectedModels.some(
+              !selected.some(
                 (id) =>
                   !cap ||
                   cap.models.some(
@@ -533,7 +515,7 @@ export function Playground() {
               expected={urls[0]}
               actual={urls[1]}
               predictions={Object.values(results) as Prediction[]}
-              modelIds={playgroundModels.map((model) => model.id)}
+              modelIds={models.map((model) => model.id)}
             />
           ) : (
             <div className="empty-workspace">
@@ -550,7 +532,7 @@ export function Playground() {
             <h2>
               Model evidence{" "}
               <span>
-                {Object.keys(results).length} / {selectedModels.length}
+                {Object.keys(results).length} / {selected.length}
               </span>
             </h2>
             <button onClick={download} disabled={!Object.keys(results).length}>
@@ -570,8 +552,8 @@ export function Playground() {
             </p>
           )}
           <div className="results-list">
-            {playgroundModels
-              .filter((m) => selectedModels.includes(m.id))
+            {models
+              .filter((m) => selected.includes(m.id))
               .map((m) => (
                 <Result
                   key={m.id}

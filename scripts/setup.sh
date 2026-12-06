@@ -9,7 +9,7 @@
 # Creates .venv/ (override with VENV=path), installs the package in editable
 # mode, creates .env from .env.example if missing, then runs the test suite.
 # Rerunning is safe. Set SKIP_TESTS=1 to skip the tests.
-# For a CUDA build of PyTorch, install it into the environment first (see docs/reproducing.md).
+# For a CUDA build of PyTorch, install it into the environment first (see docs/guides/reproducing.md).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

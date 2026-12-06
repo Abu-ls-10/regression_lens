@@ -1,12 +1,25 @@
-# Shared DiffSpot walkthrough
+# Notebooks
+
+| Task | Entry point |
+|---|---|
+| Shared DiffSpot smoke test | [diffspot_smoke.ipynb](diffspot_smoke.ipynb) |
+| DINO patch-feature exploration | [dino_exploration.ipynb](dino_exploration.ipynb) |
+| ConvNeXt/SAM2 training and evaluation | [track guide](convnext_sam2/README.md) |
+| FC-Siam training and export | [track guide](fc_siam_diff/README.md) |
+| Dataset generation | [data/scripts](../data/scripts/README.md) |
+
+CLIP-family training uses [command-line scripts](../scripts/README.md).
+The [model directory](../docs/model-index.md) links each track to its curated results.
+
+## Shared DiffSpot walkthrough
 
 [`diffspot_smoke.ipynb`](diffspot_smoke.ipynb) guides **every model owner** through
 a common 44-pair sample, inference/import, unchanged validation threshold and
 visual box review. It has no DINO-specific model assumption. See
-[the model-agnostic guide](../docs/diffspot-smoke.md) for the adapter contract.
+[the model-agnostic guide](../docs/guides/diffspot-smoke.md) for the adapter contract.
 Existing DINO exploration documentation follows below.
 
-# DINO dataset-fit exploration
+## DINO dataset-fit exploration
 
 Open `dino_exploration.ipynb` in VS Code with its Python and Jupyter extensions.
 The notebook is built in small checkpoints; run the current cells in order and
@@ -29,7 +42,7 @@ optional; VS Code only needs `ipykernel` in this environment.
 
 The local dataset root is `D:\csc409-data\d2c_v3`; the Linux default is
 `~/CSC490/data/d2c_v3`. `REGRESSION_LENS_DATA_ROOT` can override either default
-when set for the kernel process. See the [GPU lab setup](../docs/lab-setup.md)
+when set for the kernel process. See the [GPU lab setup](../docs/guides/lab-setup.md)
 for transfer and environment commands. The official split always comes from the repository,
 not a newly generated split. On a CUDA lab machine, install the matching CUDA
 builds of PyTorch/torchvision instead of the CPU wheels above.

@@ -4,7 +4,7 @@
 - **Date:** 2026-11-25
 - **Owners:** Regression Lens team; accepted for the project
 - **Supersedes:** [ADR 0005](0005-diffspot-comparison-and-final-evaluation-halves.md)
-- **Related:** [DiffSpot workflow](../diffspot-benchmark.md)
+- **Related:** [DiffSpot workflow](../guides/diffspot-benchmark.md)
 
 ## Decision and rationale
 

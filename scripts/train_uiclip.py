@@ -33,7 +33,7 @@ benign) and the epoch with the best validation F1:
   outputs/<exp>/best_auroc/{model.pt, val_predictions.jsonl}
   outputs/<exp>/best_f1/{model.pt, val_predictions.jsonl}
 
-val_predictions.jsonl follows docs/prediction-format.md, so
+val_predictions.jsonl follows docs/design/prediction-format.md, so
 scripts/score_predictions.py scores it the same way as any other model. The
 decision threshold and best epoch are both chosen on validation, so treat
 validation numbers as optimistic until there is a held-out test split.
@@ -163,7 +163,7 @@ def pair_loss(outputs: tuple[torch.Tensor, ...], item: dict[str, Any],
 def predict(model: SiameseDetector, loader: DataLoader, device: torch.device, patch: int,
             map_threshold: float, operators: list[str], model_name: str,
             loss_kwargs: dict[str, Any]) -> tuple[list[dict[str, Any]], LossMeter]:
-    """Predict every pair in the format of docs/prediction-format.md, and its loss."""
+    """Predict every pair in the format of docs/design/prediction-format.md, and its loss."""
 
     model.eval()
     predictions, losses = [], LossMeter()
