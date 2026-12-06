@@ -95,12 +95,14 @@ def test_extracted_fc_functions_match_notebook():
     functions = []
     for i in (9, 17, 19):
         functions += [
-            ast.unparse(n)
+            n
             for n in ast.parse("".join(notebook["cells"][i]["source"])).body
             if isinstance(n, ast.FunctionDef)
             and n.name in {"to_tensor", "predict", "page_record", "box_of", "div"}
         ]
-    assert RECIPE == "\n\n".join(functions)
+    # ast.unparse formatting varies between Python 3.10 and newer runtimes.
+    expected = ast.Module(body=functions, type_ignores=[])
+    assert ast.dump(ast.parse(RECIPE)) == ast.dump(expected)
 
 
 @pytest.mark.parametrize("require_code", [True, False])
