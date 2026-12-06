@@ -97,7 +97,9 @@ def metric_table(rows, output):
                           if isinstance(value, int) else f"{value:.4f}")
         lines.append(label + " & " + " & ".join(values) + r" \\")
     lines.extend([r"\bottomrule", r"\end{tabular}"])
-    (output / "shared_metrics.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (output / "shared_metrics.tex").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def qualitative(replay, output):
@@ -180,7 +182,7 @@ def main():
         ).hexdigest()
     (args.out / "data/report_figure_provenance.json").parent.mkdir(exist_ok=True)
     (args.out / "data/report_figure_provenance.json").write_text(
-        json.dumps(provenance, indent=2) + "\n", encoding="utf-8"
+        json.dumps(provenance, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     print("Built report figures from saved evidence:", args.out)
 
