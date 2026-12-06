@@ -974,8 +974,22 @@ td:first-child {
   line-height: 1.6;
   color: #b0bea1;
 }
-.research > h1 {
-  margin: 25px 0;
+.research-intro {
+  display: grid;
+  gap: 24px;
+  padding: 25px 0 12px;
+}
+.research-intro h1,
+.research-intro .research-lead {
+  margin: 0;
+}
+.research-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.research-intro + .research-columns {
+  padding-top: 24px;
 }
 .research-columns {
   display: grid;

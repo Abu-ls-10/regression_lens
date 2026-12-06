@@ -6,25 +6,27 @@ import benchmark from "./benchmark.json";
 export function Research() {
   return (
     <div className="page research">
-      <h1>Beyond pixel differences.</h1>
-      <p className="research-lead">
-        A useful visual test tells a developer whether something broke, where to
-        look, and what changed. We built and evaluated those three steps as one
-        webpage inspection pipeline.
-      </p>
-      <p>
-        <Button asChild variant="secondary">
-          <a
-            href="https://github.com/realdevvora/csc490-project/blob/main/docs/reports/final/Regression_Lens_Final_Report.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FileText size={16} aria-hidden="true" />
-            Read the final report (PDF)
-            <ExternalLink size={14} aria-hidden="true" />
-          </a>
-        </Button>
-      </p>
+      <header className="research-intro">
+        <h1>Beyond pixel differences.</h1>
+        <p className="research-lead">
+          A useful visual test tells a developer whether something broke, where
+          to look, and what changed. We built and evaluated those three steps as
+          one webpage inspection pipeline.
+        </p>
+        <div className="research-actions">
+          <Button asChild variant="secondary">
+            <a
+              href="https://github.com/realdevvora/csc490-project/blob/main/docs/reports/final/Regression_Lens_Final_Report.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FileText size={16} aria-hidden="true" />
+              Read the final report (PDF)
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          </Button>
+        </div>
+      </header>
       <div className="research-columns">
         <section>
           <h2>What counts as a bug?</h2>
