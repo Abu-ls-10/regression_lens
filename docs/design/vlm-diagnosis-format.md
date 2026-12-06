@@ -5,7 +5,7 @@ After a detector has been scored, a vision-language model (VLM) gives a second o
 Format version: **1**
 
 This historical post-run diagnosis schema is separate from the DiffSpot Test 2
-contract. For that benchmark use [the current workflow](diffspot-benchmark.md):
+contract. For that benchmark use [the current workflow](../guides/diffspot-benchmark.md):
 the exact official six-field predictions plus a verification sidecar, no box
 refinement, artificial wrong claims, or order-swapped benchmark inputs.
 

@@ -1,6 +1,6 @@
 # FC-Siam-diff on DiffSpot: output-to-field mapping
 
-How each FC-Siam-diff output becomes a field in the DiffSpot benchmark files, for Test 1 (detector alone) and Test 2 (detector + Kimi K2.5). The rules for both tests are in [ADR 0007](../../adr/0007-frozen-full-diffspot-benchmark.md) and the [DiffSpot workflow](../../diffspot-benchmark.md); this doc pins down FC-Siam-diff's side of them.
+How each FC-Siam-diff output becomes a field in the DiffSpot benchmark files, for Test 1 (detector alone) and Test 2 (detector + Kimi K2.5). The rules for both tests are in [ADR 0007](../../adr/0007-frozen-full-diffspot-benchmark.md) and the [DiffSpot workflow](../../guides/diffspot-benchmark.md); this doc pins down FC-Siam-diff's side of them.
 
 This is a spec for the code, not something sent to Kimi. Kimi only ever receives the frozen prompt and the four images in section 3.
 
@@ -16,7 +16,7 @@ inference.jsonl ──► FC-Siam-diff ──► base prediction ─────
 
 ## 2. FC-Siam-diff output → base prediction (Test 1)
 
-One line per pair in `fc-siam-base.jsonl`, for all 4,400 pairs. The fields follow the [shared prediction format](../../prediction-format.md).
+One line per pair in `fc-siam-base.jsonl`, for all 4,400 pairs. The fields follow the [shared prediction format](../../design/prediction-format.md).
 
 **Inputs**
 - `reference_path` is the **expected** screenshot (before, image A).

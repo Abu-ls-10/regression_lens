@@ -324,7 +324,7 @@ Across the whole dataset, **25 of the 484 `no_change` pairs** have a size mismat
 
 ## Evaluation notes
 
-- Each run keeps two checkpoints, `best_auroc/` (best validation AUROC, regression vs benign) and `best_f1/` (best validation F1), each with `model.pt` and `val_predictions.jsonl`. Both prediction files follow the [shared prediction format](../prediction-format.md); see that page for all metrics.
+- Each run keeps two checkpoints, `best_auroc/` (best validation AUROC, regression vs benign) and `best_f1/` (best validation F1), each with `model.pt` and `val_predictions.jsonl`. Both prediction files follow the [shared prediction format](../design/prediction-format.md); see that page for all metrics.
 - The decision threshold maximizes F1 on validation and is reported in `metrics.json`. DiffSpot must never be used to pick it.
 - FPR is reported separately for `benign` (Firefox/WebKit) and `no_change`. `no_change` pairs are meant to be pixel-identical (25 are not; see above), so `benign` is the meaningful nuisance test.
 - IoU compares the largest connected change-map region against `diff_bbox`. Pointing accuracy checks whether the change-map peak falls inside `diff_bbox`, or inside `bbox_after` for reflowed mutations, whose `diff_bbox` covers everything that moved.

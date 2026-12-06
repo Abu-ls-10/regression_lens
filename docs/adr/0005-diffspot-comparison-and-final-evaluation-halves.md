@@ -4,7 +4,7 @@
 - **Date:** 2026-11-13
 - **Owners:** Regression Lens team
 - **Supersedes:** [ADR 0001](0001-training-and-external-evaluation-datasets.md)
-- **Related:** [Experiment protocol](../experiment-protocol.md), [ADR 0003](0003-source-page-disjoint-splits.md), [UIClip / CLIP / SigLIP on the team split](../ideas/uiclip-team-split-findings.md)
+- **Related:** [Experiment protocol](../design/experiment-protocol.md), [ADR 0003](0003-source-page-disjoint-splits.md), [UIClip / CLIP / SigLIP on the team split](../ideas/uiclip-team-split-findings.md)
 
 ## Context
 
@@ -81,7 +81,7 @@ Rules for both halves:
 
 ## Open before first use
 
-- **Adapter:** map DiffSpot's records and labels to the shared prediction format and metrics (`docs/prediction-format.md`).
+- **Adapter:** map DiffSpot's records and labels to the shared prediction format and metrics (`docs/design/prediction-format.md`).
 - **Split manifest:** create and commit it once the size, page or site grouping and difficulty labels are known.
 - **Metrics:** confirm which ones DiffSpot supports, especially benign or no-change false-positive rates and change-type categories.
 - **Size check:** confirm that each half is large enough to separate models. Report confidence intervals.

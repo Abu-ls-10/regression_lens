@@ -8,7 +8,7 @@ the committed adapter invokes the notebook's full-page prediction path in
 is preserved unchanged; the run description requires confirmation from the
 model owner. Scorer verification and reported values are unaffected.
 
-The FC-Siam-diff entry in the DiffSpot benchmark ([ADR 0007](../../../adr/0007-frozen-full-diffspot-benchmark.md), [workflow](../../../diffspot-benchmark.md)), run on all 4,400 pairs of the pinned release.
+The FC-Siam-diff entry in the DiffSpot benchmark ([ADR 0007](../../../adr/0007-frozen-full-diffspot-benchmark.md), [workflow](../../../guides/diffspot-benchmark.md)), run on all 4,400 pairs of the pinned release.
 
 - **Test 1:** FC-Siam-diff on its own, before Kimi.
 - **Test 2:** FC-Siam-diff proposes one region per pair; Kimi K2.5 accepts or rejects it and describes the change; DiffSpot's official judge (gpt-oss-120b) grades the descriptions.

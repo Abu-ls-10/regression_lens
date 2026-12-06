@@ -97,7 +97,7 @@ not independently reproduced raw-prediction evaluations.
 
 ## Constraints and retrospective
 
-See [constraints and lessons learned](../../limitations-and-retrospective.md)
+See [constraints and lessons learned](../../research/limitations-and-retrospective.md)
 for the taxonomy mismatch, proposed 80/10/10 development design, remote judge
 latency and reasoning-cost trade-offs. These are reflections and future proposals,
 not changes to the completed benchmark or claims of measured improvements.

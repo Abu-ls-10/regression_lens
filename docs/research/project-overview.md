@@ -27,7 +27,7 @@ Detection is the core task. Localization and categorization are important resear
 
 [Design2Code](https://huggingface.co/datasets/SALT-NLP/Design2Code) supplies real webpage HTML and screenshots. The project will create controlled CSS/DOM mutations, render reference/candidate pairs, and store mutation provenance and visual ground truth. The exact upstream revision and imported count must be recorded in a data manifest rather than assumed in code or prose.
 
-[DiffSpot](https://huggingface.co/datasets/tencent/DiffSpot) is never training or tuning data. Under [ADR 0007](adr/0007-frozen-full-diffspot-benchmark.md), four configurations and shared Kimi settings are frozen using Design2Code, then evaluated on the full release. Test 1 assesses base models; Test 2 adds fixed-box verification/descriptions with official DiffSpot scoring. This supersedes ADR 0005's half split. See [dataset/scoring workflow](diffspot-benchmark.md).
+[DiffSpot](https://huggingface.co/datasets/tencent/DiffSpot) is never training or tuning data. Under [ADR 0007](../adr/0007-frozen-full-diffspot-benchmark.md), four configurations and shared Kimi settings are frozen using Design2Code, then evaluated on the full release. Test 1 assesses base models; Test 2 adds fixed-box verification/descriptions with official DiffSpot scoring. This supersedes ADR 0005's half split. See [dataset/scoring workflow](../guides/diffspot-benchmark.md).
 
 ## Research boundaries
 
@@ -36,4 +36,4 @@ Detection is the core task. Localization and categorization are important resear
 - No final model has been selected.
 - Initial data-generation milestones are complete; current experiments and external evaluations are listed in project status.
 
-Current priorities and unknowns are maintained in [project status](project-status.md), while scope tiers and historical changes are maintained in [scope and roadmap](scope-and-roadmap.md).
+Current priorities and unknowns are maintained in [project status](../project-status.md), while scope tiers and historical changes are maintained in [scope and roadmap](../scope-and-roadmap.md).

@@ -1,7 +1,7 @@
 # DiffSpot: data preparation and frozen Test 1 / Test 2 scoring
 
 Implemented on `abu-diffspot-data`, 2026-11-25. This is a dataset/scoring
-foundation, not completed model benchmarking. [ADR 0007](adr/0007-frozen-full-diffspot-benchmark.md)
+foundation, not completed model benchmarking. [ADR 0007](../adr/0007-frozen-full-diffspot-benchmark.md)
 supersedes the former half-split protocol. Use all 4,400 official pairs; freeze
 all four configurations and shared Kimi settings on Design2Code first. No
 DiffSpot training or tuning is permitted.
@@ -10,7 +10,7 @@ DiffSpot training or tuning is permitted.
 
 For an architecture-independent 30-50 pair walkthrough, use
 [the smoke-test guide](diffspot-smoke.md) and
-[guided notebook](../notebooks/diffspot_smoke.ipynb). It reuses one shared
+[guided notebook](../../notebooks/diffspot_smoke.ipynb). It reuses one shared
 sample across model owners, accepts existing predictions or model adapters,
 and does not substitute smoke results for the full benchmark.
 
@@ -207,7 +207,7 @@ described-and-localized recall requires official identification and IoU ≥ .5.
 Kimi cannot improve retained coordinates; filtering may change coverage and
 conditional statistics. Do not call that geometric refinement.
 
-See the aggregate [preparation audit](results/diffspot/preparation-audit.json).
+See the aggregate [preparation audit](../results/diffspot/preparation-audit.json).
 
 The versioned mapping is `src/regression_lens/data/diffspot_taxonomy_v1.json`.
 Exact aliases map known properties; color/spacing require explicit structured

@@ -2,7 +2,7 @@
 
 ## Status
 
-This document describes the data-generation, inference and evaluation boundaries. The implementation includes shared metadata and rendering contracts, model-specific training and inference, and offline scoring. See the [model directory](model-index.md) and [experiment results](results/README.md) for implementation status and evidence.
+This document describes the data-generation, inference and evaluation boundaries. The implementation includes shared metadata and rendering contracts, model-specific training and inference, and offline scoring. See the [model directory](../model-index.md) and [experiment results](../results/README.md) for implementation status and evidence.
 
 ## Conceptual pipeline
 

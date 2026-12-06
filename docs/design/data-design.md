@@ -65,7 +65,7 @@ Benign cross-browser examples may eventually need separate `reference_render` an
 - Benign/no-change samples are created through a separate path and carry a `variation_type`.
 - Severity and human acceptability are not part of the initial binary label contract.
 
-See [ADR 0002](adr/0002-regression-and-benign-label-policy.md).
+See [ADR 0002](../adr/0002-regression-and-benign-label-policy.md).
 
 ## Split policy
 
@@ -75,9 +75,9 @@ The split unit is the source webpage:
 source webpage -> exactly one of train, validation, or internal test
 ```
 
-Reference renders, every mutation, and every benign variant derived from that page remain in the same split. Split assignment should be generated once from a recorded seed, versioned as a manifest, and reused by all model comparisons. See [ADR 0003](adr/0003-source-page-disjoint-splits.md).
+Reference renders, every mutation, and every benign variant derived from that page remain in the same split. Split assignment should be generated once from a recorded seed, versioned as a manifest, and reused by all model comparisons. See [ADR 0003](../adr/0003-source-page-disjoint-splits.md).
 
-A page whose `no_change` pair is not pixel-identical (different size or `changed_px > 0`) is excluded from every split, together with all its pairs. Its re-render is not a true no-change example, and the difference is not necessarily benign either (a colour can differ), so it is not relabelled. The team split (`data/splits/splits_85_15.json`) lists these 25 pages under `excluded` and splits the remaining 459 pages 85/15 by seed 490 (390 train / 69 validation). `scripts/make_team_split.py` regenerates it. See [ADR 0004](adr/0004-exclude-pages-with-broken-no-change-pairs.md).
+A page whose `no_change` pair is not pixel-identical (different size or `changed_px > 0`) is excluded from every split, together with all its pairs. Its re-render is not a true no-change example, and the difference is not necessarily benign either (a colour can differ), so it is not relabelled. The team split (`data/splits/splits_85_15.json`) lists these 25 pages under `excluded` and splits the remaining 459 pages 85/15 by seed 490 (390 train / 69 validation). `scripts/make_team_split.py` regenerates it. See [ADR 0004](../adr/0004-exclude-pages-with-broken-no-change-pairs.md).
 
 ## Mutation taxonomy
 

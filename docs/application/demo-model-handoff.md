@@ -1,6 +1,6 @@
 # Collect the four selected models
 
-The next milestone is to install the exact weights already used for DiffSpot,
+Use this guide to install the exact weights already used for DiffSpot,
 then check that the web adapters reproduce saved predictions. Training and model
 selection remain unchanged. The export tool uses only Python's standard library.
 

@@ -136,7 +136,7 @@ each family's original inference recipe.
 Completed DiffSpot reports are available for all four tracks. DINO full scoring
 and FC-Siam Test 1 were independently reproduced locally. The other peer
 results retain their reported verification status; missing raw judge artifacts
-limit independent Test 2 rescoring. See the [shared comparison](results/diffspot/README.md).
+limit independent Test 2 rescoring. See the [shared comparison](../results/diffspot/README.md).
 
 ### 4. An auditable analysis of detection–localization–explanation failure
 
@@ -259,12 +259,12 @@ detector coverage, but is not by itself a new detection algorithm.
 
 ### Figures and supporting evidence
 
-- [DINO experiment design and A/B/C results](results/dino/trained-validation-results.md).
-- [External component-analysis figure](results/diffspot/dino/results.png).
-- [Complete Test 1/Test 2 report and tables](results/diffspot/dino/README.md).
-- [Independent text and disagreement counts](results/diffspot/dino/text_quality.json).
-- [Scoring verification](results/diffspot/dino/verification.json) and
-  [peer configuration comparison](results/diffspot/dino/peer_provenance.json).
+- [DINO experiment design and A/B/C results](../results/dino/trained-validation-results.md).
+- [External component-analysis figure](../results/diffspot/dino/results.png).
+- [Complete Test 1/Test 2 report and tables](../results/diffspot/dino/README.md).
+- [Independent text and disagreement counts](../results/diffspot/dino/text_quality.json).
+- [Scoring verification](../results/diffspot/dino/verification.json) and
+  [peer configuration comparison](../results/diffspot/dino/peer_provenance.json).
 
 Use separate visuals for the data/split design, the model pipeline, and the
 component metrics. Every chart should name its denominator and distinguish

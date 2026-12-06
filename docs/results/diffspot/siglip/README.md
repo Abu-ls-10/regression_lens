@@ -2,7 +2,7 @@
 
 Shared comparison: [all four tracks, metrics and provenance](../README.md).
 
-The CLIP-family entry in the DiffSpot benchmark ([ADR 0007](../../../adr/0007-frozen-full-diffspot-benchmark.md), [workflow](../../../diffspot-benchmark.md)), run on all 4,400 pairs of the pinned release. The team runs every model family through the same tests and compares the differences; no overall winner is picked.
+The CLIP-family entry in the DiffSpot benchmark ([ADR 0007](../../../adr/0007-frozen-full-diffspot-benchmark.md), [workflow](../../../guides/diffspot-benchmark.md)), run on all 4,400 pairs of the pinned release. The team runs every model family through the same tests and compares the differences; no overall winner is picked.
 
 - **Test 1:** the detector on its own.
 - **Test 2:** the detector proposes one region per pair; Kimi K2.5 accepts or rejects it and describes the change; DiffSpot's official judge (gpt-oss-120b) grades the descriptions.
@@ -156,7 +156,7 @@ Checkpoints and the dataset are not committed either.
 ## Reproducing
 
 ```bash
-# Data (separate environment; see docs/diffspot-benchmark.md)
+# Data (separate environment; see docs/guides/diffspot-benchmark.md)
 python3 scripts/diffspot.py prepare --revision c6dd79d5e1c0cbb4e7ca234c9f53c418a75e30ce --out data/external/diffspot-full
 
 # Test 1 (training environment, GPU)

@@ -1,3 +1,7 @@
+# Application development and deployment history
+
+Historical staging notes follow. Use [the current application guide](../application/webapp.md) for deployment settings.
+
 # Regression Lens research application
 
 ## Deployed benchmark examples and site assets
@@ -131,7 +135,7 @@ and live browser checking (eight predictions across two pairs). DINO and FC-Siam
 match their four historical fixtures. SigLIP and SAM2 match their original
 exporters exactly in the candidate runtime, but still differ from historical
 recorded outputs. This distinction remains visible; `parity_verified` is false.
-See [GPU evidence and lab commands](demo-gpu-verification.md).
+See [GPU evidence and lab commands](../application/demo-gpu-verification.md).
 
 All four selected checkpoints are installed locally under ignored outputs/demo/models.
 The committed manifest intentionally has null paths; fresh checkouts require

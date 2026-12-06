@@ -65,7 +65,7 @@ the model profile, for example:
 ```
 
 ConvNeXt/SAM2 runs in Google Colab; its requirements are in
-[its notebook guide](../notebooks/convnext_sam2/README.md). On the shared lab
+[its notebook guide](../../notebooks/convnext_sam2/README.md). On the shared lab
 machine, follow [lab setup](lab-setup.md) to keep environments and data off the
 home-directory quota, and always call `python3`.
 
@@ -88,12 +88,12 @@ bash scripts/verify_results.sh --diffspot data/external/diffspot-full
 ```
 
 Which results have been reproduced independently, and which are as reported by
-their owner, is listed in the [DiffSpot report](results/diffspot/README.md#dataset-fingerprints-and-verification-levels).
+their owner, is listed in the [DiffSpot report](../results/diffspot/README.md#dataset-fingerprints-and-verification-levels).
 
 ## 3. Get the data
 
 Datasets are never committed. They live in ignored folders under `data/`
-(see [data policy](../data/README.md)).
+(see [data policy](../../data/README.md)).
 
 ### Design2Code-derived pairs (training and validation)
 
@@ -105,7 +105,7 @@ webpages. For each page we render:
 - **no-change pairs:** the unchanged page rendered twice in Chromium.
 
 The generated dataset is not hosted publicly. To regenerate it, run
-[`data/scripts/Generate_all_data.ipynb`](../data/scripts/Generate_all_data.ipynb)
+[`data/scripts/Generate_all_data.ipynb`](../../data/scripts/Generate_all_data.ipynb)
 (written for Google Colab; it installs Playwright with Chromium, Firefox and
 WebKit and writes `d2c_v3.zip`). Browser versions affect pixels, so a fresh render
 will not be byte-identical to ours; to compare against our numbers exactly, ask
@@ -121,10 +121,10 @@ d2c_v3/
   screenshots/                      the rendered PNGs
 ```
 
-**Always use the committed split**, [`data/splits/splits_85_15.json`](../data/splits/splits_85_15.json):
+**Always use the committed split**, [`data/splits/splits_85_15.json`](../../data/splits/splits_85_15.json):
 390 training and 69 validation pages, with 25 excluded pages whose "no-change"
-renders were not identical ([ADR 0004](adr/0004-exclude-pages-with-broken-no-change-pairs.md)).
-All pairs from one page stay on the same side ([ADR 0003](adr/0003-source-page-disjoint-splits.md)).
+renders were not identical ([ADR 0004](../adr/0004-exclude-pages-with-broken-no-change-pairs.md)).
+All pairs from one page stay on the same side ([ADR 0003](../adr/0003-source-page-disjoint-splits.md)).
 The validation side has 1,033 pairs: 826 regressions, 138 benign and 69 no-change.
 
 ### DiffSpot (external test set, never used for training)
@@ -146,7 +146,7 @@ Details: [DiffSpot workflow](diffspot-benchmark.md).
 
 Every track trains on the 390 training pages, picks its checkpoint and
 threshold on the 69 validation pages, and writes predictions in the
-[shared prediction format](prediction-format.md). The shared scorer then
+[shared prediction format](../design/prediction-format.md). The shared scorer then
 computes the same metrics for every track:
 
 ```bash
@@ -156,17 +156,17 @@ computes the same metrics for every track:
 
 | Track | How to train | Our results |
 |---|---|---|
-| DINOv2 / DINOv3 | Experiment A: `scripts/run_dino_fullpage.py`; experiments B/C: `scripts/run_dino_head_experiments.sh`. Walkthrough in the [student guide](dino-experiments-explained.md) and [head runs](results/dino/head-runs.md) | [Validation report](results/dino/trained-validation-results.md) |
-| UIClip / CLIP / SigLIP | `DATA_ROOT=/path/to/d2c_v3 bash scripts/run_all_experiments.sh` (all variants, three seeds, then scores them) | [Team-split results](results/uiclip_team_split/README.md) |
-| FC-Siam-diff | [`notebooks/fc_siam_diff/train_fc_siam_diff.ipynb`](../notebooks/fc_siam_diff/train_fc_siam_diff.ipynb); export with `scripts/export_fc_siam_predictions.py`. See [workflow](../notebooks/fc_siam_diff/README.md) | [Validation results](results/fc_siam_diff/README.md) |
-| ConvNeXt / SAM2 | [`CSC490_ConvNeXt_SAM2_team.ipynb`](../notebooks/convnext_sam2/CSC490_ConvNeXt_SAM2_team.ipynb) in Colab | [DiffSpot report](results/diffspot/sam2/README.md); Design2Code numbers are in the notebook |
+| DINOv2 / DINOv3 | Experiment A: `scripts/run_dino_fullpage.py`; experiments B/C: `scripts/run_dino_head_experiments.sh`. Walkthrough in the [student guide](../research/dino-experiments-explained.md) and [head runs](../results/dino/head-runs.md) | [Validation report](../results/dino/trained-validation-results.md) |
+| UIClip / CLIP / SigLIP | `DATA_ROOT=/path/to/d2c_v3 bash scripts/run_all_experiments.sh` (all variants, three seeds, then scores them) | [Team-split results](../results/uiclip_team_split/README.md) |
+| FC-Siam-diff | [`notebooks/fc_siam_diff/train_fc_siam_diff.ipynb`](../../notebooks/fc_siam_diff/train_fc_siam_diff.ipynb); export with `scripts/export_fc_siam_predictions.py`. See [workflow](../../notebooks/fc_siam_diff/README.md) | [Validation results](../results/fc_siam_diff/README.md) |
+| ConvNeXt / SAM2 | [`CSC490_ConvNeXt_SAM2_team.ipynb`](../../notebooks/convnext_sam2/CSC490_ConvNeXt_SAM2_team.ipynb) in Colab | [DiffSpot report](../results/diffspot/sam2/README.md); Design2Code numbers are in the notebook |
 
 Each run records its seed, checkpoint hash and threshold rule. What every run
-must report is in the [experiment protocol](experiment-protocol.md).
+must report is in the [experiment protocol](../design/experiment-protocol.md).
 
 ## 5. Run the DiffSpot benchmark
 
-The benchmark is frozen ([ADR 0007](adr/0007-frozen-full-diffspot-benchmark.md)):
+The benchmark is frozen ([ADR 0007](../adr/0007-frozen-full-diffspot-benchmark.md)):
 the checkpoint and threshold come from Design2Code validation, and **nothing is
 tuned on DiffSpot**. Every pair is run.
 
@@ -203,8 +203,8 @@ mid-run.
 
 | Step | Command | Output |
 |---|---|---|
-| Freeze the configuration | `scripts/diffspot.py freeze --dataset … --spec your-spec.json --out frozen.json` (start from [`configs/diffspot.example.json`](../configs/diffspot.example.json)) | Frozen spec with dataset, checkpoint and threshold hashes |
-| Detector predictions | DINO: `scripts/dino_diffspot.py predict`; SigLIP: `scripts/uiclip_diffspot_predict.py`; FC-Siam: `scripts/fc_siam_diffspot_predict.py`; SAM2: [Colab notebook](../notebooks/convnext_sam2/DiffSpot_SAM2_Kimi_via_PR9.ipynb) | `base.jsonl`: one score, box and point per pair |
+| Freeze the configuration | `scripts/diffspot.py freeze --dataset … --spec your-spec.json --out frozen.json` (start from [`configs/diffspot.example.json`](../../configs/diffspot.example.json)) | Frozen spec with dataset, checkpoint and threshold hashes |
+| Detector predictions | DINO: `scripts/dino_diffspot.py predict`; SigLIP: `scripts/uiclip_diffspot_predict.py`; FC-Siam: `scripts/fc_siam_diffspot_predict.py`; SAM2: [Colab notebook](../../notebooks/convnext_sam2/DiffSpot_SAM2_Kimi_via_PR9.ipynb) | `base.jsonl`: one score, box and point per pair |
 | Test 1 | `scripts/diffspot.py score-base` | Detection and localization metrics |
 | Kimi | `scripts/diffspot_kimi.py --dataset … --predictions base.jsonl --out kimi/` | Accept/reject decisions and descriptions |
 | Judge inputs | `scripts/diffspot.py judge-inputs --test 2 …` | `judge_requests.jsonl` |
@@ -221,20 +221,20 @@ and each script's `--help`. Before a full run, the 44-pair sample from the
 - **Add your own detector.** Train it on the committed split, choose its
   threshold on the validation pages, and write one JSON line per pair:
   `{"sample_id": …, "score": 0.8, "op_pred": null, "box": [x, y, w, h], "point": [x, y]}`
-  in original screenshot pixels ([format](prediction-format.md)). Score it with
+  in original screenshot pixels ([format](../design/prediction-format.md)). Score it with
   `score_predictions.py`, then follow step 5 from "Freeze". Missing optional
   outputs (type, box) count as unavailable, not as zero.
 - **Try a different Kimi prompt or VLM.** The shared prompt is
-  [`configs/prompts/kimi_diffspot_verification_v1.txt`](../configs/prompts/kimi_diffspot_verification_v1.txt).
+  [`configs/prompts/kimi_diffspot_verification_v1.txt`](../../configs/prompts/kimi_diffspot_verification_v1.txt).
   Develop changes on Design2Code, then freeze and run DiffSpot once as a new,
-  separately named round. Our [retrospective](limitations-and-retrospective.md)
+  separately named round. Our [retrospective](../research/limitations-and-retrospective.md)
   lists the changes we expect to matter most (prompt skepticism, reasoning off,
   colour changes without a box).
 - **Use another dataset.** `scripts/diffspot.py prepare --source-jsonl FILE`
   imports any dataset with DiffSpot's column names and local image paths.
 - **Rules that keep results comparable.** Never train or tune on DiffSpot,
   never change the committed split, and record any change to labels, splits or
-  scoring in a new [ADR](adr/README.md).
+  scoring in a new [ADR](../adr/README.md).
 
 ## Troubleshooting
 

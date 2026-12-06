@@ -39,7 +39,7 @@ unmerged branches or change labels, split IDs, training recipes or shared scorin
 5. **DiffSpot foundation integrated on 2026-11-26:** ADR 0007 supersedes
    ADR 0005. The shared dataset/scoring and smoke workflow now exists; actual
    model benchmarking and Kimi/judge calls remain pending. See the
-   [DiffSpot workflow](diffspot-benchmark.md).
+   [DiffSpot workflow](../guides/diffspot-benchmark.md).
 6. **Metric coverage differs:** DINO has no type predictions; IoU is post-hoc.
    Reflow pointing targets bbox_after while IoU uses diff_bbox. Preserve seed
    policy, coverage and recipe differences in comparisons.

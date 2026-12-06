@@ -5,7 +5,7 @@
 This guide explains what the experiments do, why we run them, and how to read
 their progress and results. It describes the implemented pipeline. Experiment A
 has reported validation results, and the B/C comparison has now also been
-reported. See [the completed results](results/dino/trained-validation-results.md)
+reported. See [the completed results](../results/dino/trained-validation-results.md)
 for the numbers and interpretation; detailed raw-artifact review remains pending.
 
 ## 1. The problem: different does not always mean broken
@@ -491,10 +491,10 @@ and what supervision changes—not simply the largest number in a results table.
 
 ## Technical references
 
-- [Full-page baseline policy and results](results/dino/fullpage-run.md)
-- [Frozen-head recipe, crop audit and launch instructions](results/dino/head-runs.md)
-- [Shared prediction format and metric definitions](prediction-format.md)
-- [Project status](project-status.md)
+- [Full-page baseline policy and results](../results/dino/fullpage-run.md)
+- [Frozen-head recipe, crop audit and launch instructions](../results/dino/head-runs.md)
+- [Shared prediction format and metric definitions](../design/prediction-format.md)
+- [Project status](../project-status.md)
 
 The current running v1 results use `outputs/dino_heads/`. The prepared corrected
 v2 launcher uses `outputs/dino_heads_v2/`. Preserve their manifests and reports

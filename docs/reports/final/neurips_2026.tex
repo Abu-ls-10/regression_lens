@@ -1,0 +1,510 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+
+\newcommand{\repo}{\url{https://github.com/realdevvora/csc490-project}}
+\newcommand{\confirm}[1]{\textcolor{red}{[#1]}}
+
+\title{Regression Lens: Using Neural Networks to Tell CSS Regressions Apart From Browser Differences}
+
+\author{
+    Abuzar Ansari \\
+    Department of Computer Science \\
+    University of Toronto Mississauga \\
+    \texttt{abuzar.ansari@mail.utoronto.ca} \\
+    \And
+    Zehao Fan \\
+    Department of Computer Science \\
+    University of Toronto Mississauga \\
+    \texttt{zehao.fan@mail.utoronto.ca} \\
+    \And
+    Abdullah Safi \\
+    Department of Computer Science \\
+    University of Toronto Mississauga \\
+    \texttt{abdullah.safi@mail.utoronto.ca} \\
+    \And
+    Dev Vora \\
+    Department of Computer Science \\
+    University of Toronto Mississauga \\
+    \texttt{dev.vora@mail.utoronto.ca} \\
+}
+
+\begin{document}
+
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Screenshot comparison is a common way to catch visual bugs in web pages, but a raw pixel difference cannot separate a real CSS regression from harmless rendering differences between browsers. We generate a training set of paired screenshots from Design2Code webpages in which every candidate is labelled as a CSS regression, a benign cross-browser render, or an identical re-render. On it we train four families of Siamese detectors: DINOv2/v3 with spatial heads, UIClip/CLIP/SigLIP, ConvNeXt/SAM2 encoders, and FC-Siam-diff. A matched ablation shows that benign negatives are what teach a detector to ignore browser noise. Without them, every architecture ranks regressions against browser differences at or below chance (AUROC 0.28--0.49); with them it reaches 0.91--0.99. We then attach a vision-language model, Kimi K2.5, that accepts or rejects each detector's proposed region and describes the change in plain English, and we evaluate the frozen pipelines on all 4,400 pairs of the external DiffSpot benchmark. The detectors transfer well (87--100\% of changes detected), while correct descriptions reach only 25--31\% of changed pairs. Whichever detector supplies the region, Kimi describes about 60\% of the regions it accepts correctly, which places the main bottleneck in the language stage.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Visual regression testing compares a screenshot of a page before a code change (the \emph{expected} image) with a screenshot after it (the \emph{actual} image) and flags any difference. Pixel-level comparison has two failure modes. The same page rendered by Chromium and Firefox differs in hundreds of thousands of pixels because of font rasterisation and anti-aliasing, although nothing is wrong. A button that loses its rounded corners may change fewer than a hundred pixels and is a genuine defect. A quality-assurance (QA) engineer who receives a pixel mask must still decide whether it matters and work out which CSS property changed.
+
+We study whether learned paired-image models can do this triage. Given an expected/actual pair, the system should (i) score whether a visible regression is present while treating browser rendering differences as harmless, (ii) localise the change, and (iii) report it in plain English. The main challenges are the following. Browser noise is spread over the whole page, and its per-pixel magnitude often exceeds that of a faint colour or opacity change. Real regressions are small: the median regression in our data changes 2,434 pixels on a page of more than a million. Labels for the third output are open-ended text, which requires a language model and an automated judge to evaluate. Finally, a model selected on our own generated data must be tested on data it has never seen, without tuning on that data.
+
+Our contributions are:
+\begin{itemize}
+    \item A three-way labelled dataset of 7,271 screenshot pairs built from 484 Design2Code pages, with a page-disjoint split, and a shared prediction format and scorer used by every model (Section~\ref{sec:data}).
+    \item Four Siamese detector families trained under the same protocol, including two model-level changes motivated by the domain: a self-calibrated scoring head that gives every identical pair the same score, and a 14-class per-pixel FC-Siam-diff objective with a separate loss weight for browser noise (Section~\ref{sec:model}).
+    \item A matched ablation across four architectures showing that benign cross-browser negatives are necessary for nuisance rejection, together with checks that the stated mechanism is the cause (Section~\ref{sec:why}).
+    \item A detector-guided vision-language pipeline evaluated on the full external DiffSpot benchmark with its official judge, and a stage-by-stage analysis of where correct reports are lost (Section~\ref{sec:diffspot}).
+\end{itemize}
+All code, frozen configurations, per-model results and a one-command setup are in our repository: \repo.
+
+% ---------------------------------------------------------------------
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\footnotesize,
+    box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=1.0cm},
+    det/.style={box, fill=blue!7, draw=blue!55!black},
+    vlm/.style={box, fill=orange!12, draw=orange!70!black},
+    ev/.style={box, fill=gray!8, draw=gray!70, dashed},
+    flow/.style={-{Stealth[length=2mm]}, thick},
+    train/.style={-{Stealth[length=2mm]}, thick, dashed, blue!60!black},
+    evalf/.style={-{Stealth[length=2mm]}, thick, dotted, gray!70!black}]
+  % row 1: detector
+  \node (ref) at (1.3, 0.55) {\includegraphics[width=2.5cm]{figures/img/hi_ref.png}};
+  \node[font=\scriptsize, anchor=south] at (ref.north) {expected $x^{\mathrm{ref}}$ (before)};
+  \node (cand) at (1.3,-0.75) {\includegraphics[width=2.5cm]{figures/img/hi_font_weight.png}};
+  \node[font=\scriptsize, anchor=south] at (cand.north) {actual $x^{\mathrm{cand}}$ (after)};
+  \node[det, minimum height=2.1cm, text width=1.7cm] (enc) at (4.25,-0.1) {encoder $\phi$\\[2pt]{\scriptsize one set of weights, applied to both images}};
+  \node[det, text width=2.3cm] (fuse) at (7.0,-0.1) {fusion per location\\$[f,\,g,\,|f{-}g|,\,f{\odot}g]$};
+  \node[det, text width=2.3cm] (head) at (9.9,-0.1) {detector head $h$\\score $s$, change map $m$};
+  \node[det, text width=2.1cm] (box) at (12.75,-0.1) {one box $b$\\and point $p$};
+  \draw[flow] (ref.east) -- (enc.west |- ref.east);
+  \draw[flow] (cand.east) -- (enc.west |- cand.east);
+  \draw[flow] ([yshift=4pt]enc.east) -- node[above, font=\scriptsize]{$f$} ([yshift=4pt]fuse.west);
+  \draw[flow] ([yshift=-4pt]enc.east) -- node[below, font=\scriptsize]{$g$} ([yshift=-4pt]fuse.west);
+  \draw[flow] (fuse) -- (head);
+  \draw[flow] (head) -- (box);
+  % training signal
+  \node[box, fill=blue!3, draw=blue!40, minimum height=0.7cm, text width=6.2cm] (data) at (8.45,1.75)
+     {training pairs: CSS regression ($y{=}1$), benign browser render ($y{=}0$), identical re-render ($y{=}0$)};
+  \draw[train] (data.south -| head) -- node[right, font=\scriptsize]{loss $\mathcal{L}$} (head.north);
+  \draw[evalf] (box.north) -- ++(0,1.25) node[above, font=\scriptsize, text=gray!70!black, align=center]{Test 1: detection,\\pointing, IoU};
+  % row 2: VLM
+  \node[vlm, text width=3.6cm] (kimi) at (11.95,-2.75) {VLM (Kimi K2.5)\\{\scriptsize inputs: both full pages + aligned crops at $b$}\\decision: accept / reject};
+  \node[box, fill=green!6, draw=green!45!black, text width=3.4cm] (out) at (7.0,-2.75) {report\\{\scriptsize accept: description $d$ and box $b$}\\{\scriptsize reject: ``no difference''}};
+  \node[ev, text width=2.6cm] (judge) at (2.6,-2.75) {official judge\\(gpt-oss-120b)\\{\scriptsize correct / partial / missed}};
+  \draw[flow] (box.south) -- node[right, font=\scriptsize]{crop at $b$} (box.south |- kimi.north);
+  \draw[flow] (cand.south) -- ++(0,-0.45) -| node[pos=0.25, above, font=\scriptsize]{full-page overviews} ([xshift=-1.1cm]kimi.north);
+  \draw[flow] (kimi) -- (out);
+  \draw[evalf] (out) -- node[above, font=\scriptsize]{Test 2} (judge);
+  % legend
+  \node[anchor=west, font=\scriptsize] at (0.0,-3.85) {%
+    \tikz[baseline=-0.5ex]\draw[flow] (0,0)--(0.6,0); computation at inference\qquad
+    \tikz[baseline=-0.5ex]\draw[train] (0,0)--(0.6,0); training signal only\qquad
+    \tikz[baseline=-0.5ex]\draw[evalf] (0,0)--(0.6,0); evaluation only};
+\end{tikzpicture}}
+\caption{Overview of the detector-guided pipeline. A Siamese detector applies one encoder to the expected and actual screenshots, fuses the two feature maps at each location and outputs a regression score and a change map, from which one box is drawn. During training, benign cross-browser renders are explicit negatives. A vision-language model receives both full pages and aligned crops at the box, decides whether a change is present and describes it; it cannot move the box. Solid arrows are computation at inference, the dashed arrow is used only in training, and dotted arrows only in evaluation.}
+\label{fig:overview}
+\end{figure}
+
+% =====================================================================
+\section{Background and Related Work}
+\label{sec:related}
+
+Our detectors are Siamese networks built on DINOv2/v3~\citep{oquab2024dinov2,simeoni2025dinov3}, CLIP~\citep{radford2021clip}, SigLIP~\citep{zhai2023siglip}, the SAM~2 image encoder~\citep{ravi2024sam2} and ConvNeXt~\citep{liu2022convnext}, plus FC-Siam-diff~\citep{daudt2018fully}. The language stage uses the vision-language model (VLM) Kimi K2.5~\citep{kimi2026k25}.
+
+\textbf{Visual regression and UI display issues.} \citet{tanno2020region} detect essential differences between screenshots by matching regions, so that content that only moved is not reported as a change. Owl Eyes~\citep{liu2020owl} and Nighthawk~\citep{liu2022nighthawk} detect and localise display issues in single mobile screenshots. These systems use a single screenshot or hand-designed matching. We instead learn a paired comparison and train it explicitly to ignore cross-browser rendering variation.
+
+\textbf{Change detection networks.} FC-Siam-diff~\citep{daudt2018fully}, BIT~\citep{chen2022bit} and ChangeFormer~\citep{bandara2022changeformer} segment changes between satellite images, where seasonal and lighting changes play the role of nuisance. We reuse FC-Siam-diff, change its output from a binary mask to a 14-way per-pixel label (no regression or one of 13 CSS operators), and add a loss weight for browser noise.
+
+\textbf{UI-specific representations.} UIClip~\citep{wu2024uiclip} adapts CLIP to score the design quality of a single UI screenshot. We use its weights as a Siamese encoder over aligned tiles and compare them with CLIP and SigLIP to test whether UI-specific pretraining helps reject browser noise.
+
+\textbf{Describing UI changes with language.} DiffSpot~\citep{zhang2026diffspot} is a benchmark of 4,400 rendered web-page pairs with fine-grained controlled mutations and identical controls. A VLM lists every difference and a gpt-oss-120b judge~\citep{openai2025gptoss} grades the answer. WUICC-bench~\citep{zhang2026beyond} studies change captioning for web-UI regression testing. Both evaluate VLMs on full image pairs. We use DiffSpot's official judge and scoring, but feed the VLM a region proposed by a trained detector, and we report detection, localisation, acceptance and description separately so that the stage responsible for each loss is visible.
+
+\textbf{Data source.} Design2Code~\citep{si2024design2code} provides 484 real-world webpages with self-contained HTML, which we mutate and render with Playwright.
+
+% =====================================================================
+\section{Problem Formulation}
+\label{sec:problem}
+
+An input is a pair $(x^{\mathrm{ref}}, x^{\mathrm{cand}})$ of full-page screenshots, each $H\times W\times 3$ with $W=1280$ and variable height, labelled \textsc{regression}, \textsc{benign} or \textsc{same}. \textsc{regression} means that one CSS property of one element was changed and the change is visible, \textsc{benign} means that the same HTML was rendered by a different browser engine, and \textsc{same} means that it was rendered again by the same engine. A regression also carries an operator $t \in \mathcal{T}$ ($|\mathcal{T}|=13$) and a target box $B^{*}$: the bounding box of changed pixels, or the edited element's new box when the edit reflows the layout. A detector outputs a score $s\in[0,1]$, optionally a point $p$, a box $b$ and an operator $\hat t$. The detection goal is $s$ high for regressions and low for both negative classes. Since \textsc{same} pairs are trivially separable when they are pixel-identical, our main detection metric is the AUROC of regressions against \textsc{benign} pairs, together with the fraction of benign pairs flagged at the threshold that catches 95\% of regressions (benign FPR@95R). Pointing is $\mathbb{1}[p\in B^{*}]$ and localisation uses $\mathrm{IoU}(b,B^{*})$.
+
+The full system also outputs a decision $a\in\{\text{accept},\text{reject},\text{unsure}\}$ and a description $d$. DiffSpot's judge labels $d$ \emph{correct}, \emph{partial} or \emph{missed} against the reference description and separately lists hallucinated claims. Description recall is the fraction of the 3,900 changed pairs judged correct, and overall accuracy adds the identical pairs answered ``no difference'' and divides by all 4,400 pairs; a partial verdict counts as incorrect. We add a joint measure, the fraction of changed pairs whose description is correct \emph{and} whose retained box has $\mathrm{IoU}\ge 0.5$ with DiffSpot's target element.
+
+% =====================================================================
+\section{Data}
+\label{sec:data}
+
+\textbf{Design2Code-derived pairs (training and validation).} Each of the 484 Design2Code pages is rendered at a 1280\,px viewport as a full-page screenshot in Chromium (the reference). For every page we sample one target element per operator and apply one CSS change at a random magnitude (small, medium or large) with a seeded generator (seed 490). The 13 operators fall into five families: typography (font size, font weight, line height, letter spacing), colour (text and background colour), appearance (opacity), shape (border width, border radius) and layout (padding, margin, position, width). A mutation is rejected and resampled if it changes fewer than 60 pixels or, for non-layout operators, if the changed area exceeds six times the target element's area. The same HTML is rendered again in Chromium (\textsc{same}) and in Firefox and WebKit (\textsc{benign}). Every candidate is paired with the Chromium reference. Appendix~\ref{app:ops} lists the magnitudes per operator.
+
+\textbf{Audit and split.} 25 of the 484 \textsc{same} pairs were not pixel-identical (10 with content differences and 15 with height differences of 1--30\,px), which shows that a same-engine re-render is not always deterministic. Most content differences are differences in page state rather than in rendering: a focused input field, a cookie banner, or an image that had not loaded. Such a pair is neither a regression nor a browser difference, and because the reference screenshot can itself be in the deviating state (on page \texttt{d2c\_062}, only the reference and the Firefox render show a focus ring), it contaminates every pair derived from the page. Two others are uniform colour shifts of a solid region, which are indistinguishable from our colour regressions, so relabelling them \textsc{benign} would teach the detector to ignore exactly the changes it finds hardest. We therefore exclude these pages with all of their pairs; Appendix~\ref{app:audit} lists them by cause. The remaining 459 pages are split by page with seed 490 into 390 training and 69 validation pages, so that no derivative of a validation page is seen in training. No separate internal test split exists; the external benchmark below plays that role. Table~\ref{tab:data} summarises the splits and Figure~\ref{fig:data} shows examples.
+
+\begin{table}[t]
+\centering
+\caption{Datasets. Design2Code-derived pairs are used for training and model selection; DiffSpot is used once, for frozen external evaluation.}
+\label{tab:data}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+ & Pages & Regression & Benign & Same & Use \\
+\midrule
+Design2Code-derived, all & 484 & 5,819 & 968 & 484 & --- \\
+\quad training split & 390 & 4,739 & 780 & 390 & train detectors (5,909 pairs) \\
+\quad validation split & 69 & 826 & 138 & 69 & checkpoint and threshold selection \\
+\quad excluded (non-identical \textsc{same}) & 25 & 254 & 50 & 25 & removed \\
+\midrule
+DiffSpot (pinned revision \texttt{c6dd79d5}) & --- & 3,900 & --- & 500 & external test only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}r c c c@{}}
+ & {\scriptsize expected (Chromium)} & {\scriptsize actual} & {\scriptsize $|$difference$|$, dark = changed} \\
+{\scriptsize\begin{tabular}[c]{@{}r@{}}regression\\font weight 400$\to$800\\2,107 px changed\end{tabular}} &
+\raisebox{-.4\height}{\includegraphics[width=0.29\textwidth]{figures/img/hi_ref.png}} &
+\raisebox{-.4\height}{\includegraphics[width=0.29\textwidth]{figures/img/hi_font_weight.png}} &
+\raisebox{-.4\height}{\includegraphics[width=0.29\textwidth]{figures/img/hi_font_weight_diff.png}} \\[9pt]
+{\scriptsize\begin{tabular}[c]{@{}r@{}}regression\\text colour black$\to$brown\\1,386 px changed\end{tabular}} &
+\raisebox{-.4\height}{\includegraphics[width=0.29\textwidth]{figures/img/hi_ref.png}} &
+\raisebox{-.4\height}{\includegraphics[width=0.29\textwidth]{figures/img/hi_text_color.png}} &
+\raisebox{-.4\height}{\includegraphics[width=0.29\textwidth]{figures/img/hi_text_color_diff.png}} \\[9pt]
+{\scriptsize\begin{tabular}[c]{@{}r@{}}benign\\Firefox render\\363,895 px changed\end{tabular}} &
+\raisebox{-.4\height}{\includegraphics[width=0.29\textwidth]{figures/img/hi_ref.png}} &
+\raisebox{-.4\height}{\includegraphics[width=0.29\textwidth]{figures/img/hi_firefox.png}} &
+\raisebox{-.4\height}{\includegraphics[width=0.29\textwidth]{figures/img/hi_firefox_diff.png}} \\
+\end{tabular}
+\caption{Inputs and labels from one Design2Code page (header region, re-rendered at 3$\times$ scale for legibility; pixel counts are from the full-page dataset renders, and the Chromium re-render of this page changes 0 pixels). The Firefox render differs almost everywhere along glyph edges yet is labelled benign, while the text-colour regression changes fewer pixels with lower intensity. A detector has to rank the second row above the third.}
+\label{fig:data}
+\end{figure}
+
+\textbf{DiffSpot (external test).} DiffSpot~\citep{zhang2026diffspot} contains 3,900 changed pairs (13 operators $\times$ 300, split evenly into easy, medium and hard tiers) and 500 identical pairs, each 1280$\times$800. Its operators overlap only partly with ours: 2,616 changed pairs map to one of our types (for example \texttt{rounded}$\to$border radius), while text replacement, gradients, justification and DiffSpot's border operator have no exact counterpart. All pairs are evaluated; only the supplementary type metric is restricted to the mapped subset. We give model code only the image pairs; mutation labels, target boxes and reference descriptions are read only by the scorer. DiffSpot's identical pairs are pixel-identical, so the benchmark does not test robustness to browser differences.
+
+% =====================================================================
+\section{Model Architecture}
+\label{sec:model}
+
+All four detector families follow Figure~\ref{fig:overview}: the encoder maps the two screenshots to feature maps $f$ and $g$, and the comparison common to every family is the absolute feature difference
+\begin{equation}
+d(u) = \bigl|\,f(u) - g(u)\,\bigr| \quad \text{for each spatial location } u,
+\label{eq:absdiff}
+\end{equation}
+which is zero wherever the two pages look identical to the encoder. A small trained head turns these differences into a regression score and a change map, from which one box is drawn. The families differ in the encoder, in which parts are trained, and in how a tall page is tiled (Appendix Table~\ref{tab:models}). Each was developed by a different team member, but all are trained on the same 390 pages, and each checkpoint and threshold is selected on the same 69 validation pages. The questions each family investigates are the following.
+
+\textbf{DINOv2/v3: are general self-supervised features enough?} The DINO encoders stay frozen. We compare a training-free baseline that scores a page directly by its feature distance (condition A) with a small trained head on top of the frozen features, trained either with benign pairs as negatives (B) or with only identical pairs as negatives (C). B and C are matched in every other respect, including the regression examples and the number of updates, so any difference between them is due to the benign negatives.
+
+\textbf{UIClip, CLIP and SigLIP: does UI-specific pretraining help?} UIClip is CLIP fine-tuned on web pages with injected design defects. We use it, plain CLIP and SigLIP as Siamese encoders over aligned page tiles, either frozen or with the last four blocks fine-tuned, and also train a UIClip model without benign pairs. We added a \emph{self-calibration} step: the head's score for a pair is offset by its score for the reference compared with itself. An identical pair then always receives the same score whatever the page content, which fixes an early model that scored identical pages anywhere between 0.001 and 0.995.
+
+\textbf{ConvNeXt and SAM~2: does end-to-end training of a general encoder work?} ConvNeXt-Tiny and the SAM~2 Hiera-Tiny image encoder are trained fully on our pairs and score overlapping 512\,px tiles of the page (stride 384\,px); the highest-scoring tile is the box. ConvNeXt is trained with and without benign pairs, as in the DINO ablation.
+
+\textbf{FC-Siam-diff: can a change-detection network learn which changes matter?} FC-Siam-diff~\citep{daudt2018fully} was designed for satellite images and outputs a change mask. We changed its training target so that each changed pixel is labelled either with one of the 13 CSS change types or as ``not a regression'', and we gave changed pixels in benign pairs a higher loss weight, so that flagging browser noise costs as much as missing an edit. At inference, pixels that are identical in both screenshots are never flagged, and when no pixel is flagged confidently the model returns no box.
+
+\textbf{VLM verification and description.} The second stage is shared by all four detectors and is frozen before external evaluation. For each pair with a box, Kimi K2.5~\citep{kimi2026k25} receives both full pages and aligned crops around the box. The prompt (Appendix~\ref{app:prompt}) states that the proposal is a hypothesis, asks Kimi to accept, reject or mark the region unsure, and for an accepted change asks for the affected element and visible change in plain English. Kimi never sees mutation labels, target boxes or the detector's predicted type, and it can keep or drop the box but not move it. Calls use temperature 0 with thinking disabled. A pair without a box is answered ``No differences identified'' without a call.
+
+\textbf{How this differs from prior approaches.} DiffSpot evaluates a VLM on the full pair with an instruction to list every difference; change-detection networks output a mask with no description. Our pipeline restricts the VLM to one region selected by a detector trained to ignore browser noise, and makes the VLM's decision explicit. This lets us measure separately whether a failure comes from detection, localisation, acceptance or description.
+
+\textbf{Implementation.} The repository (\repo) contains the package, training and prediction scripts, API runners, notebooks and every result in this report. All models share one prediction format and scorer, and each external configuration was frozen with checkpoint, dataset, prompt and scorer hashes before any DiffSpot output existed. Appendix~\ref{app:impl} lists the major implementation decisions and the parts that remain incomplete.
+
+% =====================================================================
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Design2Code: learning to ignore browser differences}
+\label{sec:why}
+
+\begin{table}[t]
+\centering
+\caption{Design2Code validation (69 pages, 1,033 pairs). AUROC ranks regressions against benign browser renders; benign FPR@95R is the share of benign pairs flagged at the threshold that catches 95\% of regressions. Mean $\pm$ s.d.\ over three seeds where available.}
+\label{tab:val}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & AUROC reg.\ vs benign $\uparrow$ & Benign FPR@95R $\downarrow$ & Pointing $\uparrow$ \\
+\midrule
+Pixel difference (no training) & 0.097 & 1.000 & 0.953 \\
+DINOv2 feature distance (no training) & 0.082 & 1.000 & 0.539 \\
+\midrule
+DINOv2-B head & 0.949$\pm$0.009 & 0.263 & 0.651 \\
+DINOv3-B head & 0.915$\pm$0.011 & 0.413 & 0.599 \\
+UIClip, frozen & 0.988$\pm$0.004 & 0.014 & 0.46 \\
+UIClip, last 4 blocks tuned & 1.000$\pm$0.000 & 0.000 & 0.50 \\
+SigLIP-512, last 4 blocks tuned$^{\ast}$ & 1.000 & 0.000 & 0.61 \\
+ConvNeXt-T$^{\dagger}$ & 0.950 & 0.196 & --- \\
+SAM2 Hiera-T$^{\ast}$ & 0.992 & 0.022 & 0.077 \\
+FC-Siam-diff$^{\ast}$ & 0.725 & 0.949 & 0.937 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize $^{\ast}$One seed. $^{\dagger}$Team notebook metrics, not the shared scorer; pointing was not scored.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/benign_ablation.pdf}
+\caption{Matched ablation of benign training pairs on Design2Code validation. Each pair of bars differs only in whether benign cross-browser pairs are used as negatives. Error bars are s.d.\ over three seeds (ConvNeXt-T: one run).}
+\label{fig:benign}
+\end{figure}
+
+\textbf{Without training, pixel and feature differences rank browser noise above regressions} (AUROC 0.08--0.10 in Table~\ref{tab:val}), because a browser change alters far more of the page than one CSS edit. Every trained detector reverses this ranking.
+
+\textbf{Benign pairs are what make this work.} We hypothesised that a detector trained only on regressions and identical pairs learns the rule ``any difference is a regression'', since that rule separates its training data perfectly. Figure~\ref{fig:benign} tests this in four architectures: without benign pairs, AUROC is 0.28--0.49 and every benign pair is flagged; with them, it is 0.91--0.99. Three observations support the mechanism. In the DINO ablation, only the negative examples differ between the two conditions. The UIClip model trained without benign pairs gives every validation benign pair a score of exactly 1.0, as the rule predicts. Its validation loss rises from the first epoch while its training loss keeps falling, and it reaches a \emph{lower} training loss than the model trained with benign pairs, because its task has no hard negatives (learning curves in Appendix~\ref{app:extra}).
+
+\textbf{Other findings.} Fine-tuning the last encoder blocks matters more than the choice of backbone: tuned UIClip, CLIP and SigLIP all reach AUROC $\approx$1.0, while UI-specific pretraining helps only when the encoder is frozen (UIClip flags 4.6\% of benign pairs, CLIP 10.1\%). Self-calibration gives every identical pair exactly one score without changing the other metrics. FC-Siam-diff rejects browser noise worst (AUROC 0.725); its high pointing is inherited from the rule that unchanged pixels cannot be flagged.
+
+\subsection{DiffSpot: what transfers, and where reports are lost}
+\label{sec:diffspot}
+
+\begin{table}[t]
+\centering
+\caption{DiffSpot, all 4,400 pairs, with configurations frozen on Design2Code. Kimi alone is DiffSpot's published result with its own prompt and the full image pair, shown for context.}
+\label{tab:diffspot}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & DINOv2-B & SigLIP-512 & SAM2-B & FC-Siam-diff & Kimi alone \\
+\midrule
+Changed pairs detected (Test 1) & 0.893 & 0.965 & 0.871 & 1.000 & --- \\
+Point inside changed element & 0.954 & 0.895 & 0.338 & 0.865 & --- \\
+Mean IoU with changed element & 0.218 & 0.175 & 0.160 & 0.163 & --- \\
+\midrule
+Changed pairs Kimi accepts & 0.54 & 0.53 & 0.42 & 0.51 & --- \\
+Correct when accepted & 0.58 & 0.58 & 0.59 & 0.62 & --- \\
+Description recall (Test 2) & 0.311 & 0.307 & 0.246 & \textbf{0.315} & 0.364 \\
+Official overall accuracy & 0.389 & 0.386 & 0.332 & \textbf{0.393} & 0.422 \\
+Correct description and box IoU $\ge0.5$ & 0.049 & 0.028 & $\le$0.009$^{\ddagger}$ & 0.044 & --- \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize $^{\ddagger}$Upper bound: only 0.9\% of SAM2's boxes reach IoU $\ge0.5$ in Test 1.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/vlm_analysis.pdf}
+\caption{Where reports are lost in the VLM stage. (a) Judge verdicts for changed pairs Kimi accepted; numbers above the bars are the share of accepted descriptions with a hallucinated claim. (b) FC-Siam-diff pipeline: acceptance and correctness by size of the change. (c) Per-pixel colour change of DiffSpot pairs where FC-Siam-diff does and does not return a box; the dashed line is the median browser noise on Design2Code.}
+\label{fig:vlm}
+\end{figure}
+
+\textbf{Finding the change transfers; outlining it does not.} With thresholds chosen on Design2Code, the detectors find 87--100\% of DiffSpot's changes and flag none of its 500 identical pairs (Table~\ref{tab:diffspot}). Points land inside the changed element for up to 95\% of pairs, but mean IoU stays at 0.16--0.22, because we trained on boxes around changed pixels while DiffSpot scores against the whole element.
+
+\textbf{The language stage is the bottleneck.} Kimi accepts only 42--54\% of the proposed regions, and the boxes it rejects are as well placed as those it accepts (for FC-Siam-diff, 99.5\% vs 99.4\% on target). Once it accepts, about 60\% of its descriptions are correct whichever detector proposed the region, so the differences between pipelines come mostly from acceptance. Acceptance rises with the size of the change (47\% to 73\%, Figure~\ref{fig:vlm}b). Accepted descriptions are often inexact, and 32--44\% contain an invented difference, which DiffSpot's official score does not penalise. A recurring error is describing a consequence instead of the property, such as calling a looser line height ``truncated text'' (Appendix Figure~\ref{fig:qual}). As a result, only 3--5\% of changed pairs get both a correct description and a well-placed box, and all four pipelines stay below the published Kimi-alone recall. Our prompt asks Kimi to treat the region as a hypothesis and not to infer CSS, and thinking is disabled; both likely lower acceptance, but we did not isolate them.
+
+\textbf{FC-Siam-diff's missing boxes have the same cause on both datasets.} On Design2Code it misses most opacity and text-colour regressions, whose per-pixel change is fainter than browser noise. We predicted the same cause for its 509 DiffSpot pairs without a box, and the data confirms it: 497 are colour-type changes, and their median per-pixel change is 29 against 99 for boxed pairs, although they change a similar number of pixels (Figure~\ref{fig:vlm}c). On the pairs that do get a box, its recall is within 1.5 points of Kimi alone in every difficulty tier.
+
+\textbf{Discussion.} The results separate three capabilities that a pixel difference conflates. Rejecting browser noise can be learned, but only when the training data contains it. Finding the change transfers to an unseen benchmark without tuning. Describing the change is the weakest step, and its success depends little on which detector supplied the region. Further detector improvements would therefore change end-to-end results less than changes to the language stage, such as the prompt, reasoning mode, or letting the detector decide that a change exists and asking the VLM only to describe it. DiffSpot's identical pairs are pixel-identical, so the external benchmark does not test browser-noise rejection; that evidence comes from Design2Code. Training and inference costs are in Appendix~\ref{app:speed}.
+
+% =====================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+\textbf{Faint colour changes.} Detectors trained to ignore browser noise also learn to ignore changes whose per-pixel intensity is below that of the noise. FC-Siam-diff misses most opacity and text-colour changes on Design2Code and emits no box for 497 colour-type DiffSpot pairs. Since browser noise lies along glyph edges and a colour regression is a uniform shift over a solid area, features that describe the spatial shape of a change could separate them.
+
+\textbf{Box extent.} Every family produces boxes with low IoU against DiffSpot's element boxes, because training targets were changed-pixel boxes and the box rules (largest region, whole tile, flagged pixels) do not reason about element boundaries. Using DOM element boxes as targets, or refining the box with a segmentation decoder, are possible extensions.
+
+\textbf{Taxonomy mismatch.} Only 2,616 of DiffSpot's 3,900 changed pairs map to one of our 13 operators; text replacement, gradients and justification were never generated. Aligning the operator set with the target domain before generating data, while keeping unseen operators as a separate test, would broaden supervision.
+
+\textbf{No development stage for the VLM.} The prompt, crops and decision policy were fixed before external evaluation, and no data was reserved to compare alternatives. A page-disjoint 80/10/10 split (detector training, detector selection, pipeline development) would allow prompt and reasoning settings to be compared without touching the external benchmark. A controlled comparison of thinking on and off, holding everything else fixed, is the most direct next experiment.
+
+\textbf{Dataset shortcuts and label noise.} On Design2Code, benign renders change far more pixels than regressions, so a pixel count achieves AUROC 0.92 and models may partly learn page-level extent. Some benign pairs show genuine rendering failures (for example missing icon fonts in WebKit), so part of the reported benign FPR may be label noise. Same-engine renders were nondeterministic for 25 pages.
+
+\textbf{Evaluation scope.} Design2Code results are validation-selected; external results come from one checkpoint and one API run per family; the judge is itself a model and was not audited against human labels; and the Kimi-alone comparison is not matched. The four families also differ in resolution, budget and box rule, so the comparison is between complete pipelines.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+We asked whether neural networks can tell CSS regressions apart from browser rendering differences and report them usefully. On our generated data, they can, provided that benign cross-browser renders are part of training: the same architectures that rank browser noise above regressions without them reach AUROC 0.91--0.99 with them, across four encoder families. Frozen and evaluated on the external DiffSpot benchmark, the detectors still find 87--100\% of changes and point at the right element for most of them. Adding a VLM produces plain-English reports that are correct for about 31\% of changes in the best pipelines. The VLM's acceptance and description are the main source of loss, and faint colour changes remain the main gap on the detection side.
+
+% =====================================================================
+\section*{Individual Contributions}
+\textbf{Abuzar Ansari} led the DINOv2/v3 track: training-free baselines, frozen-backbone spatial heads, the matched benign-supervision ablation, full-page inference and the DINO DiffSpot adapter. He also implemented the DiffSpot data preparation and official scoring module, consolidated the four-model comparison and verified the DINO and FC-Siam-diff scores.
+\textbf{Abdullah Safi} led the UIClip/CLIP/SigLIP track, including tiling, self-calibration and the frozen and fine-tuned experiments, produced the team split and the exclusion of non-identical re-renders, ran the SigLIP DiffSpot evaluation, and wrote the initial benign mutation code which was integrated into the overall mutation and rendering pipeline.
+\textbf{Zehao Fan} led the team and the ConvNeXt and SAM2 track, including full end-to-end training with and without benign pairs and retraining on the team split. He built the mutation and rendering pipeline that generates the Design2Code regression pairs, and ran the SAM2 DiffSpot evaluation (Test 1 and Test 2) end-to-end.
+\textbf{Dev Vora} led the FC-Siam-diff track (typed-pixel target, browser-noise weight, page and type rules, and diagnostics), wrote the shared Kimi and judge runners, ran the FC-Siam-diff DiffSpot evaluation and its failure analysis, and prepared the reproducibility tooling.
+
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =====================================================================
+\newpage
+\appendix
+
+\section{Implementation details}
+\label{app:impl}
+The repository (\repo) contains an importable package for data loading, models and scoring; command-line scripts for training, prediction and the API runners; per-model notebooks; and curated results with every figure in this report. Major implementation decisions were the following. \textbf{Shared contracts:} every model writes one JSON line per pair with a score, optional operator, box and point in original pixel coordinates, and one scorer computes all Design2Code metrics; an output a model does not produce is reported as unavailable. \textbf{Frozen external protocol:} before any DiffSpot output existed, each family's checkpoint and threshold were selected on Design2Code validation and recorded with checkpoint, dataset, prompt and scorer hashes; nothing was tuned on DiffSpot. \textbf{Robust API runners:} the Kimi and judge runners write one line per pair as it finishes, resume after any interruption, and stop at a spending cap. \textbf{Reproducibility:} a setup script, a per-stage sanity check and a verification script that rebuilds the four-model comparison from committed reports are included.
+
+Parts remain incomplete. There is no internal held-out test split, so Design2Code numbers are validation-selected. The ConvNeXt Design2Code metrics come from the team notebook and use a different threshold rule from the shared scorer, and SAM2's DiffSpot run does not include the joint description-and-box metric. Each external result comes from one checkpoint and one API run. We did not rerun Kimi alone under DiffSpot's protocol, so the published leaderboard value serves only as context.
+
+\section{Speed and cost}
+\label{app:speed}
+DINO heads train on cached features in 161--173\,s per 2,000-update run on an RTX~4080 (peak 1.1\,GB of GPU memory); full-page DINO inference runs at about 0.45 (DINOv2) and 0.74 (DINOv3) pairs per second. The 22 CLIP-family runs (10 epochs each) took 10\,h\,31\,min on an RTX~5070~Ti using feature caches of about 49\,GB (UIClip/CLIP) and 266\,GB (SigLIP). FC-Siam-diff took about 140\,s per pass with 96\,px squares on an RTX~4080; its final configuration uses 192\,px squares. ConvNeXt/SAM2 were trained on a Colab GPU without recorded timings. On DiffSpot, Kimi cost \$8.90 (DINOv2), \$8.99 (SigLIP), \$10.46 (SAM2) and \$6.86 (FC-Siam-diff, which needs 3,391 instead of 4,400 calls) for 10.6--14.0\,M prompt tokens, and the judge about \$1 per pipeline. The remote judge was the slowest step, taking several hours per pipeline.
+
+\section{Ethical considerations}
+Our data consists of public webpages from Design2Code rendered with network access blocked; no personal data was collected. Screenshots and descriptions were sent to commercial model APIs for the VLM and judge stages. An automated report can be wrong in ways that look authoritative: about a third of accepted descriptions contained an invented difference. A deployed system should therefore present the region and images alongside the text and leave the final decision to the engineer.
+
+\section{Model summary and qualitative examples}
+\begin{table}[h]
+\centering
+\caption{Detector families. ``Trained'' lists the parameters updated on our data. Input sizes are at native page scale unless stated.}
+\label{tab:models}
+
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & Encoder $\phi$ & Trained & Input unit & Box rule \\
+\midrule
+DINO & DINOv2-B/14, DINOv3-B/16 & head only & 448\,px windows & rule on averaged map \\
+CLIP family & UIClip, CLIP B/32, SigLIP-512 & heads (+ last 4 blocks) & 224/512\,px tiles & largest change region \\
+ConvNeXt/SAM2 & ConvNeXt-T, SAM2 Hiera-T & full network & 512\,px tiles, stride 384 & highest-scoring tile \\
+FC-Siam-diff & U-Net (from scratch) & full network & full page & all flagged pixels \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}cc p{0.42\textwidth}@{}}
+{\scriptsize expected} & {\scriptsize actual} & \\
+\raisebox{-.5\height}{\includegraphics[width=0.27\textwidth]{figures/img/ds_payemi_ref.png}} &
+\raisebox{-.5\height}{\includegraphics[width=0.27\textwidth]{figures/img/ds_payemi_cand.png}} &
+{\scriptsize \textbf{Reference:} the corners of the ``PAY EMI'' button became less rounded.\newline
+\textbf{Kimi (accept):} ``The PAY EMI button has changed from having rounded corners to having sharp/square corners.''\newline
+\textbf{Judge:} correct.} \\[18pt]
+\raisebox{-.5\height}{\includegraphics[width=0.27\textwidth]{figures/img/ds_nevis_ref.png}} &
+\raisebox{-.5\height}{\includegraphics[width=0.27\textwidth]{figures/img/ds_nevis_cand.png}} &
+{\scriptsize \textbf{Reference:} the line spacing of the heading ``My Nevis Travel Guide\ldots'' became looser.\newline
+\textbf{Kimi (accept):} ``The article title \ldots has been truncated in Image B. In Image A, the full title appears as three lines \ldots''\newline
+\textbf{Judge:} missed (Kimi describes a consequence of the change).} \\
+\end{tabular}
+\caption{Qualitative DiffSpot examples from the FC-Siam-diff pipeline (crops enlarged $2\times$). Top: a subtle shape change of under a hundred pixels described correctly. Bottom: the box is on the changed element, but Kimi reports a consequence of the line-height change.}
+\label{fig:qual}
+\end{figure}
+
+\section{Mutation operators}
+\label{app:ops}
+\begin{table}[h]
+\centering
+\small
+\caption{Operators and magnitudes used to generate regressions (small / medium / large). $f$ is a multiplicative factor applied in a random direction; $\Delta$ is an additive change.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Family & Operator & Change \\
+\midrule
+Typography & font size, line height & $\times f$ or $\div f$, $f\in\{1.12, 1.3, 1.6\}$ \\
+ & font weight & $\pm$100 / 200 / 400 (clamped to 100--900) \\
+ & letter spacing & $\pm$0.6 / 1.5 / 3.5\,px \\
+Colour & text, background colour & hue shift 0.04 / 0.12 / 0.30, lightness shift 0.06 / 0.14 / 0.28 \\
+Appearance & opacity & $\times(1-0.15)$ / $(1-0.35)$ / $(1-0.65)$ \\
+Shape & border radius & $+4$ / 10 / 24\,px (only elements with a visible box) \\
+ & border width & $+1$ / 2 / 4\,px, or a new border of that width \\
+Layout & padding (all sides), margin (top or left) & $+3$ / 8 / 20\,px \\
+ & position & translate by 3 / 8 / 20\,px \\
+ & width & $\div f$ (shrink only) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Excluded pages}
+\label{app:audit}
+Table~\ref{tab:audit} lists the 25 Design2Code pages whose Chromium re-render (\textsc{same}) was not pixel-identical to the reference, grouped by the cause of the difference. Each page is excluded with all of its pairs. Causes were assigned by inspecting the reference and re-render side by side.
+\begin{table}[h]
+\centering
+\small
+\caption{Pages excluded from the split, by cause of the non-identical re-render. Page IDs omit the \texttt{d2c\_} prefix.}
+\label{tab:audit}
+\begin{tabular}{@{}lrp{0.45\linewidth}@{}}
+\toprule
+Cause & Pages & Page IDs \\
+\midrule
+Page height differs by 1--30\,px & 15 & 058, 078, 095, 144, 158, 161, 174, 193, 216, 223, 342, 372, 399, 407, 470 \\
+Focused input field (focus ring) & 2 & 062, 450 \\
+Cookie banner in one capture only & 1 & 106 \\
+Images not loaded in one capture & 1 & 238 \\
+Uniform colour shift of a solid region & 2 & 097, 432 \\
+Colour shift and missing text & 1 & 134 \\
+Anti-aliasing or a few pixels & 3 & 196, 461, 482 \\
+\midrule
+Total & 25 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Per-operator DiffSpot recall}
+\label{app:perop}
+\begin{table}[h]
+\centering
+\small
+\caption{Test~2 description recall by DiffSpot operator (300 changed pairs each).}
+\begin{tabular}{@{}lcccc|lcccc@{}}
+\toprule
+Operator & DINOv2 & SigLIP & SAM2 & FC-Siam & Operator & DINOv2 & SigLIP & SAM2 & FC-Siam \\
+\midrule
+justify & 0.48 & 0.50 & 0.46 & 0.70 & line height & 0.24 & 0.22 & 0.11 & 0.24 \\
+text & 0.55 & 0.56 & 0.53 & 0.59 & colour & 0.29 & 0.30 & 0.27 & 0.24 \\
+letter spacing & 0.41 & 0.44 & 0.40 & 0.46 & spacing & 0.22 & 0.19 & 0.10 & 0.24 \\
+opacity & 0.37 & 0.36 & 0.34 & 0.30 & gradient & 0.30 & 0.26 & 0.18 & 0.23 \\
+border & 0.35 & 0.35 & 0.26 & 0.26 & font size & 0.19 & 0.23 & 0.14 & 0.21 \\
+rounded & 0.26 & 0.21 & 0.14 & 0.25 & font weight & 0.19 & 0.18 & 0.14 & 0.20 \\
+ & & & & & position & 0.20 & 0.19 & 0.13 & 0.19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional training details}
+\label{app:extra}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/learning_curves.pdf}
+\caption{Training and validation curves with and without benign pairs. (a, b) UIClip with a frozen encoder, mean over three seeds: training loss falls in both conditions, while the model trained without benign pairs sees its validation loss rise from 7.2 to 48 and its validation AUROC stay below 0.5. (c) DINOv2 head: training loss (lines) and validation AUROC at saved checkpoints (squares).}
+\label{fig:learning}
+\end{figure}
+
+Training loss falls for every model whether or not benign pairs are present, while validation discrimination depends on them. For the CLIP family, total validation loss is lowest at epochs 5--7; the later rise comes from the change-type head, while the detection losses still decrease, so we keep the checkpoint with the best validation AUROC. DINO heads show no validation downturn within 2,000 updates (DINOv2-B AUROC 0.870, 0.924 and 0.949 at 500, 1,000 and 2,000). FC-Siam-diff's training loss falls from 1.07 to 0.85 over 50 passes while its validation loss stays near 0.15.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/diffspot_results1.pdf}
+\caption{DiffSpot results for the four pipelines. (a) Share of the 3,900 changed pairs that pass each stage (stages are not nested, because Kimi receives every proposed box regardless of the detector's threshold). (b) Description recall by difficulty tier.}
+\label{fig:diffspot}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fc_siam_loss.png}
+\caption{FC-Siam-diff training and validation loss per pass (final run). The dashed line marks the checkpoint with the best validation pixel F1 (pass 33).}
+\end{figure}
+
+FC-Siam-diff required three full runs. The first diverged because a failed Firefox render was a single flat colour, which made per-image normalisation divide by zero; blank renders were removed. The second flagged 98\% of benign changed pixels and collapsed onto three predicted operators; this motivated the browser-noise weight, the 192\,px squares and the rule that moved content receives no label. The final run on the team split gave the results reported here. For the CLIP family, an early version without self-calibration flagged 3 of 73 identical pairs; two remaining flags after calibration led to the discovery of the 25 non-identical re-renders.
+
+\section{VLM prompt}
+\label{app:prompt}
+\begin{quote}\small\ttfamily
+Compare the expected webpage (Image A) with the actual webpage (Image B). You receive both page overviews and aligned, unmarked crops around one detector-proposed region. A proposal is a hypothesis, not evidence of a defect. Decide whether that region contains a visible change. Do not invent differences or infer hidden CSS, intent, severity, or numeric dimensions from the images. Keep expected/actual order and describe only what the screenshots support.\\[3pt]
+Return a JSON object with: decision: "accept", "reject", or "unsure"; description: for accept, identify the affected element and visible change, including direction when observable, in plain English; for reject or unsure, exactly "No differences identified."\\[3pt]
+Do not return coordinates or modify the detector's box. Do not assume a change exists. If the evidence is insufficient, return unsure. Dataset identifiers, mutation labels, ground-truth boxes and reference descriptions are not inputs.
+\end{quote}
+
+\end{document}

@@ -289,7 +289,7 @@ this table alone does not establish why the heads miss a location.
 - DiffSpot remains deferred. Do not claim external generalization or begin
   another tuning round merely to improve the reported validation comparison.
 
-See [the student guide](../../dino-experiments-explained.md),
+See [the student guide](../../research/dino-experiments-explained.md),
 [the baseline protocol](fullpage-run.md), and [the training protocol](head-runs.md).
 
 ## Verified box-localization extension (2026-11-16)

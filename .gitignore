@@ -43,3 +43,15 @@ debug.log
 node_modules/
 apps/web/public/demo/
 apps/web/tsconfig.tsbuildinfo
+
+# Local LaTeX build products for the supplied Overleaf project
+docs/reports/final/*.aux
+docs/reports/final/*.bbl
+docs/reports/final/*.blg
+docs/reports/final/*.fdb_latexmk
+docs/reports/final/*.fls
+docs/reports/final/*.log
+docs/reports/final/*.out
+docs/reports/final/*.synctex.gz
+docs/reports/final/*.xdv
+docs/reports/final/neurips_2026.pdf

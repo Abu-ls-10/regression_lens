@@ -3,7 +3,7 @@
 Latest: [reported full-page A/B/C validation results](trained-validation-results.md).
 
 For a student-friendly explanation of A/B/C, the training logs, run counts and
-evaluation metrics, see [Understanding the DINO experiments](../../dino-experiments-explained.md).
+evaluation metrics, see [Understanding the DINO experiments](../../research/dino-experiments-explained.md).
 
 ## 2026-11-14: one font-size trio, frozen DINOv2
 

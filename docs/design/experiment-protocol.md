@@ -9,7 +9,7 @@ This protocol keeps model comparisons meaningful while the implementation evolve
 The committed team split is 390 training and 69 validation source pages,
 with 25 excluded pages. No internal test partition exists. Preserve the
 manifest and label checkpoint/threshold selection as validation-selected.
-See [DINO run controls](results/dino/head-runs.md).
+See [DINO run controls](../results/dino/head-runs.md).
 
 - Build train and validation partitions from Design2Code-derived data. An internal test partition is optional (ADR 0005).
 - Partition by source webpage, never by screenshot pair.
@@ -21,7 +21,7 @@ See [DINO run controls](results/dino/head-runs.md).
   Its prediction fields, judge reducer and metrics follow pinned official DiffSpot code.
 - Keep all native operators and no-diff controls. Only supplementary closed-set type
   scoring may use an explicitly mapped subset. Detector-only scores are not official
-  description scores. See [ADR 0007](adr/0007-frozen-full-diffspot-benchmark.md).
+  description scores. See [ADR 0007](../adr/0007-frozen-full-diffspot-benchmark.md).
 - Any change informed by DiffSpot results starts a new declared exploratory round;
   it no longer qualifies as untouched external evaluation.
 

@@ -7,7 +7,7 @@
 This retrospective distinguishes practical constraints, observed limitations,
 and improvements proposed with hindsight. It does not modify the completed
 experiments, original split, frozen configurations, or evaluation protocol.
-The [shared results](results/diffspot/README.md) and
+The [shared results](../results/diffspot/README.md) and
 [research framing](research-framing.md) provide the corresponding evidence.
 
 ## 1. Align visual-property coverage before generating the training dataset
@@ -22,7 +22,7 @@ have a supported Design2Code type mapping and 1,284 do not. All pairs remain in
 detection, localization and description evaluation; only supplementary type
 classification is restricted to the mapped subset.
 
-The [versioned taxonomy](../src/regression_lens/data/diffspot_taxonomy_v1.json)
+The [versioned taxonomy](../../src/regression_lens/data/diffspot_taxonomy_v1.json)
 records these decisions. For example:
 
 | Relationship | Example | Consequence |
@@ -250,11 +250,11 @@ Suggested discussion wording:
   approving taxonomy regeneration, new partitions, reasoning changes or retraining.
 - The completed 390/69 split and frozen results remain authoritative. Any adopted
   split or label change requires a new version and the project's ADR procedure.
-- [Taxonomy and benchmark workflow](diffspot-benchmark.md).
-- [Original split and evaluation protocol](experiment-protocol.md).
-- [Shared four-track results and comparability](results/diffspot/README.md).
-- [DINO text, cost and component evidence](results/diffspot/dino/README.md).
-- [Kimi run settings and usage](results/diffspot/dino/kimi_run.json).
-- [Judge metadata](results/diffspot/dino/judge-metadata.json) and
-  [recorded judge-provider/cost summary](results/diffspot/dino/text_quality.json).
-- [Original FC-Siam mapping and serving notes](models/fc_siam_diff/diffspot-mapping.md).
+- [Taxonomy and benchmark workflow](../guides/diffspot-benchmark.md).
+- [Original split and evaluation protocol](../design/experiment-protocol.md).
+- [Shared four-track results and comparability](../results/diffspot/README.md).
+- [DINO text, cost and component evidence](../results/diffspot/dino/README.md).
+- [Kimi run settings and usage](../results/diffspot/dino/kimi_run.json).
+- [Judge metadata](../results/diffspot/dino/judge-metadata.json) and
+  [recorded judge-provider/cost summary](../results/diffspot/dino/text_quality.json).
+- [Original FC-Siam mapping and serving notes](../models/fc_siam_diff/diffspot-mapping.md).
