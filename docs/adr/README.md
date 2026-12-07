@@ -29,6 +29,7 @@ Architecture Decision Records (ADRs) preserve consequential research and enginee
 | [0006](0006-posthoc-dino-box-localization.md) | Add DINO heatmap-derived boxes as a separate validation extension | Accepted |
 | [0007](0007-frozen-full-diffspot-benchmark.md) | Freeze four Design2Code-selected pipelines; evaluate full DiffSpot with official scoring | Accepted |
 | [0008](0008-interactive-research-demo.md) | Static research showcase with four live adapters and recorded benchmark replay | Accepted; release gates remain |
+| [0009](0009-owner-sponsored-gpu-gateway.md) | Server-side owner-sponsored GPU access with shared limits | Accepted |
 
 ## Template
 

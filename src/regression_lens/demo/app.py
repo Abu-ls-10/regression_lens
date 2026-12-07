@@ -32,9 +32,12 @@ def build(service):
         gpu_infer = spaces.GPU(duration=60)(gpu_infer)
 
     def infer(pair_id, model_id, request: gr.Request):
-        pair = service.pair(pair_id, request.session_hash)
-        with gpu_lock:
-            result = gpu_infer(pair["images"], pair_id, model_id)
+        try:
+            pair = service.pair(pair_id, request.session_hash)
+            with gpu_lock:
+                result = gpu_infer(pair["images"], pair_id, model_id)
+        except ValueError as error:
+            raise gr.Error(str(error)) from None
         # ZeroGPU executes in a worker. Retain the returned evidence in the
         # Gradio process so a subsequent CPU-only Kimi call can retrieve it.
         service.remember(result, request.session_hash)
@@ -66,6 +69,10 @@ def build(service):
         import urllib.error
 
         try:
+            if callable(getattr(service, "verify_remote", None)):
+                return service.verify_remote(
+                    pair_id, prediction_id, code, request.session_hash
+                )
             return verify_one(
                 service, pair_id, prediction_id, code, request.session_hash
             )

@@ -482,6 +482,66 @@ test("quota failures preserve completed evidence and mark pending models as not 
   ).toBeVisible();
 });
 
+test("sponsored GPU access works without visitor tokens and reports shared limits", async ({
+  page,
+}) => {
+  await page.route("**/src/api.ts", (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: `
+      export const supportsHuggingFaceAuth = () => true;
+      export const hasHuggingFaceToken = () => false;
+      export const setHuggingFaceToken = () => {throw Error("Visitor tokens are unnecessary");};
+      export const handle_file = file => file;
+      let attempts = 0;
+      export async function call(endpoint, params) {
+        if (endpoint === "/capabilities") return {
+          runtime:"sponsored-gateway", device:"cuda", verification_configured:false,
+          capture_available:false, gpu_sponsored:true,
+          gpu_access:{available:true, reason:null, remaining_calls:100-attempts, daily_calls:100, session_calls:8, calls_per_minute:4},
+          models:["dino","fc_siam_diff","siglip","sam2"].map(id=>({id, available:true})),
+        };
+        if (endpoint === "/prepare_pair") return {pair_id:"test-pair", changed_pixel_fraction:0};
+        if (endpoint === "/predict_one") { attempts++; return {
+          model_id:params[1], score:0, threshold:0.7, detected:false,
+          box:null, point:null, prediction_id:params[1],
+        }; }
+      }
+    `,
+    }),
+  );
+  await page.goto("/playground");
+  await page.getByRole("button", { name: "Connect inference" }).click();
+  await expect(
+    page.getByRole("button", { name: "Shared demo GPU" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Shared GPU access" }),
+  ).toContainText("No Hugging Face account or token needed");
+  await expect(
+    page.getByRole("region", { name: "Shared GPU access" }),
+  ).toContainText("100 shared model attempts");
+  await expect(page.getByLabel("Hugging Face access token")).toHaveCount(0);
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 512;
+    c.height = 512;
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  for (const name of ["Expected screenshot", "Actual screenshot"])
+    await page.getByLabel(name, { exact: true }).setInputFiles({
+      name: "control.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(png, "base64"),
+    });
+  await page.getByRole("button", { name: "Run selected models" }).click();
+  await expect(page.locator(".model-result .result-details")).toHaveCount(4);
+  await expect(
+    page.getByRole("region", { name: "Shared GPU access" }),
+  ).toContainText("96 of 100");
+  await expect(page.getByRole("alert")).toHaveCount(0);
+});
+
 test("browser tab capture previews local pixels and releases the stream", async ({
   page,
 }) => {

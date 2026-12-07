@@ -187,7 +187,9 @@ export function Playground() {
       const c = await call<Cap>("/capabilities", []);
       setCap(c);
       if (!c.verification_configured) setPaid(false);
-      setConnection(`${c.runtime} · ${c.device}`);
+      setConnection(
+        c.gpu_sponsored ? "Shared demo GPU" : `${c.runtime} · ${c.device}`,
+      );
     } catch (error) {
       setConnection("Backend unavailable");
       setCap(null);
@@ -227,7 +229,14 @@ export function Playground() {
       const c = await call<Cap>("/capabilities", []);
       setCap(c);
       if (!c.verification_configured) setPaid(false);
-      setConnection(`${c.runtime} · ${c.device}`);
+      setConnection(
+        c.gpu_sponsored ? "Shared demo GPU" : `${c.runtime} · ${c.device}`,
+      );
+      if (c.gpu_sponsored && c.gpu_access && !c.gpu_access.available)
+        throw Error(
+          c.gpu_access.reason ||
+            "Shared GPU access is unavailable; try again later.",
+        );
       const p = await call<{ pair_id: string; changed_pixel_fraction: number }>(
         "/prepare_pair",
         [handle_file(prepared.files[0]), handle_file(prepared.files[1])],
@@ -258,22 +267,37 @@ export function Playground() {
         } catch (e) {
           const message = String(e);
           setStatus((s) => ({ ...s, [id]: message }));
-          if (/quota|exhausted/i.test(message)) {
+          if (/quota|exhausted|shared gpu/i.test(message)) {
+            const shared = Boolean(c.gpu_sponsored);
             setQuota(true);
             setStatus((statuses) => ({
               ...statuses,
-              [id]: "GPU quota exhausted",
+              [id]: shared ? "Shared GPU access paused" : "GPU quota exhausted",
               ...Object.fromEntries(
                 selected
                   .slice(selected.indexOf(id) + 1)
-                  .map((model) => [model, "Not run — GPU quota exhausted"]),
+                  .map((model) => [
+                    model,
+                    shared
+                      ? "Not run — shared GPU access paused"
+                      : "Not run — GPU quota exhausted",
+                  ]),
               ),
             }));
             setError(
-              `Hugging Face GPU quota exhausted. ${completed ? "Completed results are preserved." : "No model predictions were completed."} Use your own Hugging Face quota below, wait for it to reset, or explore the recorded Benchmark examples.`,
+              shared
+                ? `${message.replace(/^Error:\s*/, "")} ${completed ? "Completed results are preserved." : "No model predictions were completed."}`
+                : `Hugging Face GPU quota exhausted. ${completed ? "Completed results are preserved." : "No model predictions were completed."} Use your own Hugging Face quota below, wait for it to reset, or explore the recorded Benchmark examples.`,
             );
             break;
           }
+        }
+      }
+      if (c.gpu_sponsored) {
+        try {
+          setCap(await call<Cap>("/capabilities", []));
+        } catch {
+          // A usage refresh must not discard completed model evidence.
         }
       }
     } catch (e) {
@@ -495,7 +519,34 @@ export function Playground() {
             Cropping preserves alignment; it cannot undo responsive-layout
             differences caused by different browser widths.
           </p>
-          {supportsHuggingFaceAuth() && (
+          {cap?.gpu_sponsored && cap.gpu_access && (
+            <section
+              className="sponsored-access"
+              aria-label="Shared GPU access"
+            >
+              <strong>Demo GPU included</strong>
+              <p>
+                No Hugging Face account or token needed. This demo shares a
+                limited GPU allowance.
+              </p>
+              <p>
+                {cap.gpu_access.session_calls} model calls per browser session
+                per day; {cap.gpu_access.calls_per_minute} per minute across the
+                demo. Running all four models uses four calls. Cached repeats on
+                the same prepared pair do not use another call.
+              </p>
+              <p>
+                {cap.gpu_access.remaining_calls} of {cap.gpu_access.daily_calls}{" "}
+                shared model attempts remain today. Quota is checked again
+                before every call.
+              </p>
+              {cap.gpu_access.reason && <p>{cap.gpu_access.reason}</p>}
+              <a className="access-help" href="/explorer">
+                Explore recorded benchmarks <ArrowUpRight size={12} />
+              </a>
+            </section>
+          )}
+          {cap && !cap.gpu_sponsored && supportsHuggingFaceAuth() && (
             <details
               className="inference-access"
               open={quota || authenticated || undefined}

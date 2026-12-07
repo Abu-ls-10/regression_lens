@@ -692,11 +692,22 @@ select {
 .pair-preparation p {
   margin: 6px 0 0;
 }
-.inference-access {
+.inference-access,
+.sponsored-access {
   margin: 20px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 14px 0;
+}
+.sponsored-access {
+  font-size: 11px;
+  line-height: 1.7;
+}
+.sponsored-access strong {
+  color: var(--accent);
+}
+.sponsored-access p {
+  margin: 8px 0;
 }
 .inference-access summary {
   cursor: pointer;
@@ -1297,6 +1308,7 @@ td:first-child {
   .input-panel > .upload-field,
   .input-panel > .pair-preparation,
   .input-panel > .inference-access,
+  .input-panel > .sponsored-access,
   .input-panel > .small-note,
   .input-panel > .button,
   .input-panel > .paid-toggle,

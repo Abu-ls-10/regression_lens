@@ -24,7 +24,8 @@ predictions; importing these records required no inference or paid API calls.
 ## Components
 
 The [React/Vite frontend](../../apps/web/README.md) is deployed on Vercel. The
-[Gradio backend](../../apps/inference/README.md) runs on the
+[CPU gateway](sponsored-gpu.md) provides owner-sponsored access to the
+[Gradio model backend](../../apps/inference/README.md), which runs on the
 [Protected Hugging Face Space](https://huggingface.co/spaces/Abu-ls-10/RegressionLens).
 The Space exposes its app while restricting repository access. ZeroGPU quota
 and queue limits apply to inference. Signed-out requests encountered quota
@@ -53,7 +54,7 @@ npm run build
 | Install command | `npm ci` |
 | Build command | `npm run build` |
 | Output | `dist` |
-| `VITE_GRADIO_URL` | `https://abu-ls-10-regressionlens.hf.space` |
+| `VITE_GRADIO_URL` | `https://abu-ls-10-regressionlens-gateway.hf.space` for owner-sponsored access |
 
 Set the backend URL for both Production and Preview. Vite embeds it at build
 time, so redeploy after changing it. `VITE_REPLAY_URL` is an optional override
@@ -61,6 +62,11 @@ for the recorded catalog. The default points to a pinned public 14-case catalog
 in [RegressionLens-demo](https://huggingface.co/datasets/Abu-ls-10/RegressionLens-demo).
 The screenshots and upstream MIT notice are hosted separately from Git.
 The browser loads images as cases are selected.
+
+The [owner-sponsored gateway](sponsored-gpu.md) keeps the sponsor token on a
+free CPU service and forwards calls to the original GPU Space. It requires no
+Hugging Face login from visitors. The original direct endpoint remains an
+alternative for caller-funded inference. Neither endpoint is an API key.
 
 Vite copies `apps/web/public/site` into production builds. It contains the
 favicon, app icons, manifest and social preview image. Social-image URLs use
@@ -98,9 +104,10 @@ backend does not expose URL rendering; use tab capture there, or connect to
 the local capture-enabled service. Matching browser width and device scale
 before capture gives more reliable comparisons than cropping different layouts.
 
-ZeroGPU quota belongs to the authenticated caller; owning a PRO Space does
-not automatically authenticate requests from Vercel. Under **Hugging Face GPU
-access**, a visitor can supply a fine-grained token restricted to the inference
+ZeroGPU quota belongs to the authenticated caller. The gateway authenticates as
+the owner; direct Vercel-to-GPU requests do not inherit the owner's PRO account.
+On direct endpoint deployments, under **Hugging Face GPU access**, a visitor can
+supply a fine-grained token restricted to the inference
 Space. The frontend keeps it only in memory and passes it to the Gradio client
 for Hugging Face authentication. It is never placed in Vite environment values,
 browser storage or exported reports. **Forget token** or refreshing clears it.
