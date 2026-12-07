@@ -272,6 +272,104 @@ test("wipe reveals the expected and actual pixels at the visible divider", async
   ]);
 });
 
+test("mobile benchmark contains case scrolling and keeps every comparison mode usable", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const panel = (color: string) =>
+    "data:image/svg+xml," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800"><rect width="1280" height="800" fill="${color}"/></svg>`,
+    );
+  await page.route("**/demo/catalog.json", (route) =>
+    route.fulfill({
+      json: {
+        cases: Array.from({ length: 14 }, (_, i) => ({
+          id: `mobile-${i}`,
+          operator: i % 2 ? "background_color" : "font_size",
+          tier: "easy",
+          expected: panel("red"),
+          actual: panel("blue"),
+          models: Object.fromEntries(
+            ["dino", "fc_siam_diff", "siglip", "sam2"].map((id) => [
+              id,
+              {
+                prediction: {
+                  model_id: id,
+                  score: 0.9,
+                  threshold: 0.7,
+                  detected: true,
+                  box: [10, 10, 100, 100],
+                  point: [20, 20],
+                },
+                verification: {
+                  decision: "accept",
+                  description: "A button changed.",
+                  called: true,
+                },
+              },
+            ]),
+          ),
+        })),
+      },
+    }),
+  );
+  await page.goto("/explorer");
+  await expect(
+    page.getByRole("heading", { name: "Compare model evidence" }),
+  ).toBeVisible();
+  await page.getByText("All benchmark scores", { exact: true }).click();
+  for (const width of [320, 390, 700]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const mode of ["wipe", "side", "overlay", "4 models"]) {
+      await page.getByRole("button", { name: mode, exact: true }).click();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      const bounds = await page.locator(".workspace").boundingBox();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+      await expect(
+        page.getByRole("button", { name: "Zoom in", exact: true }),
+      ).toBeInViewport();
+    }
+    await page.locator(".case-list").evaluate((e) => {
+      e.scrollLeft = e.scrollWidth;
+    });
+    await expect(page.locator(".case-list button").last()).toBeInViewport();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await page.getByRole("button", { name: "wipe", exact: true }).click();
+    const slider = page.getByLabel("Expected actual wipe position");
+    await slider.fill("25");
+    await page.getByRole("button", { name: "Zoom in", exact: true }).click();
+    await expect(page.locator(".expected-layer")).toHaveCSS(
+      "clip-path",
+      "inset(0px 75% 0px 0px)",
+    );
+    const handle = page.getByRole("button", {
+      name: "Drag comparison divider",
+    });
+    await handle.scrollIntoViewIfNeeded();
+    const from = (await handle.boundingBox())!;
+    const frame = (await page.locator(".image-frame").boundingBox())!;
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(
+      frame.x + frame.width * 0.75,
+      from.y + from.height / 2,
+      { steps: 5 },
+    );
+    await page.mouse.up();
+    await expect(slider).toHaveValue(/^(74|75|76)$/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
+  }
+});
+
 test("browser uploads a real pair through the Gradio client without checkpoints or paid calls", async ({
   page,
 }) => {
