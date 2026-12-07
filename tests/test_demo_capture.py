@@ -133,7 +133,18 @@ def test_capture_proxy_rejects_private_tunnel_and_plain_http():
             thread.join(timeout=2)
 
 
-@pytest.mark.parametrize("size", [(400, 800), (1920, 2000), (512.5, 800), (True, 800)])
+@pytest.mark.parametrize("size", [(200, 800), (1920, 2000), (512.5, 800), (True, 800)])
 def test_capture_rejects_unbounded_or_invalid_viewports(size):
     with pytest.raises(ValueError, match="Viewport|viewport"):
         capture("https://example.com", *size)
+
+
+def test_mobile_capture_preserves_the_requested_viewport(monkeypatch):
+    class Connection:
+        def close(self):
+            pass
+
+    monkeypatch.setattr(module, "public_connection", lambda host: Connection())
+    monkeypatch.setattr(module, "run_worker", lambda args, env: args)
+    result = capture("https://example.com", 390, 844)
+    assert (result["width"], result["height"]) == (390, 844)

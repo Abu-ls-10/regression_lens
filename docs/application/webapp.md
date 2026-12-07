@@ -69,6 +69,51 @@ The navigation updates the page title.
 
 ## Backend installation and verification
 
+### Playground image preparation and GPU access
+
+Uploads may have different dimensions. The browser prepares a shared rectangle
+using the smaller width and height, aligned at the top-left by default. Centre
+alignment is optional. Top-left alignment suits screenshots with the same page
+origin; neither option corrects responsive layout differences or different
+device pixel ratios. Regions outside the selected crop are not evaluated.
+
+Both images receive the same reduction when needed to fit two megapixels and
+a 2,048-pixel longest content edge. Smaller dimensions receive white padding
+at the right or bottom to reach the models' 512-pixel minimum, without enlarging
+the content. Transparency is composited on white. The preview, inference and
+Kimi crops use these prepared images. Exported reports include original sizes,
+crop offsets, content/output sizes and scale; reported boxes use preview
+coordinates. This interactive preparation does not alter the frozen benchmark
+protocol, recorded outputs or model thresholds.
+
+Source uploads are bounded at 50 MB and 80 megapixels for browser resource
+use; prepared uploads retain the backend's 10 MB/two-megapixel limits. The
+original images stay in the browser; only the prepared pair is uploaded.
+
+Browser-tab capture records the visible tab frame and applies the same
+preparation as uploads. Local Playwright capture renders at the expected
+image width, bounded to 320–4,096 pixels, and captures a viewport bounded to
+two megapixels. It does not capture a full scrolling page. The hosted ZeroGPU
+backend does not expose URL rendering; use tab capture there, or connect to
+the local capture-enabled service. Matching browser width and device scale
+before capture gives more reliable comparisons than cropping different layouts.
+
+ZeroGPU quota belongs to the authenticated caller; owning a PRO Space does
+not automatically authenticate requests from Vercel. Under **Hugging Face GPU
+access**, a visitor can supply a fine-grained token restricted to the inference
+Space. The frontend keeps it only in memory and passes it to the Gradio client
+for Hugging Face authentication. It is never placed in Vite environment values,
+browser storage or exported reports. **Forget token** or refreshing clears it.
+This does not change Kimi's API key or its separate spending limits. Account
+quotas still apply; authentication does not bypass an exhausted account quota.
+See [Hugging Face's quota documentation](https://huggingface.co/docs/hub/en/spaces-api-endpoints).
+
+When a quota error occurs, completed results remain visible and pending models
+are marked as not run. The UI offers authentication and recorded benchmarks
+instead of leaving the remaining models at "Awaiting analysis."
+
+### Install selected models
+
 Install the selected artifact bundles using the
 [model handoff guide](demo-model-handoff.md), then follow the
 [GPU verification guide](demo-gpu-verification.md). The committed

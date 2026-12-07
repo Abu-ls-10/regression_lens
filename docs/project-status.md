@@ -44,6 +44,14 @@ descriptions and judge verdicts alongside the other models. The transferred
 4,400-pair files match the saved artifact hashes and aggregate counts;
 detector predictions and benchmark metrics remain unchanged.
 
+The Playground now prepares equal-sized previews from different-sized uploads
+and tab captures. Crop offsets, shared reduction and minimum-size padding are
+recorded in exported reports. URL rendering remains available through the local
+Playwright service. Optional in-memory Hugging Face authentication lets visitors
+use their own GPU quota; quota failures preserve completed predictions and mark
+pending models as not run. See the application guide for resource limits and
+capture availability. Frozen research evaluations are unchanged.
+
 Hosted Kimi has 50 lifetime attempts, four per session and four globally per
 minute, backed by a private bucket ledger and a cumulative US$10 provider cap.
 Hugging Face ZeroGPU quotas apply separately. All four models passed hosted

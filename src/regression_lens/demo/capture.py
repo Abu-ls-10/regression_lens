@@ -191,12 +191,12 @@ def capture(url, width, height):
         raise ValueError("Viewport dimensions must be whole numbers")
     width, height = int(width), int(height)
     if (
-        min(width, height) < 512
+        min(width, height) < 320
         or max(width, height) > 4096
         or width * height > 2_000_000
     ):
         raise ValueError(
-            "Use a viewport of at least 512 × 512 and at most two megapixels"
+            "Use a viewport of at least 320 × 320 and at most two megapixels"
         )
     # Fail before launching a browser if the initial host is not public.
     connection = public_connection(host)

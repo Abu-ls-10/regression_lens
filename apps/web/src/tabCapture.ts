@@ -27,9 +27,9 @@ export async function captureTab() {
     ]);
     const width = video.videoWidth;
     const height = video.videoHeight;
-    if (Math.min(width, height) < 512 || width * height > 2_000_000) {
+    if (!width || !height || width * height > 80_000_000) {
       throw Error(
-        "Resize the tab viewport to at least 512 × 512 and at most two megapixels.",
+        "The tab frame is unavailable or exceeds the 80-megapixel capture limit.",
       );
     }
     const canvas = document.createElement("canvas");
@@ -45,8 +45,8 @@ export async function captureTab() {
         "image/png",
       ),
     );
-    if (blob.size > 10 * 1024 * 1024)
-      throw Error("The screenshot is larger than 10 MB.");
+    if (blob.size > 50 * 1024 * 1024)
+      throw Error("The screenshot is larger than 50 MB.");
     return {
       file: new File([blob], "actual-browser-tab.png", { type: "image/png" }),
       metadata: {
