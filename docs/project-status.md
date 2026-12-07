@@ -44,6 +44,19 @@ descriptions and judge verdicts alongside the other models. The transferred
 4,400-pair files match the saved artifact hashes and aggregate counts;
 detector predictions and benchmark metrics remain unchanged.
 
+The Playground now prepares equal-sized previews from different-sized uploads
+and tab captures. Crop offsets, shared reduction and minimum-size padding are
+recorded in exported reports. URL rendering remains available through the local
+Playwright service. An [owner-sponsored CPU gateway](application/sponsored-gpu.md)
+now provides token-free public inference through the existing GPU Space, with
+persistent limits and a quota reserve. An anonymous live check passed all four
+models, cache reuse and cross-session isolation, using about 4.7 seconds of
+included owner GPU time and no paid overquota time. Vercel must point
+`VITE_GRADIO_URL` at the gateway for that deployment to use sponsored access.
+Direct caller-funded access remains supported. Quota failures preserve completed
+predictions and mark pending models as not run. Frozen research evaluations are
+unchanged.
+
 Hosted Kimi has 50 lifetime attempts, four per session and four globally per
 minute, backed by a private bucket ledger and a cumulative US$10 provider cap.
 Hugging Face ZeroGPU quotas apply separately. All four models passed hosted

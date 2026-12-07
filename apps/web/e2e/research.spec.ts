@@ -272,6 +272,104 @@ test("wipe reveals the expected and actual pixels at the visible divider", async
   ]);
 });
 
+test("mobile benchmark contains case scrolling and keeps every comparison mode usable", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const panel = (color: string) =>
+    "data:image/svg+xml," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800"><rect width="1280" height="800" fill="${color}"/></svg>`,
+    );
+  await page.route("**/demo/catalog.json", (route) =>
+    route.fulfill({
+      json: {
+        cases: Array.from({ length: 14 }, (_, i) => ({
+          id: `mobile-${i}`,
+          operator: i % 2 ? "background_color" : "font_size",
+          tier: "easy",
+          expected: panel("red"),
+          actual: panel("blue"),
+          models: Object.fromEntries(
+            ["dino", "fc_siam_diff", "siglip", "sam2"].map((id) => [
+              id,
+              {
+                prediction: {
+                  model_id: id,
+                  score: 0.9,
+                  threshold: 0.7,
+                  detected: true,
+                  box: [10, 10, 100, 100],
+                  point: [20, 20],
+                },
+                verification: {
+                  decision: "accept",
+                  description: "A button changed.",
+                  called: true,
+                },
+              },
+            ]),
+          ),
+        })),
+      },
+    }),
+  );
+  await page.goto("/explorer");
+  await expect(
+    page.getByRole("heading", { name: "Compare model evidence" }),
+  ).toBeVisible();
+  await page.getByText("All benchmark scores", { exact: true }).click();
+  for (const width of [320, 390, 700]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const mode of ["wipe", "side", "overlay", "4 models"]) {
+      await page.getByRole("button", { name: mode, exact: true }).click();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      const bounds = await page.locator(".workspace").boundingBox();
+      expect(bounds!.x).toBeGreaterThanOrEqual(0);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+      await expect(
+        page.getByRole("button", { name: "Zoom in", exact: true }),
+      ).toBeInViewport();
+    }
+    await page.locator(".case-list").evaluate((e) => {
+      e.scrollLeft = e.scrollWidth;
+    });
+    await expect(page.locator(".case-list button").last()).toBeInViewport();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await page.getByRole("button", { name: "wipe", exact: true }).click();
+    const slider = page.getByLabel("Expected actual wipe position");
+    await slider.fill("25");
+    await page.getByRole("button", { name: "Zoom in", exact: true }).click();
+    await expect(page.locator(".expected-layer")).toHaveCSS(
+      "clip-path",
+      "inset(0px 75% 0px 0px)",
+    );
+    const handle = page.getByRole("button", {
+      name: "Drag comparison divider",
+    });
+    await handle.scrollIntoViewIfNeeded();
+    const from = (await handle.boundingBox())!;
+    const frame = (await page.locator(".image-frame").boundingBox())!;
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(
+      frame.x + frame.width * 0.75,
+      from.y + from.height / 2,
+      { steps: 5 },
+    );
+    await page.mouse.up();
+    await expect(slider).toHaveValue(/^(74|75|76)$/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
+  }
+});
+
 test("browser uploads a real pair through the Gradio client without checkpoints or paid calls", async ({
   page,
 }) => {
@@ -325,6 +423,221 @@ test("landing works at mobile width with reduced motion", async ({ page }) => {
       () => document.documentElement.scrollWidth <= innerWidth + 1,
     ),
   ).toBeTruthy();
+});
+
+test("different-size uploads preview exact shared pixels and padding before inference", async ({
+  page,
+}) => {
+  const live: string[] = [];
+  page.on("request", (request) => {
+    if (/gradio_api|openrouter\.ai/.test(request.url()))
+      live.push(request.url());
+  });
+  await page.goto("/playground");
+  const images = await page.evaluate(() => {
+    return [400, 600].map((width) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = 700;
+      const context = canvas.getContext("2d")!;
+      context.fillStyle = "red";
+      context.fillRect(0, 0, width, 700);
+      if (width === 600) {
+        context.fillStyle = "blue";
+        context.fillRect(400, 0, 200, 700);
+      }
+      return canvas.toDataURL("image/png").split(",")[1];
+    });
+  });
+  for (const [i, name] of [
+    "Expected screenshot",
+    "Actual screenshot",
+  ].entries()) {
+    await page.getByLabel(name, { exact: true }).setInputFiles({
+      name: `${i}.png`,
+      mimeType: "image/png",
+      buffer: Buffer.from(images[i], "base64"),
+    });
+  }
+  await expect(page.locator(".pair-preparation")).toContainText("512 × 700");
+  await expect(page.locator(".pair-preparation")).toContainText(
+    "Content outside this crop is not evaluated",
+  );
+  const actual = page.getByRole("img", {
+    name: "Actual webpage rendering",
+    exact: true,
+  });
+  async function pixels() {
+    return actual.evaluate(async (element) => {
+      const image = element as HTMLImageElement;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext("2d")!;
+      context.drawImage(image, 0, 0);
+      return {
+        size: [canvas.width, canvas.height],
+        pixels: [350, 450].map((x) =>
+          Array.from(context.getImageData(x, 200, 1, 1).data).slice(0, 3),
+        ),
+      };
+    });
+  }
+  expect(await pixels()).toEqual({
+    size: [512, 700],
+    pixels: [
+      [255, 0, 0],
+      [255, 255, 255],
+    ],
+  });
+  await page.getByLabel("Compare region").selectOption("center");
+  await expect(
+    page.getByRole("button", { name: "Run selected models" }),
+  ).toBeEnabled();
+  expect(await pixels()).toEqual({
+    size: [512, 700],
+    pixels: [
+      [0, 0, 255],
+      [255, 255, 255],
+    ],
+  });
+  expect(live).toEqual([]);
+});
+
+test("quota failures preserve completed evidence and mark pending models as not run", async ({
+  page,
+}) => {
+  await page.route("**/src/api.ts", (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: `
+      let token = "";
+      export const supportsHuggingFaceAuth = () => true;
+      export const hasHuggingFaceToken = () => Boolean(token);
+      export const setHuggingFaceToken = value => { token = value; };
+      export const handle_file = file => file;
+      export async function call(endpoint, params) {
+        if (endpoint === "/capabilities") return {
+          runtime: "zerogpu", device: "cuda", verification_configured: false,
+          capture_available: false,
+          models: ["dino", "fc_siam_diff", "siglip", "sam2"].map(id => ({id, available:true})),
+        };
+        if (endpoint === "/prepare_pair") return {pair_id:"test-pair", changed_pixel_fraction:0.01};
+        if (endpoint === "/predict_one" && params[1] === "dino") return {
+          model_id:"dino", score:0.9, threshold:0.7, detected:true,
+          box:[10,10,20,20], point:[15,15], prediction_id:"test-prediction",
+        };
+        throw Error("You have exceeded your ZeroGPU quota");
+      }
+    `,
+    }),
+  );
+  await page.goto("/playground");
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 390;
+    canvas.height = 844;
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  for (const name of ["Expected screenshot", "Actual screenshot"]) {
+    await page.getByLabel(name, { exact: true }).setInputFiles({
+      name: "mobile.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(png, "base64"),
+    });
+  }
+  await page.getByRole("button", { name: "Run selected models" }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Completed results are preserved",
+  );
+  const cards = page.locator(".model-result");
+  await expect(cards.nth(0)).toContainText("0.9000");
+  await expect(cards.nth(1)).toContainText("GPU quota exhausted");
+  for (const card of [cards.nth(2), cards.nth(3)]) {
+    await expect(card).toContainText("Not run");
+    await expect(card).not.toContainText("Awaiting analysis");
+  }
+  await expect(page.getByLabel("Hugging Face access token")).toBeVisible();
+  await page.getByLabel("Hugging Face access token").fill("hf_sessionTest");
+  await page.getByRole("button", { name: "Use my GPU quota" }).click();
+  await expect(
+    page.getByText("Hugging Face GPU access · token active", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Hugging Face access token")).toHaveValue("");
+  const waiting = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export report" }).click();
+  const download = await waiting;
+  const text = readFileSync((await download.path())!, "utf8");
+  expect(JSON.parse(text).alignment.originals[0]).toEqual({
+    width: 390,
+    height: 844,
+  });
+  expect(text).not.toContain("hf_sessionTest");
+  await page.getByRole("button", { name: "Forget token" }).click();
+  await expect(
+    page.getByText("Hugging Face GPU access · optional", { exact: true }),
+  ).toBeVisible();
+});
+
+test("sponsored GPU access works without visitor tokens and reports shared limits", async ({
+  page,
+}) => {
+  await page.route("**/src/api.ts", (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: `
+      export const supportsHuggingFaceAuth = () => true;
+      export const hasHuggingFaceToken = () => false;
+      export const setHuggingFaceToken = () => {throw Error("Visitor tokens are unnecessary");};
+      export const handle_file = file => file;
+      let attempts = 0;
+      export async function call(endpoint, params) {
+        if (endpoint === "/capabilities") return {
+          runtime:"sponsored-gateway", device:"cuda", verification_configured:false,
+          capture_available:false, gpu_sponsored:true,
+          gpu_access:{available:true, reason:null, remaining_calls:100-attempts, daily_calls:100, session_calls:8, calls_per_minute:4},
+          models:["dino","fc_siam_diff","siglip","sam2"].map(id=>({id, available:true})),
+        };
+        if (endpoint === "/prepare_pair") return {pair_id:"test-pair", changed_pixel_fraction:0};
+        if (endpoint === "/predict_one") { attempts++; return {
+          model_id:params[1], score:0, threshold:0.7, detected:false,
+          box:null, point:null, prediction_id:params[1],
+        }; }
+      }
+    `,
+    }),
+  );
+  await page.goto("/playground");
+  await page.getByRole("button", { name: "Connect inference" }).click();
+  await expect(
+    page.getByRole("button", { name: "Shared demo GPU" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Shared GPU access" }),
+  ).toContainText("No Hugging Face account or token needed");
+  await expect(
+    page.getByRole("region", { name: "Shared GPU access" }),
+  ).toContainText("100 shared model attempts");
+  await expect(page.getByLabel("Hugging Face access token")).toHaveCount(0);
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 512;
+    c.height = 512;
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  for (const name of ["Expected screenshot", "Actual screenshot"])
+    await page.getByLabel(name, { exact: true }).setInputFiles({
+      name: "control.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(png, "base64"),
+    });
+  await page.getByRole("button", { name: "Run selected models" }).click();
+  await expect(page.locator(".model-result .result-details")).toHaveCount(4);
+  await expect(
+    page.getByRole("region", { name: "Shared GPU access" }),
+  ).toContainText("96 of 100");
+  await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
 test("browser tab capture previews local pixels and releases the stream", async ({

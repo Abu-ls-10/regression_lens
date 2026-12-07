@@ -10,6 +10,7 @@ type Props = {
   target?: number[];
   identical?: boolean;
   modelIds?: readonly ModelId[];
+  coordinateLabel?: string;
 };
 
 export function Workspace({
@@ -19,6 +20,7 @@ export function Workspace({
   target,
   identical,
   modelIds,
+  coordinateLabel = "original pixels",
 }: Props) {
   const comparisonModels = modelIds
     ? models.filter((model) => modelIds.includes(model.id))
@@ -341,7 +343,7 @@ export function Workspace({
             <div className="image-label">
               <span>Expected</span>
               <span>
-                {size[0]} × {size[1]} · original pixels
+                {size[0]} × {size[1]} · {coordinateLabel}
               </span>
               <span>Actual</span>
             </div>

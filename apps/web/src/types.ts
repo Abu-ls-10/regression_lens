@@ -92,6 +92,15 @@ export type Cap = {
   verification_configured: boolean;
   verification_requires_code?: boolean;
   capture_available: boolean;
+  gpu_sponsored?: boolean;
+  gpu_access?: {
+    available: boolean;
+    reason: string | null;
+    remaining_calls: number;
+    daily_calls: number;
+    session_calls: number;
+    calls_per_minute: number;
+  };
 };
 export type Catalog = {
   cases: Case[];

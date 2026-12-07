@@ -24,7 +24,8 @@ predictions; importing these records required no inference or paid API calls.
 ## Components
 
 The [React/Vite frontend](../../apps/web/README.md) is deployed on Vercel. The
-[Gradio backend](../../apps/inference/README.md) runs on the
+[CPU gateway](sponsored-gpu.md) provides owner-sponsored access to the
+[Gradio model backend](../../apps/inference/README.md), which runs on the
 [Protected Hugging Face Space](https://huggingface.co/spaces/Abu-ls-10/RegressionLens).
 The Space exposes its app while restricting repository access. ZeroGPU quota
 and queue limits apply to inference. Signed-out requests encountered quota
@@ -53,7 +54,7 @@ npm run build
 | Install command | `npm ci` |
 | Build command | `npm run build` |
 | Output | `dist` |
-| `VITE_GRADIO_URL` | `https://abu-ls-10-regressionlens.hf.space` |
+| `VITE_GRADIO_URL` | `https://abu-ls-10-regressionlens-gateway.hf.space` for owner-sponsored access |
 
 Set the backend URL for both Production and Preview. Vite embeds it at build
 time, so redeploy after changing it. `VITE_REPLAY_URL` is an optional override
@@ -62,12 +63,63 @@ in [RegressionLens-demo](https://huggingface.co/datasets/Abu-ls-10/RegressionLen
 The screenshots and upstream MIT notice are hosted separately from Git.
 The browser loads images as cases are selected.
 
+The [owner-sponsored gateway](sponsored-gpu.md) keeps the sponsor token on a
+free CPU service and forwards calls to the original GPU Space. It requires no
+Hugging Face login from visitors. The original direct endpoint remains an
+alternative for caller-funded inference. Neither endpoint is an API key.
+
 Vite copies `apps/web/public/site` into production builds. It contains the
 favicon, app icons, manifest and social preview image. Social-image URLs use
 Vercel's production domain at build time when system variables are available.
 The navigation updates the page title.
 
 ## Backend installation and verification
+
+### Playground image preparation and GPU access
+
+Uploads may have different dimensions. The browser prepares a shared rectangle
+using the smaller width and height, aligned at the top-left by default. Centre
+alignment is optional. Top-left alignment suits screenshots with the same page
+origin; neither option corrects responsive layout differences or different
+device pixel ratios. Regions outside the selected crop are not evaluated.
+
+Both images receive the same reduction when needed to fit two megapixels and
+a 2,048-pixel longest content edge. Smaller dimensions receive white padding
+at the right or bottom to reach the models' 512-pixel minimum, without enlarging
+the content. Transparency is composited on white. The preview, inference and
+Kimi crops use these prepared images. Exported reports include original sizes,
+crop offsets, content/output sizes and scale; reported boxes use preview
+coordinates. This interactive preparation does not alter the frozen benchmark
+protocol, recorded outputs or model thresholds.
+
+Source uploads are bounded at 50 MB and 80 megapixels for browser resource
+use; prepared uploads retain the backend's 10 MB/two-megapixel limits. The
+original images stay in the browser; only the prepared pair is uploaded.
+
+Browser-tab capture records the visible tab frame and applies the same
+preparation as uploads. Local Playwright capture renders at the expected
+image width, bounded to 320–4,096 pixels, and captures a viewport bounded to
+two megapixels. It does not capture a full scrolling page. The hosted ZeroGPU
+backend does not expose URL rendering; use tab capture there, or connect to
+the local capture-enabled service. Matching browser width and device scale
+before capture gives more reliable comparisons than cropping different layouts.
+
+ZeroGPU quota belongs to the authenticated caller. The gateway authenticates as
+the owner; direct Vercel-to-GPU requests do not inherit the owner's PRO account.
+On direct endpoint deployments, under **Hugging Face GPU access**, a visitor can
+supply a fine-grained token restricted to the inference
+Space. The frontend keeps it only in memory and passes it to the Gradio client
+for Hugging Face authentication. It is never placed in Vite environment values,
+browser storage or exported reports. **Forget token** or refreshing clears it.
+This does not change Kimi's API key or its separate spending limits. Account
+quotas still apply; authentication does not bypass an exhausted account quota.
+See [Hugging Face's quota documentation](https://huggingface.co/docs/hub/en/spaces-api-endpoints).
+
+When a quota error occurs, completed results remain visible and pending models
+are marked as not run. The UI offers authentication and recorded benchmarks
+instead of leaving the remaining models at "Awaiting analysis."
+
+### Install selected models
 
 Install the selected artifact bundles using the
 [model handoff guide](demo-model-handoff.md), then follow the
