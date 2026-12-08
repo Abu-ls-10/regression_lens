@@ -12,6 +12,8 @@ are in [`notebooks/convnext_sam2/`](../../../../notebooks/convnext_sam2).
 | `sam2_B-frozen.json` | Frozen DiffSpot run spec (threshold 0.5250644683837891, checkpoint SHA-256, shared Kimi settings) |
 | `test1_metrics.json` | DiffSpot Test 1 (detector only), output of `diffspot.py score-base` |
 | `test2_official_scores.json` | DiffSpot Test 2 (detector + Kimi K2.5, judged by gpt-oss-120b), output of `diffspot.py score-vlm` |
+| `sam2_B-kimi.jsonl` | Official Test 2 predictions: Kimi K2.5 decision and description for all 4,400 pairs, output of `diffspot_package.py` |
+| `sam2_B-judged.jsonl` | gpt-oss-120b judge labels for all 4,400 pairs (959 true positives, 500 true negatives), output of `diffspot_judge.py` |
 
 ## DiffSpot summary (4,400 pairs: 3,900 changed, 500 no_diff)
 
@@ -36,5 +38,4 @@ In `test1_metrics.json` the `official_metrics` block is null by design (Test 1
 has no judge); the detector-only numbers are under
 `supplementary.detector_only_report`.
 
-Prediction files (`sam2_B-kimi.jsonl`, `sam2_B-judged.jsonl`), the dataset and
-checkpoints are not committed.
+The dataset and checkpoints are not committed.
