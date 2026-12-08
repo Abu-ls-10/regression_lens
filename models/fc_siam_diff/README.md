@@ -1,5 +1,9 @@
 # FC-Siam-diff compatibility entry points
 
+For all four model families, see the [shared model index](../../docs/model-index.md).
+This directory contains legacy forwarders; the implementation is in the shared
+Python package alongside the other model tracks.
+
 The model is now part of the shared project layout. Start with the
 [FC-Siam workflow](../../notebooks/fc_siam_diff/README.md).
 

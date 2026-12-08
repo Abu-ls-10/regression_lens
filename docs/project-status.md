@@ -7,8 +7,8 @@
 The active phase is repository and submission preparation. The
 [final report](reports/final/README.md) has been refined to balance all four
 tracks, explain objectives and evaluation denominators, and include shared
-examples, implementation details and limitations. Its original Overleaf import
-is preserved in Git history. The revised PDF and source remain together.
+examples, implementation details and limitations. The PDF, source and figures
+are stored together.
 
 Use the [documentation index](README.md) to navigate the organized design,
 guides, application, research, results, reports and history sections.
