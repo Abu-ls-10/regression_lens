@@ -136,9 +136,11 @@ The full system also outputs a decision $a\in\{\text{accept},\text{reject},\text
 
 \textbf{Design2Code-derived pairs (training and validation).} Each of the 484 Design2Code pages is rendered at a 1280\,px viewport as a full-page screenshot in Chromium (the reference). For every page we sample one target element per operator and apply one CSS change at a random magnitude (small, medium or large) with a seeded generator (seed 490). The 13 operators fall into five families: typography (font size, font weight, line height, letter spacing), colour (text and background colour), appearance (opacity), shape (border width, border radius) and layout (padding, margin, position, width). A mutation is rejected and resampled if it changes fewer than 60 pixels or, for non-layout operators, if the changed area exceeds six times the target element's area. The same HTML is rendered again in Chromium (\textsc{same}) and in Firefox and WebKit (\textsc{benign}). Every candidate is paired with the Chromium reference. Appendix~\ref{app:ops} lists the magnitudes per operator.
 
-\textbf{Audit and split.} We exclude 25 pages whose same-engine re-render was not pixel-identical, together with every derivative of those pages (Appendix~\ref{app:audit}). The accepted 459 pages provide 6,942 pairs, split into 390 training and 69 validation pages with seed 490. Every derivative stays in its source page's split. The validation set supports model and threshold selection. DiffSpot provides external evaluation, and there is no independent internal test split.
+\textbf{Audit and split.} We exclude 25 pages whose same-engine re-render was not pixel-identical, together with every derivative of those pages (Appendix~\ref{app:audit}). The differences mostly reflect page state rather than rendering, and some are colour shifts indistinguishable from regressions, so we do not relabel them as benign instead. The accepted 459 pages provide 6,942 pairs, split into 390 training and 69 validation pages with seed 490. Every derivative stays in its source page's split. The validation set supports model and threshold selection. DiffSpot provides external evaluation, and there is no independent internal test split.
 
-\begin{table}[t]
+\textbf{DiffSpot (external test).} DiffSpot~\citep{zhang2026diffspot} contains 3,900 changed pairs (13 operators $\times$ 300, split evenly into easy, medium and hard tiers) and 500 identical pairs, each 1280$\times$800. Its operators overlap only partly with ours: 2,616 changed pairs map to one of our types (for example \texttt{rounded}$\to$border radius), while text replacement, gradients, justification and DiffSpot's border operator have no exact counterpart. All pairs are evaluated; only the supplementary type metric is restricted to the mapped subset. We give model code only the image pairs; mutation labels, target boxes and reference descriptions are read only by the scorer. DiffSpot's identical pairs are pixel-identical, so the benchmark does not test robustness to browser differences.
+
+\begin{table}[H]
 \centering
 \caption{Datasets. Design2Code-derived pairs are used for training and model selection; DiffSpot provides external evaluation of selected configurations.}
 \label{tab:data}
@@ -158,7 +160,7 @@ DiffSpot (pinned revision \texttt{c6dd79d5}) & --- & 3,900 & --- & 500 & externa
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{0.9}
@@ -180,8 +182,6 @@ DiffSpot (pinned revision \texttt{c6dd79d5}) & --- & 3,900 & --- & 500 & externa
 \caption{Inputs and labels from one Design2Code page (header region, re-rendered at 3$\times$ scale for legibility; pixel counts are from the full-page dataset renders, and the Chromium re-render of this page changes 0 pixels). The Firefox render differs almost everywhere along glyph edges yet is labelled benign, while the text-colour regression changes fewer pixels with lower intensity. A detector has to rank the second row above the third.}
 \label{fig:data}
 \end{figure}
-
-\textbf{DiffSpot (external test).} DiffSpot~\citep{zhang2026diffspot} contains 3,900 changed pairs (13 operators $\times$ 300, split evenly into easy, medium and hard tiers) and 500 identical pairs, each 1280$\times$800. Its operators overlap only partly with ours: 2,616 changed pairs map to one of our types (for example \texttt{rounded}$\to$border radius), while text replacement, gradients, justification and DiffSpot's border operator have no exact counterpart. All pairs are evaluated; only the supplementary type metric is restricted to the mapped subset. We give model code only the image pairs; mutation labels, target boxes and reference descriptions are read only by the scorer. DiffSpot's identical pairs are pixel-identical, so the benchmark does not test robustness to browser differences.
 
 % =====================================================================
 \section{Models, Training and Inference}
@@ -333,7 +333,7 @@ These results identify losses in the tested verification/description configurati
 
 \textbf{VLM development and cost.} No separate split was reserved to develop the VLM integration. A future page-disjoint 80/10/10 design could separate detector fitting, detector selection and pipeline development, leaving DiffSpot external. This would support controlled comparisons of prompts, reasoning, proposal refinement and an explanation-only policy. Thinking was disabled for API cost control. Its effect on quality was not measured. Remote judge throughput dominated evaluation time despite local GPU training and inference. Appendix~\ref{app:speed} distinguishes measured timings and API costs.
 
-\textbf{Evidence boundaries.} Internal results are validation-selected. External comparison uses one checkpoint and API run per family, with different training budgets and resolutions. The automated judge was not checked against a human-rated subset. Dataset metadata hashes differ across transfers, although teammates report a shared source ZIP. DINO/FC-Siam line-ending differences were reconciled, while exact SigLIP/SAM2 metadata differences remain unresolved. Some supplementary SAM2 and FC-Siam raw records are unavailable. These limits constrain causal and statistical conclusions.
+\textbf{Evidence boundaries.} Internal results are validation-selected. External comparison uses one checkpoint and API run per family, with different training budgets and resolutions. The automated judge was not checked against a human-rated subset. Dataset metadata hashes differ across transfers, although teammates report a shared source ZIP. The DINO/FC-Siam line-ending differences and the SAM2 difference were reconciled (same 4,400 sample IDs, pixel-identical sampled pairs, different PNG encoding only), while the exact SigLIP metadata difference remains unresolved. These limits constrain causal and statistical conclusions.
 
 % =====================================================================
 \section{Conclusion}
@@ -359,7 +359,7 @@ Regression Lens combines domain-specific negative supervision, four detector fam
 
 \section{Implementation details}
 \label{app:impl}
-The repository (\repo) contains an importable package for data loading, models and scoring; command-line scripts for training, prediction and the API runners; per-model notebooks; and curated result records. The supplied Overleaf figures and supporting data are stored with this report. Major implementation decisions were the following. \textbf{Shared contracts:} every model writes one JSON line per pair with a score, optional operator, box and point in original pixel coordinates, and one scorer computes all Design2Code metrics; an output a model does not produce is reported as unavailable. \textbf{Frozen external protocol:} selected configurations use Design2Code validation and retain checkpoint, threshold, prompt and scorer records. Additional CLIP-family DiffSpot runs are retained separately as exploratory results. \textbf{Robust API runners:} the Kimi and judge runners write one line per pair as it finishes, resume after any interruption, and stop at a spending cap. \textbf{Reproducibility:} a setup script, a per-stage sanity check and a verification script that rebuilds the four-model comparison from committed reports are included.
+The repository (\repo) contains an importable package for data loading, models and scoring; command-line scripts for training, prediction and the API runners; per-model notebooks; and curated result records. Report figures and supporting data are stored alongside the source. Major implementation decisions were the following. \textbf{Shared contracts:} every model writes one JSON line per pair with a score, optional operator, box and point in original pixel coordinates, and one scorer computes all Design2Code metrics; an output a model does not produce is reported as unavailable. \textbf{Frozen external protocol:} selected configurations use Design2Code validation and retain checkpoint, threshold, prompt and scorer records. Additional CLIP-family DiffSpot runs are retained separately as exploratory results. \textbf{Robust API runners:} the Kimi and judge runners write one line per pair as it finishes, resume after any interruption, and stop at a spending cap. \textbf{Reproducibility:} a setup script, a per-stage sanity check and a verification script that rebuilds the four-model comparison from committed reports are included.
 
 Parts remain incomplete. There is no internal held-out test split, so Design2Code numbers are validation-selected. The ConvNeXt Design2Code metrics come from the team notebook and use a different threshold rule from the shared scorer, and SAM2's DiffSpot run does not include the joint description-and-box metric. Each external result comes from one checkpoint and one API run. We did not rerun Kimi alone under DiffSpot's protocol, so the published leaderboard value serves only as context.
 
@@ -526,8 +526,8 @@ Training loss falls for every model whether or not benign pairs are present, whi
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{figures/four_model_stages.pdf}
-\caption{Separate outcomes on the 3,900 changed pairs, rebuilt from the shared reports. Kimi receives every non-null proposal independently of the page threshold, so these bars are not a nested funnel. NA denotes an unavailable supplementary metric. The rounded SAM2 acceptance analysis in Table~\ref{tab:diffspot} is omitted here because it is absent from the shared metrics record.}
+\includegraphics[width=\textwidth]{figures/img/four_model_stages1.pdf}
+\caption{Separate outcomes on the 3,900 changed pairs, rebuilt from the shared reports. Kimi receives every non-null proposal independently of the page threshold, so these bars are not a nested funnel. NA denotes an unavailable supplementary metric.}
 \label{fig:diffspot}
 \end{figure}
 

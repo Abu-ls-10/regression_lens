@@ -3,7 +3,7 @@
 **From visual change detection to plain-English webpage bug reports | CSC490**
 
 [Open the web application](https://regression-lens.vercel.app/) ·
-[Final report and Overleaf source](docs/reports/final/README.md) ·
+[Final report and LaTeX source](docs/reports/final/README.md) ·
 [Documentation index](docs/README.md) · [Reproduce results](docs/guides/reproducing.md)
 
 Screenshot-comparison tools flag every pixel that changes between two versions
@@ -28,14 +28,14 @@ benchmark (4,400 pairs) with its official scoring.
 
 | Deliverable | Where |
 |---|---|
-| **Final report** | [Overleaf source and supplied figures](docs/reports/final/README.md) |
+| **Final report** | [Report source and figures](docs/reports/final/README.md) |
 | **Interactive application** | [regression-lens.vercel.app](https://regression-lens.vercel.app/) and [application setup](apps/README.md) |
 | **Implementation** | Library: [`src/regression_lens/`](src/regression_lens). Command-line entry points: [`scripts/`](scripts). Training notebooks: [`notebooks/`](notebooks). Data generation: [`data/scripts/`](data/scripts) |
 | **Setup and reproduction** | [`scripts/setup.sh`](scripts/setup.sh) / [`setup.ps1`](scripts/setup.ps1) (one command) and the step-by-step [reproduction guide](docs/guides/reproducing.md) |
 | **Evaluation results** | DiffSpot, all four tracks: [shared report](docs/results/diffspot/README.md). Design2Code validation: [results index](docs/results/README.md) |
 | **Findings and limitations** | [Research overview](docs/research/research-framing.md) and [constraints and lessons learned](docs/research/limitations-and-retrospective.md) |
 | **Design decisions** | [Architecture](docs/design/architecture.md), [experiment protocol](docs/design/experiment-protocol.md), [decision records (ADRs)](docs/adr/README.md) |
-| **Original proposal** | [Project report (PDF)](docs/reports/proposal/Regression_Lens_CSC490_Project_Report_Final_Illustrated.pdf) |
+| **Original proposal** | [Project report (PDF)](docs/reports/proposal/Regression_Lens_Proposal_Report.pdf) |
 
 ## Key findings
 
@@ -146,14 +146,14 @@ data/splits/             the committed page split (datasets themselves stay loca
 configs/                 frozen-run templates and the shared Kimi prompt
 docs/results/            curated metrics, predictions and figures for every track
 docs/adr/                recorded decisions about labels, splits and evaluation
-docs/reports/            final Overleaf report and original project proposal
+docs/reports/            final report and original project proposal
 docs/design/             architecture, data design and prediction/evaluation contracts
 docs/guides/             reproduction, lab setup and DiffSpot walkthroughs
 docs/application/        web app deployment, model handoff and GPU verification
 docs/research/           research framing, experiment explanations and retrospective
 docs/history/            integration audits and historical implementation notes
 docs/                    documentation index, model directory, status and scope history
-models/fc_siam_diff/     compatibility wrappers for earlier FC-Siam commands
+models/                 model index and legacy FC-Siam compatibility entry points
 tests/                   checks for shared contracts, scoring and model components
 outputs/                 ignored: local runs, checkpoints and caches
 ```

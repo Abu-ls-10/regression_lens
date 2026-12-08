@@ -44,7 +44,7 @@ node_modules/
 apps/web/public/demo/
 apps/web/tsconfig.tsbuildinfo
 
-# Local LaTeX build products for the supplied Overleaf project
+# Local LaTeX build products
 docs/reports/final/*.aux
 docs/reports/final/*.bbl
 docs/reports/final/*.blg

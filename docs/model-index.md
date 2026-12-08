@@ -1,7 +1,30 @@
 # Model and experiment directory
 
-Updated 2026-11-30. Implementations, historical results and proposals have
+Updated 2026-12-08. Implementations, historical results and proposals have
 different maturity levels. No model is declared the overall winner.
+
+## Code and workflows
+
+| Family | Implementation | Training / experiments | Selected external run |
+|---|---|---|---|
+| DINOv2 / DINOv3 | [Spatial head](../src/regression_lens/models/dino_head.py), [runtime](../src/regression_lens/models/dino_runtime.py), [DiffSpot adapter](../src/regression_lens/models/dino_diffspot.py) | [A/B/C launcher](../scripts/run_dino_head_experiments.sh), [training-free baseline](../scripts/run_dino_fullpage.py), [exploration notebook](../notebooks/dino_exploration.ipynb) | [DINOv2 B](results/diffspot/dino/README.md) |
+| UIClip / CLIP / SigLIP | [Shared Siamese detector](../src/regression_lens/models/uiclip.py) | [Training script](../scripts/train_uiclip.py), [experiment launcher](../scripts/run_clip_siglip_experiments.sh) | [SigLIP-512](results/diffspot/siglip/README.md) |
+| ConvNeXt / SAM2 | [Extracted Siamese encoder](../src/regression_lens/demo/sam_model.py) | [Notebook workflow](../notebooks/convnext_sam2/README.md) | [SAM2 B](results/diffspot/sam2/README.md) |
+| FC-Siam-diff | [SiamUnet_diff](../src/regression_lens/models/fc_siam_diff.py) | [Notebook workflow](../notebooks/fc_siam_diff/README.md), [prediction exporter](../scripts/export_fc_siam_predictions.py) | [FC-Siam-diff](results/diffspot/fc_siam_diff/README.md) |
+
+The [shared package guide](../src/regression_lens/models/README.md) explains code
+locations. The top-level [models directory](../models/README.md) is a navigation
+and compatibility entry point; its FC-Siam subdirectory is retained for legacy
+commands, not as the list of supported models. No duplicate model folders are
+needed. ConvNeXt/SAM2's extracted class remains at its existing inference path
+to preserve imports and deployment packaging.
+
+The [demo model registry](../configs/demo.models.json) records the four selected
+checkpoint identities and validation thresholds. It is an artifact template,
+not a training configuration or a replacement for the frozen evaluation records.
+Shared inference adapters live in [demo/adapters.py](../src/regression_lens/demo/adapters.py).
+
+## Evaluation evidence
 
 | Track | Entry points | Evidence / limitations |
 |---|---|---|

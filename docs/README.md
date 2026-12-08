@@ -6,7 +6,7 @@ Start with the [final report](reports/final/README.md), the
 
 | Area | Contents |
 |---|---|
-| Reports | [Final Overleaf project](reports/final/README.md), [original proposal](reports/proposal/Regression_Lens_CSC490_Project_Report_Final_Illustrated.pdf) |
+| Reports | [Final report and source](reports/final/README.md), [original proposal](reports/proposal/Regression_Lens_Proposal_Report.pdf) |
 | Results | [Evaluation index](results/README.md), [four-family DiffSpot comparison](results/diffspot/README.md), [model directory](model-index.md) |
 | Design | [Architecture](design/architecture.md), [data design](design/data-design.md), [experiment protocol](design/experiment-protocol.md), [prediction contract](design/prediction-format.md), [VLM output specification](design/vlm-diagnosis-format.md) |
 | Guides | [Reproduction](guides/reproducing.md), [lab setup](guides/lab-setup.md), [DiffSpot workflow](guides/diffspot-benchmark.md), [shared smoke test](guides/diffspot-smoke.md) |
